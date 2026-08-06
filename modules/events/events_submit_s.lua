@@ -18,7 +18,7 @@ function SKEventsSubmit.submitExEventScore(source, eventId, scoreValue, vehicleM
     end
 
     local savedAlias = SKSaves.read(source, 'profile.alias')
-    local alias = (savedAlias ~= '' and savedAlias) or GetPlayerName(source) or 'Unknown'
+    local alias = (savedAlias ~= '' and savedAlias) or GetPlayerName(source) or '未知'
     local model = (type(vehicleModel) == 'string' and #vehicleModel <= 64) and vehicleModel or ''
 
     MySQL.insert.await(
@@ -85,7 +85,7 @@ function SKEventsSubmit.submitTimeTrialScore(source, eventId, scoreValue, vehicl
     end
 
     local savedAlias = SKSaves.read(source, 'profile.alias')
-    local alias = (savedAlias ~= '' and savedAlias) or GetPlayerName(source) or 'Unknown'
+    local alias = (savedAlias ~= '' and savedAlias) or GetPlayerName(source) or '未知'
     local model = (type(vehicleModel) == 'string' and #vehicleModel <= 64) and vehicleModel or ''
     local playlistSet = SKEventsDaily.buildDailyPlaylistSet()
     local isDaily = playlistSet[eventId] == true

@@ -40,13 +40,13 @@ end)
 
 lib.callback.register('streetkings:stunts:save', function(source, def)
     if not IsPlayerAceAllowed(source, 'command') then
-        return { ok = false, reason = 'No permission' }
+        return { ok = false, reason = '无权操作' }
     end
     if not dbReady then
-        return { ok = false, reason = 'Database not ready' }
+        return { ok = false, reason = '数据库未就绪' }
     end
     if type(def) ~= 'table' or type(def.id) ~= 'string' or type(def.name) ~= 'string' then
-        return { ok = false, reason = 'Invalid definition' }
+        return { ok = false, reason = '定义无效' }
     end
 
     local license = GetPlayerIdentifierByType(source, 'license') or ('player:' .. source)
@@ -73,13 +73,13 @@ end)
 
 lib.callback.register('streetkings:stunts:delete', function(source, jumpId)
     if not IsPlayerAceAllowed(source, 'command') then
-        return { ok = false, reason = 'No permission' }
+        return { ok = false, reason = '无权操作' }
     end
     if not dbReady then
-        return { ok = false, reason = 'Database not ready' }
+        return { ok = false, reason = '数据库未就绪' }
     end
     if type(jumpId) ~= 'string' then
-        return { ok = false, reason = 'Invalid jump ID' }
+        return { ok = false, reason = '跳台 ID 无效' }
     end
 
     MySQL.query.await('DELETE FROM `stunt_jumps` WHERE `id` = ?', { jumpId })

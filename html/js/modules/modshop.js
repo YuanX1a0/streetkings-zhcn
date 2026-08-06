@@ -5,12 +5,12 @@
 
   var COLOR_PRICE = 200;
   var PAINT_TYPES = [
-    { value: 0, label: 'Gloss' },
-    { value: 1, label: 'Metallic' },
-    { value: 2, label: 'Pearl' },
-    { value: 3, label: 'Matte' },
-    { value: 4, label: 'Metal' },
-    { value: 5, label: 'Chrome' },
+    { value: 0, label: '亮光' },
+    { value: 1, label: '金属' },
+    { value: 2, label: '珠光' },
+    { value: 3, label: '哑光' },
+    { value: 4, label: '金属质感' },
+    { value: 5, label: '镀铬' },
   ];
   var DEFAULT_NEONS = {
     enabled: true,
@@ -18,10 +18,10 @@
     sides: { front: true, back: true, left: true, right: true },
   };
   var NEON_SIDE_ROWS = [
-    { key: 'front', label: 'Front' },
-    { key: 'back', label: 'Back' },
-    { key: 'left', label: 'Left' },
-    { key: 'right', label: 'Right' },
+    { key: 'front', label: '前' },
+    { key: 'back', label: '后' },
+    { key: 'left', label: '左' },
+    { key: 'right', label: '右' },
   ];
 
   var state = {
@@ -158,9 +158,9 @@
     }
 
     [
-      { key: 'r', label: 'Red' },
-      { key: 'g', label: 'Green' },
-      { key: 'b', label: 'Blue' },
+      { key: 'r', label: '红' },
+      { key: 'g', label: '绿' },
+      { key: 'b', label: '蓝' },
     ].forEach(function (channel) {
       var row = document.createElement('label');
       row.className = 'sk-modshop-color-channel';
@@ -228,7 +228,7 @@
   }
 
   function fmtUnlock(level) {
-    return 'Unlocks at Lv. ' + level;
+    return '达到 Lv. ' + level + ' 解锁';
   }
 
   function fmtPackUnlock(opt) {
@@ -280,18 +280,18 @@
   }
 
   function normalizeBuyButtonText(buttonText) {
-    if (!buttonText || buttonText === 'Install') {
-      return 'Purchase';
+    if (!buttonText || buttonText === '安装') {
+      return '购买';
     }
     return buttonText;
   }
 
   function renderBuyButton(buttonText) {
     var resolvedText = normalizeBuyButtonText(buttonText);
-    if (controllerEnabled && resolvedText === 'Purchase') {
+    if (controllerEnabled && resolvedText === '购买') {
       els.buy.innerHTML = '<span class="sk-controller-btn-icon" aria-hidden="true">'
         + controllerGlyphs.getHtml('X')
-        + '</span><span>Purchase</span>';
+        + '</span><span>购买</span>';
       return;
     }
     els.buy.textContent = resolvedText;
@@ -299,7 +299,7 @@
 
   controllerGlyphs.onChange(function () {
     if (els.buy) {
-      renderBuyButton(els.buy.textContent || 'Purchase');
+      renderBuyButton(els.buy.textContent || '购买');
     }
   });
 
@@ -388,7 +388,7 @@
 
   function setControllerEnabled(nextEnabled) {
     controllerNav.setEnabled(nextEnabled);
-    renderBuyButton(els.buy.textContent || 'Purchase');
+    renderBuyButton(els.buy.textContent || '购买');
   }
 
   function scheduleControllerRefresh(options) {
@@ -403,7 +403,7 @@
   function setInstallState(priceText, noteText, buttonText, disabled) {
     els.price.textContent = priceText || '';
     els.installNote.textContent = noteText || '';
-    renderBuyButton(buttonText || 'Purchase');
+    renderBuyButton(buttonText || '购买');
     els.buy.disabled = !!disabled;
   }
 
@@ -412,8 +412,8 @@
     if (!prog) {
       els.vehicleLevel.textContent = 'Lv. 1';
       els.xpFill.style.width = '0%';
-      els.xpText.textContent = '0 / 0 XP';
-      els.unlockSummary.textContent = '0 / 0 unlocked';
+      els.xpText.textContent = '0 / 0 经验';
+      els.unlockSummary.textContent = '0 / 0 已解锁';
       return;
     }
 
@@ -421,18 +421,18 @@
     var nextXp = prog.nextLevelXp;
     var currentXp = prog.xp || 0;
     var fill = 100;
-    var xpLabel = 'MAX LEVEL';
+    var xpLabel = '最高等级';
 
     if (nextXp != null) {
       var span = Math.max(1, nextXp - levelStart);
       fill = Math.max(0, Math.min(100, ((currentXp - levelStart) / span) * 100));
-      xpLabel = fmtCount(currentXp - levelStart) + ' / ' + fmtCount(span) + ' XP';
+      xpLabel = fmtCount(currentXp - levelStart) + ' / ' + fmtCount(span) + ' 经验';
     }
 
     els.vehicleLevel.textContent = 'Lv. ' + prog.level;
     els.xpFill.style.width = fill + '%';
     els.xpText.textContent = xpLabel;
-    els.unlockSummary.textContent = fmtCount(prog.unlockedCount || 0) + ' / ' + fmtCount(prog.totalUnlocks || 0) + ' unlocked';
+    els.unlockSummary.textContent = fmtCount(prog.unlockedCount || 0) + ' / ' + fmtCount(prog.totalUnlocks || 0) + ' 已解锁';
   }
 
   function selectColors() {
@@ -445,13 +445,13 @@
 
     els.install.style.display = 'none';
     state.selectedMod = null;
-    setSelection('Paint', 'Apply custom colors instantly. Visual parts still unlock from vehicle XP.');
+    setSelection('涂装', '立即应用自定义颜色。外观部件仍需通过车辆经验值解锁。');
 
     els.options.innerHTML = '';
 
     [
-      { slot: 'primary',   label: 'Primary Color'   },
-      { slot: 'secondary', label: 'Secondary Color' },
+      { slot: 'primary',   label: '主颜色'   },
+      { slot: 'secondary', label: '副颜色' },
     ].forEach(function (row) {
       var current = state.colors[row.slot] || { r: 255, g: 255, b: 255 };
       var paintTypeValue = getPaintType(current);
@@ -474,7 +474,7 @@
 
       var paintLabel = document.createElement('span');
       paintLabel.className = 'sk-modshop-color-field-label';
-      paintLabel.textContent = 'Finish';
+      paintLabel.textContent = '漆面';
 
       var paintType = createPaintTypeControl(paintTypeValue);
 
@@ -531,7 +531,7 @@
 
     var colorLabel = document.createElement('span');
     colorLabel.className = 'sk-modshop-neon-label';
-    colorLabel.textContent = 'Glow Color';
+    colorLabel.textContent = '灯光颜色';
 
     var glowEditor = createColorEditor(draft.color, function (color) {
       draft.color = color;
@@ -566,7 +566,7 @@
 
     var saveBtn = document.createElement('button');
     saveBtn.className = 'sk-modshop-neon-save';
-    saveBtn.textContent = 'Save Neon Setup';
+    saveBtn.textContent = '保存霓虹灯设置';
     saveBtn.addEventListener('click', function () {
       saveBtn.disabled = true;
       SK.nui.post('modshop:updateNeons', { color: draft.color, sides: draft.sides }).done(function (result) {
@@ -594,23 +594,23 @@
     var status = document.createElement('span');
     var title = document.createElement('span');
     var meta = document.createElement('span');
-    var statusText = 'Available';
-    var subtitle = 'Ready to install for ' + fmt(mod.basePrice);
+    var statusText = '可用';
+    var subtitle = '安装费用：' + fmt(mod.basePrice);
 
     btn.className = 'sk-modshop-option';
     if (mod.isNeon && opt.index < 0) {
-      subtitle = 'Remove the underglow kit from this vehicle.';
+      subtitle = '从这辆车上移除底盘灯套件。';
     } else if (mod.isNeon) {
-      subtitle = 'Install underglow, then choose color and active sides.';
+      subtitle = '安装底盘灯，然后选择颜色和需要亮起的侧面。';
     }
 
     if (opt.index === mod.current) {
       btn.classList.add('is-owned');
-      statusText = 'Installed';
-      subtitle = mod.isNeon && opt.index < 0 ? 'No neon kit installed.' : 'Already installed on this vehicle.';
+      statusText = '已安装';
+      subtitle = mod.isNeon && opt.index < 0 ? '当前未安装底盘灯套件。' : '已安装在这辆车上。';
     } else if (opt.locked) {
       btn.classList.add('is-locked');
-      statusText = 'Locked';
+      statusText = '未解锁';
       subtitle = fmtPackUnlock(opt);
     }
 
@@ -638,8 +638,8 @@
       btn.classList.add('is-selected');
 
       if (opt.locked) {
-        setSelection(opt.name, (opt.packName ? opt.packName + ' unlocks ' : 'Locked until ') + 'at vehicle level ' + opt.unlockLevel + '. Earn more vehicle XP to unlock this part.');
-        setInstallState(fmtPackUnlock(opt), 'Locked part. Keep driving and winning to unlock it.', 'Locked', true);
+        setSelection(opt.name, (opt.packName ? opt.packName + '：' : '') + '车辆达到 Lv. ' + opt.unlockLevel + ' 后解锁。多赚取车辆经验值来解锁该部件。');
+        setInstallState(fmtPackUnlock(opt), '部件未解锁。继续驾驶并赢得比赛来解锁它。', '未解锁', true);
         return;
       }
 
@@ -651,22 +651,22 @@
 
       if (opt.index === mod.current) {
         if (mod.isNeon && opt.index >= 0) {
-          setSelection(opt.name, 'Choose the underglow color and which sides are enabled.');
-          setInstallState('Installed', 'Use Save Neon Setup after changing color or sides.', 'Installed', true);
+          setSelection(opt.name, '选择底盘灯颜色以及需要亮起的侧面。');
+          setInstallState('已安装', '修改颜色或侧面后，请使用“保存霓虹灯设置”。', '已安装', true);
           renderNeonControls(mod, cloneNeons(mod.neons || state.neons) || buildDefaultNeons());
         } else {
-          setSelection(opt.name, 'Installed on your vehicle right now.');
-          setInstallState('Installed', 'Select another option to preview a different look.', 'Installed', true);
+          setSelection(opt.name, '目前已安装在你现在的车辆上。');
+          setInstallState('已安装', '选择其他选项来预览不同外观。', '已安装', true);
         }
       } else if (mod.isNeon && opt.index < 0) {
-        setSelection(opt.name, 'Remove the neon kit from this vehicle.');
-        setInstallState('Free', 'No cost to remove.', 'Remove', false);
+        setSelection(opt.name, '从这辆车上移除底盘灯套件。');
+        setInstallState('免费', '移除不收取费用。', '移除', false);
       } else if (mod.isNeon) {
-        setSelection(opt.name, 'Install underglow and start with the default blue setup.');
-        setInstallState(fmt(opt.price), 'Install the kit, then tune color and sides.', 'Install', false);
+        setSelection(opt.name, '安装底盘灯，默认使用蓝色设置。');
+        setInstallState(fmt(opt.price), '安装套件，然后调整颜色和侧面。', '安装', false);
       } else {
-        setSelection(opt.name, 'Unlocked and ready to install.');
-        setInstallState(fmt(mod.basePrice), 'Unlocked part. Install it now for your current ride.', 'Install', false);
+        setSelection(opt.name, '已解锁，可以安装。');
+        setInstallState(fmt(mod.basePrice), '已解锁部件。立即为当前座驾安装。', '安装', false);
       }
 
       els.buy.dataset.modType = mod.modType;
@@ -683,7 +683,7 @@
     }
     state.selectedMod = mod;
     els.install.style.display = '';
-    setSelection(mod.name, mod.options.length + ' options in this category. Locked parts clearly show their required vehicle level.');
+    setSelection(mod.name, mod.options.length + ' 个选项。未解锁部件会明确显示所需的车辆等级。');
 
     var cats = els.categories.querySelectorAll('.sk-modshop-cat');
     cats.forEach(function (btn) {
@@ -701,7 +701,7 @@
       els.options.appendChild(btn);
     });
 
-    setInstallState('', 'Select a part to preview it.', 'Install', true);
+    setInstallState('', '选择部件进行预览。', '安装', true);
     if (!initialBtn) {
       initialBtn = els.options.querySelector('.sk-modshop-option');
     }
@@ -731,7 +731,7 @@
       var colorBtn = document.createElement('button');
       colorBtn.className        = 'sk-modshop-cat';
       colorBtn.dataset.colorCat = 'true';
-      colorBtn.textContent      = 'Colors';
+      colorBtn.textContent      = '颜色';
       colorBtn.addEventListener('click', selectColors);
       els.categories.appendChild(colorBtn);
     }
@@ -763,8 +763,8 @@
     els.categories.innerHTML  = '';
     els.options.innerHTML     = '';
     els.install.style.display = '';
-    setSelection('Choose a category', 'Select a part to preview its unlock state and install cost.');
-    setInstallState('', '', 'Install', true);
+    setSelection('选择分类', '选择部件可预览其解锁状态和安装费用。');
+    setInstallState('', '', '安装', true);
     state.selectedMod         = null;
     state.colors              = null;
     state.neons               = null;
@@ -831,7 +831,7 @@
     SK.nui.post('modshop:purchaseMod', { modType: modType, modIndex: modIndex }).done(function (result) {
       if (!result.ok) {
         if (result.reason === 'locked' && result.unlockLevel) {
-          setInstallState(fmtUnlock(result.unlockLevel), 'This part is still locked for your vehicle.', 'Locked', true);
+          setInstallState(fmtUnlock(result.unlockLevel), '该部件在你的车辆上仍未解锁。', '未解锁', true);
           return;
         }
         els.buy.disabled = false;

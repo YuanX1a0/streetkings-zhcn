@@ -88,13 +88,13 @@ end
 ---@return string
 function SKEventsFreeroamMarkers.eventPromptType(def, state)
     if def.type == EventType.DELIVERY then
-        return 'Delivery'
+        return '送货赛'
     elseif def.type == EventType.RAMPAGE then
-        return 'Rampage'
+        return '狂暴赛'
     elseif def.scheme == CheckpointScheme.CIRCUIT then
-        return 'Circuit'
+        return '环道赛'
     end
-    return 'Sprint'
+    return '冲刺赛'
 end
 
 ---@param state table|nil
@@ -104,20 +104,20 @@ end
 function SKEventsFreeroamMarkers.buildPromptAction(state, key, def)
     local action
     if def and def.type == EventType.RAMPAGE then
-        action = ('Press %s to Start Rampage'):format(key)
+        action = ('按 %s 开始狂暴赛'):format(key)
     elseif def and def.type == EventType.DELIVERY then
-        action = ('Press %s to Start'):format(key)
+        action = ('按 %s 开始'):format(key)
     else
-        action = ('Press %s to Race'):format(key)
+        action = ('按 %s 开始比赛'):format(key)
     end
     if not state then
         return action
     end
     if state.rewardAvailable then
-        return action .. ' - Reward Ready'
+        return action .. ' - 奖励待领取'
     end
     if state.rewardClaimed then
-        return action .. ' - Reward Claimed'
+        return action .. ' - 奖励已领取'
     end
     return action
 end

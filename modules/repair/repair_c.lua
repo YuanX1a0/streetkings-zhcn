@@ -46,7 +46,7 @@ local function setupPoints()
 
         local wpId = SKWaypoint.Create({
             coords       = coords,
-            text         = 'Repair',
+            text         = '修理',
             color        = COLOR_READY,
             icon         = 'wrench',
             showDist     = true,
@@ -76,7 +76,7 @@ local function setupPoints()
                 setAllWaypointColor(COLOR_COOLDOWN)
 
                 TriggerServerEvent('streetkings:stats:repair')
-                SKNotify({ title = 'Vehicle repaired and washed', type = 'success' })
+                SKNotify({ title = '车辆已修理并清洗', type = 'success' })
 
                 CreateThread(function()
                     Wait(REPAIR_COOLDOWN)

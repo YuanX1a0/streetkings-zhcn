@@ -54,7 +54,7 @@ local function buildBannerPayload(mission)
     if type(sb) ~= 'table' or type(sb.coords) ~= 'vector3' then return nil end
     return {
         missionId = mission.id,
-        label = mission.title or sb.label or 'New Mission',
+        label = mission.title or sb.label or '新任务',
         subtitle = mission.subtitle or '',
         coords = { x = sb.coords.x, y = sb.coords.y, z = sb.coords.z },
     }
@@ -66,7 +66,7 @@ end
 local function enqueueUnlockMessage(src, mission, banner)
     local msg = mission and mission.unlockMessage
     if type(msg) == 'table' and type(msg.body) == 'string' and msg.body ~= '' then
-        local sender = msg.sender or (mission.giver and mission.giver.name) or 'Unknown'
+        local sender = msg.sender or (mission.giver and mission.giver.name) or '未知'
         local avatar = msg.avatar or (mission.giver and mission.giver.avatar) or 'unknown'
         SKMessages.enqueue(src, sender, avatar, msg.body, 0, nil, banner)
     end
@@ -74,7 +74,7 @@ local function enqueueUnlockMessage(src, mission, banner)
     if mission and type(mission.unlockFollowUps) == 'table' then
         for _, m in ipairs(mission.unlockFollowUps) do
             if type(m) == 'table' and type(m.body) == 'string' and m.body ~= '' then
-                local sender = m.sender or (mission.giver and mission.giver.name) or 'Unknown'
+                local sender = m.sender or (mission.giver and mission.giver.name) or '未知'
                 local avatar = m.avatar or (mission.giver and mission.giver.avatar) or 'unknown'
                 SKMessages.enqueue(src, sender, avatar, m.body, m.delaySeconds or 0)
             end
@@ -290,7 +290,7 @@ local function completeMission(src, missions, mission)
     end
 
     if type(mission.endMessage) == 'table' and type(mission.endMessage.body) == 'string' then
-        local sender = mission.endMessage.sender or (mission.giver and mission.giver.name) or 'Unknown'
+        local sender = mission.endMessage.sender or (mission.giver and mission.giver.name) or '未知'
         local avatar = mission.endMessage.avatar or (mission.giver and mission.giver.avatar) or 'unknown'
         SKMessages.enqueue(src, sender, avatar, mission.endMessage.body, 2)
     end
@@ -298,7 +298,7 @@ local function completeMission(src, missions, mission)
     if type(mission.followUpMessages) == 'table' then
         for _, m in ipairs(mission.followUpMessages) do
             if type(m) == 'table' and type(m.body) == 'string' and m.body ~= '' then
-                local sender = m.sender or (mission.giver and mission.giver.name) or 'Unknown'
+                local sender = m.sender or (mission.giver and mission.giver.name) or '未知'
                 local avatar = m.avatar or (mission.giver and mission.giver.avatar) or 'unknown'
                 SKMessages.enqueue(src, sender, avatar, m.body, m.delaySeconds or 0)
             end
@@ -384,7 +384,7 @@ function SKMissionsServer.advanceObjective(src, context)
 
     if type(objective.completionMessage) == 'table' and type(objective.completionMessage.body) == 'string' then
         local msg = objective.completionMessage
-        local sender = msg.sender or (mission.giver and mission.giver.name) or 'Unknown'
+        local sender = msg.sender or (mission.giver and mission.giver.name) or '未知'
         local avatar = msg.avatar or (mission.giver and mission.giver.avatar) or 'unknown'
         SKMessages.enqueue(src, sender, avatar, msg.body, 0)
     end
@@ -590,8 +590,8 @@ AddEventHandler('streetkings:server:recordNpcRace', function(src, isWin)
         writeMissions(src, missions)
 
         local body = won
-            and "Ha. You took him clean. Knew I had the right guy. Now go run a solo event - show it wasn't luck."
-            or  "Shake it off, rookie. Everybody eats asphalt once. Go run a solo event and sharpen up."
+            and "哈。你赢得干净利落。我就知道没找错人。现在去跑一场单人赛事——让大家看看这不是运气。"
+            or  "振作点，新手。谁都有吃灰的时候。去跑一场单人赛事，练练手感。"
         SKMessages.enqueue(src, 'Hector', 'hector', body, 0)
     end
 
@@ -651,10 +651,10 @@ lib.addCommand('missionreset', {
 end)
 
 lib.addCommand('testmission', {
-    help = 'Jump to a specific mission number (e.g. /testmission 3)',
+    help = '跳到指定任务序号（例如 /testmission 3）',
     restricted = 'group.admin',
     params = {
-        { name = 'number', type = 'number', help = 'Mission number (1-based index in current chapter)', optional = false },
+        { name = 'number', type = 'number', help = '任务序号（当前章节从 1 开始）', optional = false },
     },
 }, function(source, args)
     if source == 0 or not SKSaves.hasActiveSave(source) then return end

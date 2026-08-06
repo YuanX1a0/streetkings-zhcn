@@ -44,8 +44,8 @@ end
 SKHangoutZones.CATALOG = {
     zone(
         'legion_square_parking',
-        'Legion Square Parking',
-        'A chill spot near Legion Square. No fighting allowed.',
+        '军团广场停车场',
+        '军团广场附近的休闲聚会点。禁止打斗。',
         '#00d474',
         'house',
         vector3(233.0132, -786.9882, 30.6339),
@@ -63,7 +63,7 @@ SKHangoutZones.CATALOG = {
     zone(
         'record_a_records',
         'Record A Records',
-        'Dr. Dre\'s recording studio. Hang out and chill.',
+        'Dr. Dre 的录音室。在这里聚会放松吧。',
         '#e040fb',
         'house',
         vector3(-852.1227, -217.3336, 37.1750),

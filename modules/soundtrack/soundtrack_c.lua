@@ -660,7 +660,7 @@ RegisterCommand(SKIP_KEY_COMMAND, function()
     end
     SKSoundtrack.SkipCurrentTrack()
 end)
-RegisterKeyMapping(SKIP_KEY_COMMAND, 'Skip current soundtrack track', 'keyboard', 'Q')
+RegisterKeyMapping(SKIP_KEY_COMMAND, '切换当前音乐曲目', 'keyboard', 'Q')
 
 CreateThread(function()
     while true do

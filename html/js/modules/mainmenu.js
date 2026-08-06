@@ -217,7 +217,7 @@
     $('#btnContinue')
       .prop('disabled', !hasSave)
       .toggleClass('is-disabled', !hasSave)
-      .attr('title', hasSave ? ('Continue ' + save.name) : 'No recent save');
+      .attr('title', hasSave ? ('继续 ' + save.name) : '暂无最近存档');
   }
 
   function refreshContinueState() {
@@ -308,7 +308,7 @@
 
   function showNameDialog(slotIndex) {
     if (controllerEnabled && SK.controllerKeyboard) {
-      SK.controllerKeyboard.open({ title: 'Name your save', maxLength: 32, minLength: 3 })
+      SK.controllerKeyboard.open({ title: '为你的存档命名', maxLength: 32, minLength: 3 })
         .then(function (name) {
           postSavePick({ slotIndex: slotIndex, isNew: true, saveName: name });
         })
@@ -371,13 +371,13 @@
 
     if (name.length < 3) {
       $input.addClass('is-invalid');
-      $error.text('Name must be at least 3 characters');
+      $error.text('名字至少需要 3 个字符');
       return;
     }
 
     if (name.length > 32) {
       $input.addClass('is-invalid');
-      $error.text('Name must be 32 characters or fewer');
+      $error.text('名字不能超过 32 个字符');
       return;
     }
 
@@ -400,12 +400,12 @@
         });
 
         $card.append(
-          $('<span/>', { class: 'save-slot', text: 'Slot ' + slotIndex })
+          $('<span/>', { class: 'save-slot', text: '存档位 ' + slotIndex })
         );
         $card.append(
           $('<p/>', {
             class: 'save-name' + (hasSave ? '' : ' is-new'),
-            text: hasSave ? slot.name : 'Create new save',
+            text: hasSave ? slot.name : '新建存档',
           })
         );
 
@@ -419,7 +419,7 @@
           var $del = $('<button/>', {
             type: 'button',
             class: 'save-card-delete',
-            title: 'Delete save',
+            title: '删除存档',
             text: '✕',
           });
           $del.on('click', function (e) {

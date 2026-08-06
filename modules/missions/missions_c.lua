@@ -46,7 +46,7 @@ function SKMissionsClient.getPhoneState()
     if not isMissionActive() then return nil end
     local def = state.active and state.active.def
     return {
-        missionName = def and def.title or 'Active Mission',
+        missionName = def and def.title or '当前任务',
         canForfeit = true,
     }
 end
@@ -146,7 +146,7 @@ local function addGiverBlip(blipDef, titleOverride)
     SetBlipAsShortRange(blip, false)
     ShowHeadingIndicatorOnBlip(blip, false)
     BeginTextCommandSetBlipName('STRING')
-    AddTextComponentSubstringPlayerName(titleOverride or blipDef.label or 'Mission')
+    AddTextComponentSubstringPlayerName(titleOverride or blipDef.label or '任务')
     EndTextCommandSetBlipName(blip)
     giverBlip = blip
 end
@@ -163,7 +163,7 @@ local function setupPendingGiverInteraction()
     addGiverBlip(def.startBlip, def.title)
 
     local promptShown = false
-    local label = def.startBlip.label or ('Start: ' .. (def.title or 'Mission'))
+    local label = def.startBlip.label or ('开始：' .. (def.title or '任务'))
 
     giverPoint = lib.points.new({
         coords = coords,
@@ -364,9 +364,9 @@ RegisterNetEvent('streetkings:missions:autoWaypoint', function(payload)
     SetNewWaypoint(c.x + 0.0, c.y + 0.0)
     SendNUIMessage({
         type = 'missions:banner',
-        title = payload.label or 'New Mission',
+        title = payload.label or '新任务',
         subtitle = payload.subtitle or '',
-        kicker = 'New Mission',
+        kicker = '新任务',
     })
 end)
 
@@ -402,11 +402,11 @@ end)
 RegisterCommand('missiondebug', function()
     local snapshot = lib.callback.await('streetkings:missions:getState', false)
     if not snapshot or not snapshot.ok then
-        SKNotify({ title = 'Missions: no active save', type = 'warning' })
+        SKNotify({ title = '任务：没有进行中的存档', type = 'warning' })
         return
     end
     SKNotify({
-        title = ('Missions: %s | chapter %d | missionIdx %d'):format(snapshot.status or '?', snapshot.chapter or 0, snapshot.missionIndex or 0),
+        title = ('任务：%s | 章节 %d | 任务序号 %d'):format(snapshot.status or '?', snapshot.chapter or 0, snapshot.missionIndex or 0),
         type = 'info',
         duration = 6000,
     })

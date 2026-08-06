@@ -153,7 +153,7 @@
     phase = 'success';
     setProgress(1);
     setTimer(1);
-    setStatus('Engine started!', 'is-success');
+    setStatus('引擎已启动！', 'is-success');
     root.className = 'sk-stall-restart is-success';
   }
 
@@ -167,12 +167,12 @@
     root.className = 'sk-stall-restart is-countdown';
 
     countdownSecs = seconds;
-    setStatus('Retry in ' + countdownSecs + '...', 'is-countdown');
+    setStatus(countdownSecs + ' 秒后重试...', 'is-countdown');
 
     countdownInterval = setInterval(function () {
       countdownSecs -= 1;
       if (countdownSecs > 0) {
-        setStatus('Retry in ' + countdownSecs + '...', 'is-countdown');
+        setStatus(countdownSecs + ' 秒后重试...', 'is-countdown');
       } else {
         stopCountdown();
         setStatus('');

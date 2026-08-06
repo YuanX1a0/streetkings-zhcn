@@ -22,7 +22,7 @@ function SKProgression.collectVehicleAvailability(vehicle)
                     name = GetLabelText(labelKey)
                 end
                 if not name or name == 'NULL' or name == '' then
-                    name = (SKProgression.MOD_TYPE_NAMES[modType] or 'Mod') .. ' ' .. (modIndex + 1)
+                    name = (SKProgression.MOD_TYPE_NAMES[modType] or '改装件') .. ' ' .. (modIndex + 1)
                 end
 
                 options[#options + 1] = {
@@ -34,7 +34,7 @@ function SKProgression.collectVehicleAvailability(vehicle)
 
             availableMods[#availableMods + 1] = {
                 modType = modType,
-                name = SKProgression.MOD_TYPE_NAMES[modType] or ('Mod ' .. modType),
+                name = SKProgression.MOD_TYPE_NAMES[modType] or ('改装件 ' .. modType),
                 options = options,
             }
         end
@@ -46,7 +46,7 @@ function SKProgression.collectVehicleAvailability(vehicle)
         options = {
             {
                 index = SKShopShared.NEON_UNLOCK_MOD_INDEX,
-                name = 'Neon Kit',
+                name = '霓虹灯套件',
                 key = SKProgression.getModOptionKey(SKShopShared.NEON_UNLOCK_MOD_TYPE, SKShopShared.NEON_UNLOCK_MOD_INDEX),
             },
         },
@@ -57,17 +57,17 @@ function SKProgression.collectVehicleAvailability(vehicle)
         options = {
             {
                 index = SKShopShared.NITROUS_UNLOCKS.street.index,
-                name = 'Street Nitrous',
+                name = '街头氮气',
                 unlockLevel = SKShopShared.NITROUS_UNLOCKS.street.level,
             },
             {
                 index = SKShopShared.NITROUS_UNLOCKS.sport.index,
-                name = 'Sport Nitrous',
+                name = '运动氮气',
                 unlockLevel = SKShopShared.NITROUS_UNLOCKS.sport.level,
             },
             {
                 index = SKShopShared.NITROUS_UNLOCKS.race.index,
-                name = 'Race Nitrous',
+                name = '竞速氮气',
                 unlockLevel = SKShopShared.NITROUS_UNLOCKS.race.level,
             },
         },
@@ -100,7 +100,7 @@ local function showVehicleUnlocks(payload)
     local titles = {}
     for modName, group in pairs(groups) do
         titles[#titles + 1] = group.count > 1
-            and (modName .. ' (' .. tostring(group.count) .. ' options)')
+            and (modName .. ' (' .. tostring(group.count) .. ' 个选项)')
             or (modName .. ': ' .. group.optionName)
     end
 
@@ -111,7 +111,7 @@ local function showVehicleUnlocks(payload)
     local summary = {}
     for index, title in ipairs(titles) do
         if index > 4 then
-            summary[#summary + 1] = '+' .. tostring(#titles - 4) .. ' more'
+            summary[#summary + 1] = '+' .. tostring(#titles - 4) .. ' 更多'
             break
         end
 
@@ -120,7 +120,7 @@ local function showVehicleUnlocks(payload)
 
     SKNotify({
         type = 'success',
-        title = 'Vehicle Lv. ' .. payload.newLevel .. ' Unlocks: ' .. table.concat(summary, ', '),
+        title = '车辆 Lv. ' .. payload.newLevel .. ' 解锁：' .. table.concat(summary, ', '),
         duration = 5000,
     })
 end
@@ -139,7 +139,7 @@ RegisterNetEvent('streetkings:progression:playerLevelUp', function(payload)
     local lastLevel = payload.levelUps[#payload.levelUps]
     SKNotify({
         type = 'success',
-        title = 'Player Level Up: Lv. ' .. tostring(lastLevel),
+        title = '玩家升级：Lv. ' .. tostring(lastLevel),
         duration = 3500,
     })
 end)

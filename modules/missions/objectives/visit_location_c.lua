@@ -33,7 +33,7 @@ function handler.start(ctx)
         end)
     end
 
-    local label = obj.label or 'Drive to the marker'
+    local label = obj.label or '前往标记地点'
     local promptShown = false
 
     local outer = lib.points.new({
@@ -55,7 +55,7 @@ function handler.start(ctx)
             if triggered then return end
             if obj.requiresVehicle then
                 if not IsPedInAnyVehicle(PlayerPedId(), false) then
-                    SendNUIMessage({ type = 'prompt:show', key = '!', text = 'Stay in your car' })
+                    SendNUIMessage({ type = 'prompt:show', key = '!', text = '留在车内' })
                     return
                 end
             end
@@ -74,7 +74,7 @@ function handler.start(ctx)
             if triggered then return end
             if obj.requiresVehicle and not IsPedInAnyVehicle(PlayerPedId(), false) then
                 promptShown = true
-                SendNUIMessage({ type = 'prompt:show', key = '!', text = 'Return to your car' })
+                SendNUIMessage({ type = 'prompt:show', key = '!', text = '回到你的车上' })
             elseif promptShown then
                 promptShown = false
                 SendNUIMessage({ type = 'prompt:hide' })

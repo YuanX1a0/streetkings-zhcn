@@ -237,7 +237,7 @@ local function scheduleMidMessages(obj)
         CreateThread(function()
             Wait((m.delaySeconds or 30) * 1000)
             if not session or session.state ~= 'chasing' then return end
-            TriggerServerEvent('streetkings:missions:midMessage', m.sender or 'Unknown', m.avatar or 'unknown', m.body)
+            TriggerServerEvent('streetkings:missions:midMessage', m.sender or '未知', m.avatar or 'unknown', m.body)
         end)
     end
 end
@@ -331,7 +331,7 @@ function chaseHandler.start(ctx)
             lib.callback.await('streetkings:missions:advanceObjective', false, { source = 'chase_vehicle' })
         elseif reason == 'lost' then
             wipeSession()
-            SendNUIMessage({ type = 'missions:subtitle', speaker = '', body = "You lost them.", duration = 2500 })
+            SendNUIMessage({ type = 'missions:subtitle', speaker = '', body = "你跟丢他了。", duration = 2500 })
             Wait(2700)
             lib.callback.await('streetkings:missions:abort', false)
         end

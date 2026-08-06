@@ -83,7 +83,7 @@ end
 local function registerGarageBlipCategory()
     if garageBlipCategoryRegistered then return end
     garageBlipCategoryRegistered = true
-    AddTextEntry(('BLIP_CAT_%d'):format(GARAGE_BLIP_CATEGORY), 'Garages')
+    AddTextEntry(('BLIP_CAT_%d'):format(GARAGE_BLIP_CATEGORY), '车库')
 end
 
 ---@param location table
@@ -473,7 +473,7 @@ AddEventHandler('streetkings:garage:freeroamEnter', function()
                         garageWaypoints[location.id] = addWaypoint(location)
                     end
                     lib.callback.await('streetkings:garage:recordVisit', false, location.id)
-                    SKNotify({ type = 'success', title = location.name .. ' Discovered!' })
+                    SKNotify({ type = 'success', title = location.name .. ' 已发现！' })
                 end
             end,
         })
@@ -485,7 +485,7 @@ AddEventHandler('streetkings:garage:freeroamEnter', function()
 
             onEnter = function()
                 promptKey = SKInput.getInteractLabel()
-                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. location.name })
+                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. location.name })
             end,
 
             onExit = function()
@@ -497,7 +497,7 @@ AddEventHandler('streetkings:garage:freeroamEnter', function()
                 local nextPromptKey = SKInput.getInteractLabel()
                 if nextPromptKey ~= promptKey then
                     promptKey = nextPromptKey
-                    SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. location.name })
+                    SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. location.name })
                 end
                 if SKInput.isInteractJustReleased() then
                     SKGarage.enter(location)

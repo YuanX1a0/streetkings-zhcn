@@ -48,7 +48,7 @@ local function scheduleMidMessages(ctx, obj)
         CreateThread(function()
             Wait((m.delaySeconds or 30) * 1000)
             if not ctx.active then return end
-            TriggerServerEvent('streetkings:missions:midMessage', m.sender or 'Unknown', m.avatar or 'unknown', m.body)
+            TriggerServerEvent('streetkings:missions:midMessage', m.sender or '未知', m.avatar or 'unknown', m.body)
         end)
     end
 end
@@ -79,7 +79,7 @@ function handler.start(ctx)
     local function showPrompt(text)
         if promptShown or triggered then return end
         promptShown = true
-        SendNUIMessage({ type = 'prompt:show', key = SKInput.getInteractLabel(), text = text or obj.label or 'Hand over the package' })
+        SendNUIMessage({ type = 'prompt:show', key = SKInput.getInteractLabel(), text = text or obj.label or '交出包裹' })
     end
 
     local function hidePrompt()
@@ -210,7 +210,7 @@ function handler.start(ctx)
                     hidePrompt()
                     return
                 end
-                showPrompt(obj.label or 'Hand over the package')
+                showPrompt(obj.label or '交出包裹')
                 if SKInput.isInteractJustReleased() then
                     runCinematicHandoff()
                 end

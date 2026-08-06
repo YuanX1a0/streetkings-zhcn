@@ -57,7 +57,7 @@
   function renderList() {
     if (!elList) return;
     if (!state.properties.length) {
-      elList.innerHTML = '<div class="phone-realestate-empty">No properties available.</div>';
+      elList.innerHTML = '<div class="phone-realestate-empty">暂无可用的房产。</div>';
       return;
     }
 
@@ -68,13 +68,13 @@
         + '<button type="button" class="phone-realestate-card' + (property.id === state.selectedId ? ' is-active' : '') + '" data-property-id="' + property.id + '">'
         +   '<div class="phone-realestate-card-head">'
         +     '<span class="phone-realestate-card-title">' + escapeHtml(property.name) + '</span>'
-        +     '<span class="phone-realestate-pill ' + (property.owned ? 'is-owned' : 'is-available') + '">' + (property.owned ? 'Owned' : 'For Sale') + '</span>'
+        +     '<span class="phone-realestate-pill ' + (property.owned ? 'is-owned' : 'is-available') + '">' + (property.owned ? '已拥有' : '待出售') + '</span>'
         +   '</div>'
         +   '<div class="phone-realestate-card-building">' + escapeHtml(property.building) + '</div>'
         +   '<div class="phone-realestate-card-meta">'
         +     '<span class="phone-realestate-card-category">' + escapeHtml(property.category) + '</span>'
         +   '</div>'
-        +   '<div class="phone-realestate-card-price">' + (property.owned ? 'Warp: ' + formatMoney(property.warpPrice) : formatMoney(property.purchasePrice)) + '</div>'
+        +   '<div class="phone-realestate-card-price">' + (property.owned ? '传送：' + formatMoney(property.warpPrice) : formatMoney(property.purchasePrice)) + '</div>'
         + '</button>';
     }
 
@@ -85,22 +85,22 @@
     if (!elPanel) return;
     var property = getSelectedProperty();
     if (!property) {
-      elPanel.innerHTML = '<div class="phone-realestate-empty">Select a property</div>';
+      elPanel.innerHTML = '<div class="phone-realestate-empty">选择一处房产</div>';
       return;
     }
 
     var actions = '';
     if (property.owned) {
-      actions += '<button type="button" class="phone-realestate-action" data-action="warp"' + (state.busy ? ' disabled' : '') + '>Warp Here (' + formatMoney(property.warpPrice) + ')</button>';
+      actions += '<button type="button" class="phone-realestate-action" data-action="warp"' + (state.busy ? ' disabled' : '') + '>传送至此 (' + formatMoney(property.warpPrice) + ')</button>';
       if (state.insidePropertyId === property.id) {
-        actions += '<button type="button" class="phone-realestate-action" data-action="invite"' + (state.busy ? ' disabled' : '') + '>Invite Player</button>';
+        actions += '<button type="button" class="phone-realestate-action" data-action="invite"' + (state.busy ? ' disabled' : '') + '>邀请玩家</button>';
       }
     } else {
-      actions += '<button type="button" class="phone-realestate-action" data-action="purchase"' + (state.busy ? ' disabled' : '') + '>' + (property.canAfford ? 'Purchase' : 'Need More Cash') + '</button>';
+      actions += '<button type="button" class="phone-realestate-action" data-action="purchase"' + (state.busy ? ' disabled' : '') + '>' + (property.canAfford ? '购买' : '现金不足') + '</button>';
     }
-    actions += '<button type="button" class="phone-realestate-action phone-realestate-action--secondary" data-action="mark"' + (state.busy ? ' disabled' : '') + '>Mark On Map</button>';
+    actions += '<button type="button" class="phone-realestate-action phone-realestate-action--secondary" data-action="mark"' + (state.busy ? ' disabled' : '') + '>地图标记</button>';
     if (state.isAdmin) {
-      actions += '<button type="button" class="phone-realestate-action phone-realestate-action--secondary" data-action="force-enter"' + (state.busy ? ' disabled' : '') + '>Force Entry</button>';
+      actions += '<button type="button" class="phone-realestate-action phone-realestate-action--secondary" data-action="force-enter"' + (state.busy ? ' disabled' : '') + '>强制进入</button>';
     }
 
     var confirmModal = '';
@@ -108,11 +108,11 @@
       confirmModal = ''
         + '<div class="phone-realestate-confirm-modal">'
         +   '<div class="phone-realestate-confirm-box">'
-        +     '<h3 class="phone-realestate-confirm-title">Are you sure?</h3>'
-        +     '<p class="phone-realestate-confirm-body">Purchase ' + escapeHtml(property.name) + ' for ' + formatMoney(property.purchasePrice) + '?</p>'
+        +     '<h3 class="phone-realestate-confirm-title">确定要购买吗？</h3>'
+        +     '<p class="phone-realestate-confirm-body">花费 ' + formatMoney(property.purchasePrice) + ' 购买 ' + escapeHtml(property.name) + '？</p>'
         +     '<div class="phone-realestate-confirm-actions">'
-        +       '<button type="button" class="phone-realestate-confirm-btn phone-realestate-confirm-btn--secondary" data-action="cancel-purchase"' + (state.busy ? ' disabled' : '') + '>Cancel</button>'
-        +       '<button type="button" class="phone-realestate-confirm-btn" data-action="confirm-purchase"' + (state.busy ? ' disabled' : '') + '>Yes, Purchase</button>'
+        +       '<button type="button" class="phone-realestate-confirm-btn phone-realestate-confirm-btn--secondary" data-action="cancel-purchase"' + (state.busy ? ' disabled' : '') + '>取消</button>'
+        +       '<button type="button" class="phone-realestate-confirm-btn" data-action="confirm-purchase"' + (state.busy ? ' disabled' : '') + '>确认购买</button>'
         +     '</div>'
         +   '</div>'
         + '</div>';
@@ -127,49 +127,49 @@
       +       '<h2 class="phone-realestate-detail-title">' + escapeHtml(property.name) + '</h2>'
       +       '<div class="phone-realestate-detail-meta">'
       +         '<span class="phone-realestate-pill">' + escapeHtml(property.category) + '</span>'
-      +         '<span class="phone-realestate-pill ' + (property.owned ? 'is-owned' : 'is-available') + '">' + (property.owned ? 'Owned' : 'Available') + '</span>'
+      +         '<span class="phone-realestate-pill ' + (property.owned ? 'is-owned' : 'is-available') + '">' + (property.owned ? '已拥有' : '可购买') + '</span>'
       +       '</div>'
       +     '</div>'
       +     '<div class="phone-realestate-hero-price">'
-      +       '<span class="phone-realestate-detail-price-label">Price</span>'
+      +       '<span class="phone-realestate-detail-price-label">价格</span>'
       +       '<span class="phone-realestate-detail-price">' + formatMoney(property.purchasePrice) + '</span>'
       +     '</div>'
       +   '</div>'
       +   '<div class="phone-realestate-section">'
       +     '<div class="phone-realestate-section-head">'
-      +       '<span class="phone-realestate-section-title">Overview</span>'
-      +       '<span class="phone-realestate-section-stat">' + (property.owned ? 'Owned' : 'Available') + '</span>'
+      +       '<span class="phone-realestate-section-title">概览</span>'
+      +       '<span class="phone-realestate-section-stat">' + (property.owned ? '已拥有' : '可购买') + '</span>'
       +     '</div>'
-      +     '<div class="phone-realestate-detail-copy">' + escapeHtml(property.description || (property.owned ? 'Owned properties can be warped to for a flat fee or marked on your map for manual travel.' : 'Buy this property with cash, then use it as a personal hang out spot with interior access.')) + '</div>'
+      +     '<div class="phone-realestate-detail-copy">' + escapeHtml(property.description || (property.owned ? '已拥有的房产可以支付固定费用直接传送，也可以在地图上标记后自行前往。' : '用现金购买这处房产，之后就能把它当作个人聚会场所，并拥有室内使用权。')) + '</div>'
       +   '</div>'
       +   '<div class="phone-realestate-section">'
       +     '<div class="phone-realestate-section-head">'
-      +       '<span class="phone-realestate-section-title">Details</span>'
+      +       '<span class="phone-realestate-section-title">详情</span>'
       +       '<span class="phone-realestate-section-stat">' + escapeHtml(property.category) + '</span>'
       +     '</div>'
       +     '<div class="phone-realestate-detail-stat-grid">'
       +       '<div class="phone-realestate-detail-stat">'
-      +         '<span class="phone-realestate-detail-stat-label">Status</span>'
-      +         '<span class="phone-realestate-detail-stat-value">' + (property.owned ? 'Owned' : 'For Sale') + '</span>'
+      +         '<span class="phone-realestate-detail-stat-label">状态</span>'
+      +         '<span class="phone-realestate-detail-stat-value">' + (property.owned ? '已拥有' : '待出售') + '</span>'
       +       '</div>'
       +       '<div class="phone-realestate-detail-stat">'
-      +         '<span class="phone-realestate-detail-stat-label">Warp Cost</span>'
+      +         '<span class="phone-realestate-detail-stat-label">传送费用</span>'
       +         '<span class="phone-realestate-detail-stat-value">' + formatMoney(property.warpPrice) + '</span>'
       +       '</div>'
       +       '<div class="phone-realestate-detail-stat">'
-      +         '<span class="phone-realestate-detail-stat-label">Building</span>'
+      +         '<span class="phone-realestate-detail-stat-label">建筑</span>'
       +         '<span class="phone-realestate-detail-stat-value">' + escapeHtml(property.building) + '</span>'
       +       '</div>'
       +       '<div class="phone-realestate-detail-stat">'
-      +         '<span class="phone-realestate-detail-stat-label">Category</span>'
+      +         '<span class="phone-realestate-detail-stat-label">分类</span>'
       +         '<span class="phone-realestate-detail-stat-value">' + escapeHtml(property.category) + '</span>'
       +       '</div>'
       +     '</div>'
       +   '</div>'
       +   '<div class="phone-realestate-section">'
       +     '<div class="phone-realestate-section-head">'
-      +       '<span class="phone-realestate-section-title">Actions</span>'
-      +       '<span class="phone-realestate-section-stat">' + (actions.match(/data-action/g) || []).length + ' available</span>'
+      +       '<span class="phone-realestate-section-title">操作</span>'
+      +       '<span class="phone-realestate-section-stat">' + (actions.match(/data-action/g) || []).length + ' 个可用</span>'
       +   '</div>'
       +   '<div class="phone-realestate-detail-actions">' + actions + '</div>'
       +   '</div>'
@@ -183,7 +183,7 @@
     if (state.invitingPlayers && property.owned) {
       var playerListHtml = '';
       if (state.onlinePlayers.length === 0) {
-        playerListHtml = '<div class="phone-realestate-invite-empty">No other players online</div>';
+        playerListHtml = '<div class="phone-realestate-invite-empty">没有其他玩家在线</div>';
       } else {
         for (var p = 0; p < state.onlinePlayers.length; p++) {
           playerListHtml += '<button type="button" class="phone-realestate-invite-player" data-invite-target="' + state.onlinePlayers[p].id + '">' + escapeHtml(state.onlinePlayers[p].name) + '</button>';
@@ -192,11 +192,11 @@
       elPanel.innerHTML += ''
         + '<div class="phone-realestate-confirm-modal">'
         +   '<div class="phone-realestate-confirm-box">'
-        +     '<h3 class="phone-realestate-confirm-title">Invite Player</h3>'
-        +     '<p class="phone-realestate-confirm-body">Select a player to invite to ' + escapeHtml(property.name) + '</p>'
+        +     '<h3 class="phone-realestate-confirm-title">邀请玩家</h3>'
+        +     '<p class="phone-realestate-confirm-body">选择一名玩家，邀请其前往 ' + escapeHtml(property.name) + '</p>'
         +     '<div class="phone-realestate-invite-list">' + playerListHtml + '</div>'
         +     '<div class="phone-realestate-confirm-actions">'
-        +       '<button type="button" class="phone-realestate-confirm-btn phone-realestate-confirm-btn--secondary" data-action="cancel-invite">Cancel</button>'
+        +       '<button type="button" class="phone-realestate-confirm-btn phone-realestate-confirm-btn--secondary" data-action="cancel-invite">取消</button>'
         +     '</div>'
         +   '</div>'
         + '</div>';

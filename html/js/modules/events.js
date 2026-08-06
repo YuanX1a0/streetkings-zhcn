@@ -87,14 +87,14 @@
     var hasLap = elTimerLap && data.lapCurrent != null && data.lapTotal != null;
 
     if (hasCheckpoint) {
-      elTimerCheckpoint.textContent = 'Checkpoint ' + data.checkpointCurrent + ' / ' + data.checkpointTotal;
+      elTimerCheckpoint.textContent = '检查点 ' + data.checkpointCurrent + ' / ' + data.checkpointTotal;
       show(elTimerCheckpoint);
     } else if (elTimerCheckpoint) {
       hide(elTimerCheckpoint);
     }
 
     if (hasLap) {
-      elTimerLap.textContent = 'Lap ' + data.lapCurrent + ' / ' + data.lapTotal;
+      elTimerLap.textContent = '圈数 ' + data.lapCurrent + ' / ' + data.lapTotal;
       show(elTimerLap);
     } else if (elTimerLap) {
       hide(elTimerLap);
@@ -140,7 +140,7 @@
     elTimerGoal.className    = 'ev-timer-goal';
     elTimerGoal.style.display = goalSeconds ? '' : 'none';
     if (goalSeconds) {
-      elTimerGoal.textContent = 'Goal  ' + formatTime(goalSeconds);
+      elTimerGoal.textContent = '目标  ' + formatTime(goalSeconds);
     }
 
     updateTimerProgress(progress || {});
@@ -173,10 +173,10 @@
 
   function buildStuntBreakdown(score) {
     var rows = [
-      { label: 'Base Score', value: score.base || 0 },
-      { label: 'Speed (' + Math.floor(score.rawSpeed || 0) + ' mph)', value: score.speed || 0 },
-      { label: 'Trick Bonus', value: score.trick || 0 },
-      { label: 'Distance (' + Math.floor(score.rawDist || 0) + 'm)', value: score.distance || 0 },
+      { label: '基础得分', value: score.base || 0 },
+      { label: '速度 (' + Math.floor(score.rawSpeed || 0) + ' mph)', value: score.speed || 0 },
+      { label: '特技奖励', value: score.trick || 0 },
+      { label: '距离 (' + Math.floor(score.rawDist || 0) + 'm)', value: score.distance || 0 },
     ];
     var html = '';
     for (var i = 0; i < rows.length; i++) {
@@ -186,7 +186,7 @@
         + '</div>';
     }
     html += '<div class="sk-stunt-total">'
-      + '<span>TOTAL</span>'
+      + '<span>总计</span>'
       + '<span>' + (score.total || 0).toLocaleString() + ' PTS</span>'
       + '</div>';
     return html;
@@ -196,16 +196,16 @@
     if (elLeaderboard) hide(elLeaderboard);
     syncResultsLayout();
 
-    var resultKicker = 'Event Complete';
+    var resultKicker = '赛事完成';
     if (data.claimAwarded) {
-      resultKicker = 'Daily Reward Claimed';
+      resultKicker = '已领取每日奖励';
     } else if (data.reward && data.reward.daily) {
-      resultKicker = 'Daily Event Complete';
+      resultKicker = '每日赛事完成';
     }
     elResultsKicker.textContent = resultKicker;
     elResultsName.textContent = data.name || '';
     if (data.vehicleClass) {
-      elResultsClass.textContent = data.vehicleClass + ' Class';
+      elResultsClass.textContent = data.vehicleClass + ' 级别';
       show(elResultsClass);
     } else {
       hide(elResultsClass);
@@ -214,7 +214,7 @@
     renderContinueKey(data.continueKey || 'E');
 
     if (elResultsTimeLabel) {
-      elResultsTimeLabel.textContent = data.rampage ? 'Final Score' : 'Final Time';
+      elResultsTimeLabel.textContent = data.rampage ? '最终得分' : '最终用时';
     }
 
     var timeCard = elResultsTime ? elResultsTime.parentElement : null;
@@ -227,7 +227,7 @@
     }
 
     if (data.rampage) {
-      var rampageVerdict = data.wasted ? 'WASTED!' : "TIME'S UP!";
+      var rampageVerdict = data.wasted ? 'WASTED!' : '时间到！';
       elResultsVerdict.textContent = rampageVerdict;
       elResultsVerdict.className = 'ev-results-verdict ' + (data.wasted ? 'is-fail' : 'is-pass');
       show(elResultsVerdict);
@@ -235,7 +235,7 @@
       if (elStuntBreakdown) hide(elStuntBreakdown);
       hide(elResultsGoal);
     } else if (data.stunt) {
-      elResultsVerdict.textContent = data.landed ? 'LANDED!' : 'MISSED!';
+      elResultsVerdict.textContent = data.landed ? '成功落地！' : '未落地！';
       elResultsVerdict.className = 'ev-results-verdict ' + (data.landed ? 'is-pass' : 'is-fail');
       show(elResultsVerdict);
 
@@ -255,20 +255,20 @@
       if (data.dnf) {
         elResultsTime.textContent = 'DNF';
       } else if (data.forfeited) {
-        elResultsTime.textContent = 'FORFEITED';
+        elResultsTime.textContent = '已弃赛';
       } else {
         elResultsTime.textContent = formatTime(data.elapsed);
       }
 
       if (data.goalTime) {
-        elResultsGoal.textContent = 'Goal  ' + formatTime(data.goalTime);
+        elResultsGoal.textContent = '目标  ' + formatTime(data.goalTime);
         show(elResultsGoal);
       } else {
         hide(elResultsGoal);
       }
 
       if (data.passed !== null && data.passed !== undefined) {
-        elResultsVerdict.textContent = data.verdict || (data.passed ? 'GOAL MET' : 'GOAL MISSED');
+        elResultsVerdict.textContent = data.verdict || (data.passed ? '达成目标' : '未达成目标');
         elResultsVerdict.className   = 'ev-results-verdict ' + (data.passed ? 'is-pass' : 'is-fail');
         show(elResultsVerdict);
       } else {
@@ -367,14 +367,14 @@
       return;
     }
     if (elLeaderboardTitle) {
-      elLeaderboardTitle.textContent = data.vehicleClass ? (data.vehicleClass + ' Class Board') : 'All-Time Board';
+      elLeaderboardTitle.textContent = data.vehicleClass ? (data.vehicleClass + ' 级别排行榜') : '历史总榜';
     }
 
     var html = '';
     for (var i = 0; i < data.entries.length; i++) {
       var entry = data.entries[i];
       var isSelf = entry.isSelf === true || (data.personalBest != null && entry.score === data.personalBest);
-      var scoreText = entry.dnf ? 'DNF' : (entry.forfeited ? 'FORFEITED' : formatScore(entry.score, data.scoreType || 'time'));
+      var scoreText = entry.dnf ? 'DNF' : (entry.forfeited ? '已弃赛' : formatScore(entry.score, data.scoreType || 'time'));
       var aliasText = escapeHtml(entry.alias || '');
       if (entry.vehicleModel) aliasText += ' - ' + escapeHtml(entry.vehicleModel);
       html += '<div class="ev-leaderboard-row' + (isSelf ? ' is-self' : '') + '">'
@@ -386,7 +386,7 @@
     elLbList.innerHTML = html;
 
     if (data.personalBest != null) {
-      elLbPb.textContent = 'Personal Best: ' + formatScore(data.personalBest, data.scoreType || 'time');
+      elLbPb.textContent = '个人最佳：' + formatScore(data.personalBest, data.scoreType || 'time');
       show(elLbPb);
     } else {
       hide(elLbPb);
@@ -440,7 +440,7 @@
 
     if (elRampageCombo) {
       if (combo > 1) {
-        elRampageCombo.textContent = 'x' + combo + ' COMBO';
+        elRampageCombo.textContent = 'x' + combo + ' 连击';
         elRampageCombo.style.display = 'block';
         elRampageCombo.style.animation = 'none';
         void elRampageCombo.offsetWidth;

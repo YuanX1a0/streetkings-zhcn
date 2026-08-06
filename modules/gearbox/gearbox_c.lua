@@ -122,7 +122,7 @@ end
 
 lib.addKeybind({
     name        = 'sk_gears_upshift',
-    description = 'Manual Gearbox: Shift Up',
+    description = '手动变速箱：升挡',
     defaultKey  = 'UP',
     defaultMapper = 'KEYBOARD',
     secondaryKey = 'RRIGHT_INDEX',
@@ -138,7 +138,7 @@ lib.addKeybind({
 
 lib.addKeybind({
     name        = 'sk_gears_downshift',
-    description = 'Manual Gearbox: Shift Down',
+    description = '手动变速箱：降挡',
     defaultKey  = 'DOWN',
     defaultMapper = 'KEYBOARD',
     secondaryKey = 'RUP_INDEX',
@@ -154,7 +154,7 @@ lib.addKeybind({
 
 lib.addKeybind({
     name        = 'sk_gears_clutch',
-    description = 'Manual Gearbox: Clutch',
+    description = '手动变速箱：离合器',
     defaultKey  = 'LSHIFT',
     defaultMapper = 'KEYBOARD',
     secondaryKey = 'L1_INDEX',

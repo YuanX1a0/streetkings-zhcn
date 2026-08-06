@@ -76,8 +76,8 @@ end
 ---@param state table|nil
 ---@return string
 local function subtitleForDef(def, state)
-    local classBit = state and state.vehicleClass and state.vehicleClass ~= '' and (' — ' .. state.vehicleClass .. ' Class') or ''
-    return ('Choose how to run %s%s'):format(def.name, classBit)
+    local classBit = state and state.vehicleClass and state.vehicleClass ~= '' and (' — ' .. state.vehicleClass .. ' 级') or ''
+    return ('选择如何开始 %s%s'):format(def.name, classBit)
 end
 
 ---@param def table
@@ -157,7 +157,7 @@ local function pushSetupState()
         type = 'multiplayerSetup:update',
         title = activeSetupState.def.name,
         sub = subtitleForDef(activeSetupState.def, activeSetupState.state),
-        kicker = 'Multiplayer Setup',
+        kicker = '多人设置',
         showLaps = activeSetupState.def.scheme == CheckpointScheme.CIRCUIT,
         focusKey = activeSetupState.focusKeys[activeSetupState.focusIndex],
         laps = activeSetupState.options.laps,
@@ -278,7 +278,7 @@ function SKRaceChooser.prompt(def, state)
         type = 'raceChooser:show',
         title = def.name,
         sub = subtitleForDef(def, state),
-        kicker = 'Race',
+        kicker = '比赛',
         choice = 'singleplayer',
         maxPlayers = SKEventsConfig.MULTIPLAYER_MAX_PLAYERS,
     })
@@ -357,7 +357,7 @@ function SKRaceChooser.prompt(def, state)
         type = 'multiplayerSetup:show',
         title = def.name,
         sub = subtitleForDef(def, state),
-        kicker = 'Multiplayer Setup',
+        kicker = '多人设置',
         showLaps = def.scheme == CheckpointScheme.CIRCUIT,
         focusKey = activeSetupState.focusKeys[1],
         laps = activeSetupState.options.laps,

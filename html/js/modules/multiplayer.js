@@ -30,7 +30,7 @@
     chooserOpen = true;
     elChooserTitle.textContent  = payload.title  || '';
     elChooserSub.textContent    = payload.sub    || '';
-    elChooserKicker.textContent = payload.kicker || 'Race';
+    elChooserKicker.textContent = payload.kicker || '比赛';
     if (elChooserMaxPlayers && payload.maxPlayers) {
       elChooserMaxPlayers.textContent = payload.maxPlayers;
     }
@@ -85,19 +85,19 @@
   var setupOpen = false;
 
   function formatTimeoutMinutes(seconds) {
-    return Math.max(1, Math.floor((seconds || 0) / 60)) + 'm';
+    return Math.max(1, Math.floor((seconds || 0) / 60)) + ' 分钟';
   }
 
   function formatSetupLaps(laps) {
-    return laps === 1 ? '1 Lap' : laps + ' Laps';
+    return laps === 1 ? '1 圈' : laps + ' 圈';
   }
 
   function formatSetupCollision(enabled) {
-    return enabled ? 'On' : 'Off';
+    return enabled ? '开' : '关';
   }
 
   function formatSetupNitrous(enabled) {
-    return enabled ? 'On' : 'Off';
+    return enabled ? '开' : '关';
   }
 
   function formatTrafficDensity(pct) {
@@ -116,7 +116,7 @@
   function applySetupState(payload) {
     if (elSetupTitle) elSetupTitle.textContent = payload.title || '';
     if (elSetupSub) elSetupSub.textContent = payload.sub || '';
-    if (elSetupKicker) elSetupKicker.textContent = payload.kicker || 'Multiplayer Setup';
+    if (elSetupKicker) elSetupKicker.textContent = payload.kicker || '多人设置';
     if (elSetupLapsRow) {
       elSetupLapsRow.style.display = payload.showLaps === false ? 'none' : '';
     }
@@ -202,7 +202,7 @@
       var isSelf = p.source === selfServerId;
       html += '<div class="sk-mp-lobby-player' + (isSelf ? ' is-self' : '') + '">'
         + '<span class="sk-mp-lobby-player-alias">' + escapeHtml(p.alias) + '</span>'
-        + (p.isHost ? '<span class="sk-mp-lobby-player-badge">Host</span>' : '')
+        + (p.isHost ? '<span class="sk-mp-lobby-player-badge">房主</span>' : '')
         + '</div>';
     }
     elLobbyPlayers.innerHTML = html;
@@ -210,8 +210,8 @@
 
   function applyLobbyData(data) {
     elLobbyTitle.textContent = data.eventName || '';
-    elLobbyType.textContent  = data.eventTypeLabel || 'Race';
-    elLobbyClass.textContent = (data.vehicleClass || '—') + ' Class';
+    elLobbyType.textContent  = data.eventTypeLabel || '比赛';
+    elLobbyClass.textContent = (data.vehicleClass || '—') + ' 级别';
     elLobbyCount.textContent = (data.playerCount || 0) + ' / ' + (data.maxPlayers || 2);
     if (elLobbyLaps) elLobbyLaps.textContent = formatSetupLaps(data.raceOptions && data.raceOptions.laps || 1);
     if (elLobbyCollision) elLobbyCollision.textContent = formatSetupCollision(!data.raceOptions || data.raceOptions.collision !== false);
@@ -221,11 +221,11 @@
     renderLobbyPlayers(data.players || [], data.selfServerId);
 
     if (data.phase === 'starting' && typeof data.startsInSeconds === 'number') {
-      elLobbyLabel.textContent = 'Starts in';
+      elLobbyLabel.textContent = '即将开始';
       elLobbyValue.textContent = formatMmSs(data.startsInSeconds);
       elLobbyValue.classList.remove('is-expiring');
     } else {
-      elLobbyLabel.textContent = 'Closes in';
+      elLobbyLabel.textContent = '即将关闭';
       elLobbyValue.textContent = formatMmSs(data.expiresInSeconds || 0);
       elLobbyValue.classList.toggle('is-expiring', (data.expiresInSeconds || 0) <= 30);
     }
@@ -272,7 +272,7 @@
 
   function renderStandings(entries, totalPlayers) {
     if (elStandingsTotal) {
-      elStandingsTotal.textContent = (totalPlayers || entries.length) + ' racers';
+      elStandingsTotal.textContent = (totalPlayers || entries.length) + ' 名车手';
     }
     var html = '';
     for (var i = 0; i < entries.length; i++) {
@@ -283,11 +283,11 @@
       if (e.forfeited) classes += ' is-forfeit';
       var cpText;
       if (e.finished) {
-        cpText = e.elapsedMs ? formatRaceTime(e.elapsedMs) : 'FIN';
+        cpText = e.elapsedMs ? formatRaceTime(e.elapsedMs) : '完赛';
       } else if (e.forfeited) {
-        cpText = 'OUT';
+        cpText = '出局';
       } else {
-        cpText = 'CP ' + (e.cpIndex || 0) + '/' + (e.cpTotal || 0);
+        cpText = '检查点 ' + (e.cpIndex || 0) + '/' + (e.cpTotal || 0);
       }
       html += '<div class="' + classes + '">'
         + '<span class="sk-mp-standings-rank">' + (i + 1) + '</span>'

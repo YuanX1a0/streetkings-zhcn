@@ -18,7 +18,7 @@ local blipCatRegistered = false
 local function registerStuntBlipCategory()
     if blipCatRegistered then return end
     blipCatRegistered = true
-    AddTextEntry(('BLIP_CAT_%d'):format(BLIP_CAT_STUNT), 'Stunt Jumps')
+    AddTextEntry(('BLIP_CAT_%d'):format(BLIP_CAT_STUNT), '特技跳台')
 end
 
 local function normalizeAngle(a)

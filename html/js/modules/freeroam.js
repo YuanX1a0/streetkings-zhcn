@@ -58,7 +58,7 @@
       return text;
     }
 
-    return 'Press ' + controllerGlyphs.getLabel(key) + ' to Start';
+    return '按 ' + controllerGlyphs.getLabel(key) + ' 开始';
   }
 
   controllerGlyphs.onChange(function () {
@@ -98,16 +98,16 @@
         elPromptTxt.style.display = 'none';
         elPromptRich.style.display = 'flex';
         elPromptTitle.textContent = e.data.title || '';
-        elPromptType.textContent = e.data.eventType || 'Race';
+        elPromptType.textContent = e.data.eventType || '竞速';
         if (e.data.vehicleClass) {
-          elPromptClass.textContent = e.data.vehicleClass + ' Class';
+          elPromptClass.textContent = e.data.vehicleClass + ' 级';
           elPromptClass.style.display = '';
         } else {
           elPromptClass.style.display = 'none';
         }
         elPromptPb.textContent = e.data.personalBest != null
           ? 'PB ' + formatPromptTime(e.data.personalBest)
-          : 'No Personal Best';
+          : '暂无个人最佳';
         lastPromptUsesDefaultActionText = !e.data.text;
         elPromptAction.textContent = formatPromptActionText(e.data.key, e.data.text);
       } else {

@@ -10,7 +10,7 @@ local speedCameraBlipCategoryRegistered = false
 local function registerSpeedCameraBlipCategory()
     if speedCameraBlipCategoryRegistered then return end
     speedCameraBlipCategoryRegistered = true
-    AddTextEntry(('BLIP_CAT_%d'):format(SPEED_CAMERA_BLIP_CATEGORY), 'Speed Camera')
+    AddTextEntry(('BLIP_CAT_%d'):format(SPEED_CAMERA_BLIP_CATEGORY), '测速摄像头')
 end
 
 -- Credit: The scaleform guy (CFX discord)  --------------------------------------

@@ -110,7 +110,7 @@ local function buildModList(vehicle, shopTypeKey, progressionData)
             local basePrice = SKShopShared.getModPrice(shopTypeKey, modType, 0)
             local count = SKShopShared.getVehicleModOptionCount(vehicle, modType)
             if count > 0 then
-                local options = { { index = -1, key = SKProgression.getModOptionKey(modType, -1), name = 'Stock', locked = false } }
+                local options = { { index = -1, key = SKProgression.getModOptionKey(modType, -1), name = '原厂', locked = false } }
                 for i = 0, count - 1 do
                     local name = SKProgression.MOD_TYPE_NAMES[modType]
                     if not SKShopShared.isToggleModType(modType) then
@@ -118,7 +118,7 @@ local function buildModList(vehicle, shopTypeKey, progressionData)
                         name = GetLabelText(labelKey)
                     end
                     if not name or name == 'NULL' or name == '' then
-                        name = (SKProgression.MOD_TYPE_NAMES[modType] or 'Mod') .. ' ' .. (i + 1)
+                        name = (SKProgression.MOD_TYPE_NAMES[modType] or '改装件') .. ' ' .. (i + 1)
                     end
                     local key = SKProgression.getModOptionKey(modType, i)
                     local unlockLevel = progressionData and progressionData.unlockLevels[key] or nil
@@ -139,7 +139,7 @@ local function buildModList(vehicle, shopTypeKey, progressionData)
                 end
                 mods[#mods + 1] = {
                     modType = modType,
-                    name    = SKProgression.MOD_TYPE_NAMES[modType] or ('Mod ' .. modType),
+                    name    = SKProgression.MOD_TYPE_NAMES[modType] or ('改装件 ' .. modType),
                     current = SKShopShared.getInstalledModIndex(vehicle, modType),
                     basePrice = basePrice,
                     options = options,
@@ -365,27 +365,27 @@ function SKShop.registerShopState(shopTypeKey)
                     }
                     table.insert(mods, {
                         modType   = 'gearbox',
-                        name      = 'Gearbox',
+                        name      = '变速箱',
                         current   = gearboxIndex,
                         isGearbox = true,
                         basePrice = SKShopShared.GEARBOX_PRICES.beginner,
                         options   = {
-                            { index = -1, key = 'gearbox:none',     name = 'Stock (Automatic)', price = 0,                                    locked = false },
-                            { index = 0,  key = 'gearbox:beginner', name = 'Beginner Manual',   price = SKShopShared.GEARBOX_PRICES.beginner,  locked = false },
-                            { index = 1,  key = 'gearbox:expert',   name = 'Expert Manual',     price = SKShopShared.GEARBOX_PRICES.expert,    locked = false },
+                            { index = -1, key = 'gearbox:none',     name = '原厂（自动挡）',   price = 0,                                    locked = false },
+                            { index = 0,  key = 'gearbox:beginner', name = '初级手动挡',       price = SKShopShared.GEARBOX_PRICES.beginner,  locked = false },
+                            { index = 1,  key = 'gearbox:expert',   name = '专家手动挡',       price = SKShopShared.GEARBOX_PRICES.expert,    locked = false },
                         },
                     })
                     table.insert(mods, {
                         modType   = 'nitrous',
-                        name      = 'Nitrous',
+                        name      = '氮气加速',
                         current   = nitrousIndex,
                         isNitrous = true,
                         basePrice = SKShopShared.NITROUS_PRICES.street,
                         options   = {
-                            { index = -1, key = 'nitrous:none',            name = 'No Nitrous',     price = 0,                                  locked = false },
-                            { index = 0,  key = nitrousUnlockKeys.street,  name = 'Street Nitrous', price = SKShopShared.NITROUS_PRICES.street, locked = nitrousLocked.street, unlockLevel = nitrousUnlockLevels.street },
-                            { index = 1,  key = nitrousUnlockKeys.sport,   name = 'Sport Nitrous',  price = SKShopShared.NITROUS_PRICES.sport,  locked = nitrousLocked.sport,  unlockLevel = nitrousUnlockLevels.sport },
-                            { index = 2,  key = nitrousUnlockKeys.race,    name = 'Race Nitrous',   price = SKShopShared.NITROUS_PRICES.race,   locked = nitrousLocked.race,   unlockLevel = nitrousUnlockLevels.race },
+                            { index = -1, key = 'nitrous:none',            name = '无氮气',         price = 0,                                  locked = false },
+                            { index = 0,  key = nitrousUnlockKeys.street,  name = '街道氮气',       price = SKShopShared.NITROUS_PRICES.street, locked = nitrousLocked.street, unlockLevel = nitrousUnlockLevels.street },
+                            { index = 1,  key = nitrousUnlockKeys.sport,   name = '运动氮气',       price = SKShopShared.NITROUS_PRICES.sport,  locked = nitrousLocked.sport,  unlockLevel = nitrousUnlockLevels.sport },
+                            { index = 2,  key = nitrousUnlockKeys.race,    name = '竞速氮气',       price = SKShopShared.NITROUS_PRICES.race,   locked = nitrousLocked.race,   unlockLevel = nitrousUnlockLevels.race },
                         },
                     })
                 end
@@ -396,14 +396,14 @@ function SKShop.registerShopState(shopTypeKey)
                     local neonLocked = neonUnlockLevel ~= nil and not (currentVehicleProgression and currentVehicleProgression.unlocks[neonUnlockKey])
                     table.insert(mods, {
                         modType   = 'neons',
-                        name      = 'Neons',
+                        name      = '霓虹灯',
                         current   = neons and 0 or -1,
                         isNeon    = true,
                         basePrice = SKShopShared.NEON_PRICE,
                         neons     = neons,
                         options   = {
-                            { index = -1, key = 'neons:none', name = 'No Neons', locked = false, price = 0 },
-                            { index = 0,  key = neonUnlockKey, name = 'Neon Kit', locked = neonLocked, unlockLevel = neonUnlockLevel, price = SKShopShared.NEON_PRICE },
+                            { index = -1, key = 'neons:none', name = '无霓虹灯', locked = false, price = 0 },
+                            { index = 0,  key = neonUnlockKey, name = '霓虹灯套件', locked = neonLocked, unlockLevel = neonUnlockLevel, price = SKShopShared.NEON_PRICE },
                         },
                     })
                 end
@@ -596,7 +596,7 @@ local function setupLocationPoints(location)
                     interactable = true,
                 })
                 lib.callback.await('streetkings:shop:discover', false, location.id)
-                SKNotify({ type = 'success', title = location.name .. ' Discovered!' })
+                SKNotify({ type = 'success', title = location.name .. ' 已发现！' })
             end
         end,
     })
@@ -608,7 +608,7 @@ local function setupLocationPoints(location)
 
         onEnter = function()
             promptKey = SKInput.getInteractLabel()
-            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. location.name })
+            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. location.name })
         end,
 
         onExit = function()
@@ -620,7 +620,7 @@ local function setupLocationPoints(location)
             local nextPromptKey = SKInput.getInteractLabel()
             if nextPromptKey ~= promptKey then
                 promptKey = nextPromptKey
-                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. location.name })
+                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. location.name })
             end
             if SKInput.isInteractJustReleased() then
                 SKShop.enter(location)

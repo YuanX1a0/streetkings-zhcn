@@ -10,7 +10,7 @@ RegisterNetEvent('streetkings:messages:newMessage', function(msg)
             SendNUIMessage({
                 type = 'missions:subtitle',
                 speaker = '',
-                body = ('Use [%s] to open your phone!'):format(phoneKey),
+                body = ('按 [%s] 打开手机！'):format(phoneKey),
                 duration = 5000,
             })
         end

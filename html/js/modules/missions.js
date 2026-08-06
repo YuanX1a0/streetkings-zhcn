@@ -49,7 +49,7 @@
   }
 
   function showBanner(title, subtitleText, kicker) {
-    bannerKicker.textContent = kicker || 'New Mission';
+    bannerKicker.textContent = kicker || '新任务';
     bannerTitle.textContent = title || '';
     bannerSub.textContent = subtitleText || '';
     banner.style.display = 'flex';
@@ -122,14 +122,14 @@
     hideHud();
   }
 
-  var tooCloseTexts = ["He'll see you!", "Back off!", "Way too close!", "You're on his bumper!"];
-  var tooFarTexts   = ["Losing him!", "He's getting away!", "Close the gap!", "Don't lose sight!"];
-  var spottedTexts  = ["In his mirror!", "He's checking his mirrors!", "You've been clocked!"];
-  var losingTexts   = ["You're falling behind", "Pick up the pace", "Don't let him slip"];
+  var tooCloseTexts = ["他要发现你了！", "退远点！", "太近了！", "你都贴上他车屁股了！"];
+  var tooFarTexts   = ["要跟丢了！", "他要跑掉了！", "拉近距离！", "别跟丢了！"];
+  var spottedTexts  = ["他看见后视镜了！", "他在看后视镜！", "你被发现了！"];
+  var losingTexts   = ["你落后了", "加快速度", "别让他溜了"];
 
-  var susMild     = ["He's checking his mirrors", "Something feels off", "Easy... he might notice"];
-  var susUrgent   = ["He's slowing down to look", "He knows someone's behind him", "He definitely noticed something"];
-  var susCritical = ["He's about to bolt!", "One more second and you're done!", "Pull back NOW"];
+  var susMild     = ["他在看后视镜", "有点不对劲", "稳住……他可能会发现"];
+  var susUrgent   = ["他减速在观察", "他知道有人在后面", "他绝对察觉到了什么"];
+  var susCritical = ["他准备要跑了！", "再晚一秒你就完了！", "马上退后"];
 
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -154,9 +154,9 @@
     if (data.zone !== lastTailZone) {
       lastTailZone = data.zone;
       if (data.zone === 'safe') {
-        cachedStatusText = 'Tailing';
+        cachedStatusText = '尾随中';
       } else if (data.zone === 'warnClose' || data.zone === 'warnFar') {
-        cachedStatusText = data.zone === 'warnClose' ? 'Too close' : 'Too far';
+        cachedStatusText = data.zone === 'warnClose' ? '太近了' : '太远了';
       } else {
         cachedStatusText = data.zone === 'tooClose' ? pick(tooCloseTexts) : pick(tooFarTexts);
       }
@@ -191,7 +191,7 @@
 
   function showComplete(payload) {
     if (!payload) return;
-    completeTitle.textContent = payload.missionTitle || 'Mission Complete';
+    completeTitle.textContent = payload.missionTitle || '任务完成';
     completeRewards.innerHTML = '';
     var r = payload.rewards || {};
     if (r.cash) {
@@ -221,14 +221,14 @@
         showTracker(m);
         if (m.title && currentMissionId !== m.title) {
           currentMissionId = m.title;
-          showBanner(m.title, m.subtitle, 'New Mission');
+          showBanner(m.title, m.subtitle, '新任务');
         }
         break;
       case 'missions:pending':
         hideTracker();
         break;
       case 'missions:banner':
-        showBanner(d.title, d.subtitle, d.kicker || 'New Mission');
+        showBanner(d.title, d.subtitle, d.kicker || '新任务');
         break;
       case 'missions:hide':
         hideTracker();
@@ -239,7 +239,7 @@
         showSubtitle(d);
         break;
       case 'missions:cutsceneStart':
-        if (d.title) showBanner(d.title, d.subtitle, 'Cutscene');
+        if (d.title) showBanner(d.title, d.subtitle, '过场动画');
         break;
       case 'missions:cutsceneEnd':
         if (subtitleTimer) clearTimeout(subtitleTimer);
@@ -257,21 +257,21 @@
         break;
       case 'missions:tailFailed':
         var failHeadlines = {
-          spotted: 'HE SAW YOU',
-          spooked: 'YOU SPOOKED HIM',
-          lost: 'YOU LOST HIM',
-          timeout: 'TOO SLOW',
-          target_lost: 'TARGET GONE',
+          spotted: '他看见你了',
+          spooked: '你打草惊蛇了',
+          lost: '你跟丢了',
+          timeout: '太慢了',
+          target_lost: '目标不见了',
         };
         var failSubs = {
-          spotted: 'Cover blown.',
-          spooked: 'He bolted.',
-          lost: 'Too far behind.',
-          timeout: 'Took too long.',
-          target_lost: 'Target vanished.',
+          spotted: '暴露了。',
+          spooked: '他跑了。',
+          lost: '落后太远。',
+          timeout: '花的时间太长了。',
+          target_lost: '目标消失了。',
         };
         tail.classList.add('is-failed');
-        tailStatus.textContent = failHeadlines[d.reason] || 'FAILED';
+        tailStatus.textContent = failHeadlines[d.reason] || '任务失败';
         tailStatus.classList.remove('is-safe', 'is-warn');
         tailStatus.classList.add('is-danger');
         tailAlert.textContent = failSubs[d.reason] || '';
@@ -294,7 +294,7 @@
         break;
       case 'missions:completed':
         var payload = d.payload || {};
-        payload.missionTitle = (tracker && trackerTitle.textContent) || 'Mission Complete';
+        payload.missionTitle = (tracker && trackerTitle.textContent) || '任务完成';
         showComplete(payload);
         hideTracker();
         currentMissionId = null;

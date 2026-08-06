@@ -241,11 +241,11 @@ function SKEventsDaily.maybeSendDailyPlaylistMessage(source, playlistPayload)
         names[#names + 1] = playlistPayload.entries[i].name
     end
 
-    local body = ([[Today's featured runs for %s class are live.
+    local body = ([[%s 级别的今日精选赛事已上线。
 
-Check your map for the full list.
+查看地图即可查看完整列表。
 
-Complete them all in the day for a special reward.]]):format(playlistPayload.vehicleClass ~= '' and playlistPayload.vehicleClass or 'No Ride')
+当天完成全部赛事，可获得特殊奖励。]]):format(playlistPayload.vehicleClass ~= '' and playlistPayload.vehicleClass or '无座驾')
 
     SKMessages.enqueueDelayed(source, cfg.MESSAGE_SENDER, cfg.MESSAGE_AVATAR, body, 60)
     eventState.lastSeenPlaylist = playlistPayload.dayKey
@@ -256,10 +256,10 @@ end
 ---@return table[]
 function SKEventsDaily.buildCategories(source)
     local cats = {}
-    local groupOrder = { 'Daily Events', 'Street Races', 'Race Events', 'Deliveries', 'Rampage', 'Stunt Jumps', 'Speed Traps' }
+    local groupOrder = { '每日赛事', '街头竞速', '竞速赛事', '送货赛', '狂暴赛', '特技跳跃', '测速点' }
     local playlistSet = SKEventsDaily.buildDailyPlaylistSet()
 
-    cats[#cats + 1] = { id = 'npc_street', label = 'NPC Street Races', scoreType = 'wl', group = 'Street Races' }
+    cats[#cats + 1] = { id = 'npc_street', label = 'NPC 街头竞速', scoreType = 'wl', group = '街头竞速' }
 
     for _, def in pairs(SKEvents) do
         if type(def) ~= 'table' or not def.id then goto nextEvent end
@@ -269,12 +269,12 @@ function SKEventsDaily.buildCategories(source)
                 id = def.id,
                 label = def.name,
                 scoreType = 'points',
-                group = 'Rampage',
+                group = '狂暴赛',
             }
         else
-            local group = playlistSet[def.id] and 'Daily Events' or 'Race Events'
+            local group = playlistSet[def.id] and '每日赛事' or '竞速赛事'
             if def.type == EventType.DELIVERY and not playlistSet[def.id] then
-                group = 'Deliveries'
+                group = '送货赛'
             end
 
             cats[#cats + 1] = {
@@ -290,13 +290,13 @@ function SKEventsDaily.buildCategories(source)
 
     if SKSpeedCameras then
         for _, cam in ipairs(SKSpeedCameras) do
-            cats[#cats + 1] = { id = cam.id, label = cam.name, scoreType = 'speed', group = 'Speed Traps' }
+            cats[#cats + 1] = { id = cam.id, label = cam.name, scoreType = 'speed', group = '测速点' }
         end
     end
 
     if SKStuntJumps then
         for _, jump in pairs(SKStuntJumps) do
-            cats[#cats + 1] = { id = jump.id, label = jump.name, scoreType = 'points', group = 'Stunt Jumps' }
+            cats[#cats + 1] = { id = jump.id, label = jump.name, scoreType = 'points', group = '特技跳跃' }
         end
     end
 

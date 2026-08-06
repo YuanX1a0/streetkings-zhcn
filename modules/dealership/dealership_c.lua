@@ -75,7 +75,7 @@ end
 local function registerDealershipBlipCategory()
     if dealershipBlipCategoryRegistered then return end
     dealershipBlipCategoryRegistered = true
-    AddTextEntry(('BLIP_CAT_%d'):format(DEALERSHIP_BLIP_CATEGORY), 'Dealerships')
+    AddTextEntry(('BLIP_CAT_%d'):format(DEALERSHIP_BLIP_CATEGORY), '车行')
 end
 
 ---@param location table
@@ -386,7 +386,7 @@ local function setupLocationPoints(location)
                     interactable = true,
                 })
                 lib.callback.await('streetkings:dealership:discover', false, location.id)
-                SKNotify({ type = 'success', title = location.name .. ' Discovered!' })
+                SKNotify({ type = 'success', title = location.name .. ' 已发现！' })
             end
         end,
     })
@@ -398,7 +398,7 @@ local function setupLocationPoints(location)
 
         onEnter = function()
             promptKey = SKInput.getInteractLabel()
-            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. location.name })
+            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. location.name })
         end,
 
         onExit = function()
@@ -410,7 +410,7 @@ local function setupLocationPoints(location)
             local nextPromptKey = SKInput.getInteractLabel()
             if nextPromptKey ~= promptKey then
                 promptKey = nextPromptKey
-                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. location.name })
+                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. location.name })
             end
             if SKInput.isInteractJustReleased() then
                 SKDealership.enter(location)

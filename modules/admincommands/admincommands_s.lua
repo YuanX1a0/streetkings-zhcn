@@ -3,7 +3,7 @@ local MONEY_PATHS = {
 }
 
 lib.addCommand('tp', {
-    help = 'Teleport to coordinates',
+    help = '传送到指定坐标',
     restricted = 'group.admin',
 }, function(source, _, raw)
     local values = {}
@@ -21,14 +21,14 @@ lib.addCommand('tp', {
 end)
 
 lib.addCommand({'tpm', 'warp'}, {
-    help = 'Teleport to waypoint marker',
+    help = '传送到目的地标记',
     restricted = 'group.admin',
 }, function(source)
     TriggerClientEvent('streetkings:admin:teleportMarker', source)
 end)
 
 lib.addCommand('logout', {
-    help = 'Save and return to main menu',
+    help = '保存并返回主菜单',
     restricted = 'group.admin',
 }, function(source)
     if SKSaves.hasActiveSave(source) then
@@ -39,11 +39,11 @@ lib.addCommand('logout', {
 end)
 
 lib.addCommand('givemoney', {
-    help = 'Give money to a player',
+    help = '给玩家金钱',
     params = {
-        { name = 'id',     help = 'Player server ID',  type = 'playerId' },
-        { name = 'type',   help = 'cash',              type = 'string'   },
-        { name = 'amount', help = 'Amount to give',    type = 'number'   },
+        { name = 'id',     help = '玩家服务器ID',  type = 'playerId' },
+        { name = 'type',   help = '现金 (cash)',    type = 'string'   },
+        { name = 'amount', help = '给予的金额',    type = 'number'   },
     },
     restricted = 'group.admin',
 }, function(_, args)
@@ -53,11 +53,11 @@ lib.addCommand('givemoney', {
 end)
 
 lib.addCommand('setmoney', {
-    help = 'Set money for a player',
+    help = '设置玩家的金钱',
     params = {
-        { name = 'id',     help = 'Player server ID',  type = 'playerId' },
-        { name = 'type',   help = 'cash',              type = 'string'   },
-        { name = 'amount', help = 'Amount to set',     type = 'number'   },
+        { name = 'id',     help = '玩家服务器ID',  type = 'playerId' },
+        { name = 'type',   help = '现金 (cash)',    type = 'string'   },
+        { name = 'amount', help = '设置的金额',     type = 'number'   },
     },
     restricted = 'group.admin',
 }, function(_, args)
@@ -67,7 +67,7 @@ lib.addCommand('setmoney', {
 end)
 
 lib.addCommand('v3', {
-    help = 'Copy current position as vector3 to clipboard',
+    help = '复制当前坐标（vector3）到剪贴板',
     restricted = 'group.admin',
 }, function(source)
     local coords = GetEntityCoords(GetPlayerPed(source))
@@ -75,7 +75,7 @@ lib.addCommand('v3', {
 end)
 
 lib.addCommand('v4', {
-    help = 'Copy current position and heading as vector4 to clipboard',
+    help = '复制当前坐标与朝向（vector4）到剪贴板',
     restricted = 'group.admin',
 }, function(source)
     local ped    = GetPlayerPed(source)
@@ -85,9 +85,9 @@ lib.addCommand('v4', {
 end)
 
 lib.addCommand('time', {
-    help = 'Set the server time',
+    help = '设置服务器时间',
     params = {
-        { name = 'hour', help = 'Hour (0–23)', type = 'number' },
+        { name = 'hour', help = '小时（0–23）', type = 'number' },
     },
     restricted = 'group.admin',
 }, function(_, args)
@@ -102,9 +102,9 @@ local VALID_WEATHERS = {
 }
 
 lib.addCommand('weather', {
-    help = 'Set the server weather',
+    help = '设置服务器天气',
     params = {
-        { name = 'weather', help = 'Weather type (e.g. CLEAR, RAIN, FOGGY)', type = 'string' },
+        { name = 'weather', help = '天气类型（例如 CLEAR、RAIN、FOGGY）', type = 'string' },
     },
     restricted = 'group.admin',
 }, function(_, args)

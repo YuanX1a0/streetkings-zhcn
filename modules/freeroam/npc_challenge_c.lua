@@ -173,7 +173,7 @@ local function runCountdown(playerVeh, npcVeh)
     SetVehicleHandbrake(playerVeh, true)
     SetVehicleHandbrake(npcVeh, true)
 
-    SKNotify({ title = 'Challenge Accepted!', type = 'info', duration = 2000 })
+    SKNotify({ title = '挑战已接受！', type = 'info', duration = 2000 })
     Wait(1500)
 
     for _, count in ipairs({ 3, 2, 1 }) do
@@ -298,14 +298,14 @@ local function startChallenge(npcVeh, npcPed)
 
         local gs = SKC.GetGameState()
         if gs ~= GameState.FREEROAM and gs ~= GameState.MISSION then
-            SKNotify({ title = 'Challenge Cancelled', type = 'warning' })
+            SKNotify({ title = '挑战已取消', type = 'warning' })
             TriggerServerEvent('streetkings:npcchallenge:cancel')
             cleanup()
             return
         end
 
         if not IsPedInAnyVehicle(ped, false) or IsEntityDead(ped) then
-            SKNotify({ title = 'Challenge Forfeited', type = 'error' })
+            SKNotify({ title = '挑战已放弃', type = 'error' })
             TriggerServerEvent('streetkings:npcchallenge:cancel')
             cleanup()
             return
@@ -358,10 +358,10 @@ local function startChallenge(npcVeh, npcPed)
 
     SendNUIMessage({
         type    = 'event:results',
-        name    = 'Street Challenge',
+        name    = '街头挑战',
         elapsed = elapsedMs / 1000.0,
         passed  = won,
-        verdict = won and 'YOU WON' or 'YOU LOST',
+        verdict = won and '你赢了' or '你输了',
         summary = amount.reward and amount.reward.summary or '',
         reward  = rewardData,
         continueKey = SKInput.getInteractLabel(),
@@ -532,7 +532,7 @@ local function startScanning()
                 if npcPed then
                     declinedNpcs[npcPed] = true
                 end
-                SKNotify({ title = 'They declined to race you!', type = 'warning' })
+                SKNotify({ title = '他们拒绝和你比赛！', type = 'warning' })
                 if npcPed and DoesEntityExist(npcPed) then
                     playPedSpeech(npcPed, 'GENERIC_NO')
                 end

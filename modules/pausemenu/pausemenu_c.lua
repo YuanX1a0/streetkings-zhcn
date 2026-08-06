@@ -181,7 +181,7 @@ end)
 
 lib.addKeybind({
     name        = 'sk_pausemenu',
-    description = 'Toggle Pause Menu',
+    description = '切换暂停菜单',
     defaultKey  = 'ESCAPE',
     onPressed   = function()
         if not menuOpen and SKC.GetGameState() ~= GameState.MAIN_MENU then

@@ -30,7 +30,7 @@ end
 ---@param source integer
 ---@return string
 local function getPlayerName(source)
-    return GetPlayerName(source) or ('Player ' .. source)
+    return GetPlayerName(source) or ('玩家 ' .. source)
 end
 
 lib.callback.register('streetkings:property:getOnlinePlayers', function(source)
@@ -86,7 +86,7 @@ lib.callback.register('streetkings:property:sendInvite', function(source, proper
         sentAt = sentAt,
     }
 
-    SKMessages.enqueue(targetSource, inviterName, 'property', 'Join me at ' .. entry.name .. '!', nil, {
+    SKMessages.enqueue(targetSource, inviterName, 'property', '来 ' .. entry.name .. ' 找我！', nil, {
         kind = 'propertyInvite',
         propertyId = propertyId,
         inviterName = inviterName,

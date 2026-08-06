@@ -34,7 +34,7 @@
     if (scoreType === 'wl') {
       var w = entry.wins != null ? entry.wins : 0;
       var l = entry.losses != null ? entry.losses : 0;
-      return w + 'W / ' + l + 'L';
+      return w + '胜 / ' + l + '负';
     }
     if (scoreType === 'speed') return value + ' MPH';
     if (scoreType === 'points') return value.toLocaleString() + ' PTS';
@@ -47,13 +47,13 @@
       if (typeof pb === 'object' && pb.wins != null) {
         var total = pb.wins + pb.losses;
         var pct = total > 0 ? Math.round((pb.wins / total) * 100) : 0;
-        return 'Your record: ' + pb.wins + 'W / ' + pb.losses + 'L (' + pct + '%)';
+        return '你的战绩：' + pb.wins + '胜 / ' + pb.losses + '负（' + pct + '%）';
       }
       return '';
     }
-    if (scoreType === 'speed') return 'Personal best: ' + pb + ' MPH';
-    if (scoreType === 'points') return 'Personal best: ' + pb.toLocaleString() + ' PTS';
-    return 'Personal best: ' + formatTime(pb);
+    if (scoreType === 'speed') return '个人最佳：' + pb + ' MPH';
+    if (scoreType === 'points') return '个人最佳：' + pb.toLocaleString() + ' PTS';
+    return '个人最佳：' + formatTime(pb);
   }
 
   function buildSidebar(cats) {
@@ -144,13 +144,13 @@
     updateActiveCat(catId);
     updateActivePeriod(activePeriod);
 
-    if (elList) elList.innerHTML = '<div class="phone-lb-empty">Loading...</div>';
+    if (elList) elList.innerHTML = '<div class="phone-lb-empty">加载中...</div>';
     if (elPersonal) elPersonal.style.display = 'none';
 
     SK.nui.post('leaderboard:getData', { categoryId: catId, period: activePeriod }).done(function (data) {
       if (activeCatId !== catId) return;
       if (elTitle && cat) {
-        elTitle.textContent = data && data.vehicleClass ? (cat.label + ' - ' + data.vehicleClass + ' Class') : cat.label;
+        elTitle.textContent = data && data.vehicleClass ? (cat.label + ' - ' + data.vehicleClass + ' 级') : cat.label;
       }
       renderRows(data);
     });
@@ -189,7 +189,7 @@
       if (categories.length > 0) {
         loadCategory(categories[0].id, 'all');
       } else {
-        if (elList) elList.innerHTML = '<div class="phone-lb-empty">No events available</div>';
+        if (elList) elList.innerHTML = '<div class="phone-lb-empty">暂无可用赛事</div>';
       }
     });
   });

@@ -8,7 +8,7 @@ handler.requiresFreeroam = true
 function handler.start(ctx)
     SendNUIMessage({
         type = 'missions:objectiveHint',
-        text = 'Enter a race from the phone to continue.',
+        text = '从手机进入一场比赛以继续。',
     })
     return {
         remove = function()

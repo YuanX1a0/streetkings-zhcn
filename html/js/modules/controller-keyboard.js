@@ -12,7 +12,7 @@
   ];
 
   var ACTION_KEYS = { BKSP: true, DONE: true, SPACE: true };
-  var ACTION_LABELS = { BKSP: 'BKSP', SPACE: 'SPACE', DONE: 'DONE' };
+  var ACTION_LABELS = { BKSP: '退格', SPACE: '空格', DONE: '完成' };
 
   var root      = document.getElementById('skControllerKeyboard');
   var titleEl   = document.getElementById('skCkTitle');
@@ -184,10 +184,10 @@
 
   function renderHints() {
     var g = SK.controllerGlyphs;
-    hintConfirm.innerHTML = g.getHtml('A', 'sk-ck-hint-glyph') + ' Type';
-    hintBack.innerHTML    = g.getHtml('B', 'sk-ck-hint-glyph') + ' Cancel';
-    hintDelete.innerHTML  = g.getHtml('X', 'sk-ck-hint-glyph') + ' Delete';
-    hintShift.innerHTML   = g.getHtml('LB', 'sk-ck-hint-glyph') + ' Shift';
+    hintConfirm.innerHTML = g.getHtml('A', 'sk-ck-hint-glyph') + ' 输入';
+    hintBack.innerHTML    = g.getHtml('B', 'sk-ck-hint-glyph') + ' 取消';
+    hintDelete.innerHTML  = g.getHtml('X', 'sk-ck-hint-glyph') + ' 删除';
+    hintShift.innerHTML   = g.getHtml('LB', 'sk-ck-hint-glyph') + ' 大写';
   }
 
   function handleAction(action) {
@@ -211,7 +211,7 @@
       opts = options || {};
       typed = '';
       shifted = false;
-      titleEl.textContent = opts.title || 'Enter Text';
+      titleEl.textContent = opts.title || '输入文本';
       updateDisplay();
       updateKeyLabels();
       setFocus(1, 0);

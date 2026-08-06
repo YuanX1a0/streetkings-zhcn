@@ -3,9 +3,9 @@
 /* -------------------------------------------------------------------------- */
 
 :root {
-  --sk-font-display: 'Permanent Marker', cursive;
-  --sk-font-body: 'Bebas Neue', sans-serif;
-  --sk-font-ui: 'Inter', system-ui, sans-serif;
+  --sk-font-display: 'Permanent Marker', 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Noto Sans SC', cursive;
+  --sk-font-body: 'Bebas Neue', 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --sk-font-ui: 'Inter', 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
 
   --sk-color-chalk: #f5f0e6;
   --sk-color-spray: #ffd147;

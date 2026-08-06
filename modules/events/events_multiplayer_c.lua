@@ -160,7 +160,7 @@ end
 ---@return boolean
 local function canInitiateMultiplayerJoin()
     if SKC.GetGameState() ~= GameState.FREEROAM then
-        notify('You cannot join while in this state.', 'error')
+        notify('当前状态下无法加入。', 'error')
         return false
     end
     if SKPolice.hasWantedLevel() then
@@ -346,7 +346,7 @@ local function runRaceCheckpointLoop(race, ped)
         end
         race.waypointId = SKWaypoint.Create({
             coords = cp,
-            text = isLast and 'FINISH' or 'CHECKPOINT',
+            text = isLast and '终点' or '检查点',
             color = '#ffd200',
             icon = isLast and 'flag-checkered' or 'circle-dot',
             showDist = true,
@@ -474,7 +474,7 @@ local function onRaceEnter(prevState)
         local prepModelLabel = SK.GetVehicleModelLabel(prepVeh)
         local result = lib.callback.await('streetkings:mp:prepareRaceVehicle', false, prepModelLabel)
         if not result or result.ok ~= true or not activeRace then
-            notify('Failed to start race.', 'error')
+            notify('比赛启动失败。', 'error')
             SKC.SetGameState(GameState.FREEROAM)
             return
         end
@@ -486,7 +486,7 @@ local function onRaceEnter(prevState)
 
         local vehicle = awaitVehicle(result.netId, 15000)
         if not vehicle then
-            notify('Failed to prepare race vehicle.', 'error')
+            notify('比赛车辆准备失败。', 'error')
             SKC.SetGameState(GameState.FREEROAM)
             return
         end
@@ -552,7 +552,7 @@ local function onRaceEnter(prevState)
         activeRace.elapsedMs = elapsedMs
         lib.callback.await('streetkings:mp:finish', false, elapsedMs)
 
-        notify('Finished. Waiting for others...', 'info')
+        notify('已完赛，正在等待其他玩家……', 'info')
     end)
 end
 
@@ -683,7 +683,7 @@ function SKMultiplayer.hostRace(eventId, options)
     CreateThread(function()
         local result = lib.callback.await('streetkings:events:createRaceLobby', false, eventId, options)
         if not result or result.ok ~= true then
-            notify('Could not open lobby: ' .. tostring(result and result.reason or 'unknown'), 'error')
+            notify('无法创建房间：' .. tostring(result and result.reason or 'unknown'), 'error')
             return
         end
 
@@ -700,15 +700,15 @@ function SKMultiplayer.joinLobbyFromMessage(lobbyId)
         local result = lib.callback.await('streetkings:events:joinRaceLobby', false, lobbyId)
         if not result or result.ok ~= true then
             local reason = result and result.reason or 'unknown'
-            local msg = 'Could not join lobby.'
+            local msg = '无法加入房间。'
             if reason == 'class_mismatch' then
-                msg = ('Class mismatch: host requires %s.'):format(result.hostClass or '—')
+                msg = ('级别不匹配：房主需要 %s 级别的车辆。'):format(result.hostClass or '—')
             elseif reason == 'lobby_full' then
-                msg = 'Lobby is full.'
+                msg = '房间已满。'
             elseif reason == 'lobby_missing' or reason == 'lobby_started' then
-                msg = 'That lobby is no longer available.'
+                msg = '该房间已不存在。'
             elseif reason == 'no_active_vehicle' then
-                msg = 'No active vehicle.'
+                msg = '当前没有可用的车辆。'
             end
             notify(msg, 'error')
             return
@@ -760,7 +760,7 @@ function SKMultiplayer.startRaceNow()
     CreateThread(function()
         local result = lib.callback.await('streetkings:events:startRaceNow', false)
         if not result or result.ok ~= true then
-            notify('Could not start race.', 'error')
+            notify('无法开始比赛。', 'error')
             return
         end
         SKPhone.close()
@@ -778,7 +778,7 @@ function SKMultiplayer.requestForfeit()
             if activeRace then
                 activeRace.forfeited = false
             end
-            notify('Could not forfeit race.', 'error')
+            notify('无法弃赛。', 'error')
             return
         end
 
@@ -829,12 +829,12 @@ RegisterNetEvent('streetkings:mp:lobbyClosed', function(payload)
     local state = SKC.GetGameState()
     if state == GameState.MULTIPLAYER_LOBBY then
         if reason == 'expired' then
-            notify('Lobby expired.', 'warning')
+            notify('房间已到期。', 'warning')
         elseif reason == 'finished' then
             -- no-op; results flow handles exit
             return
         else
-            notify('Lobby closed.', 'info')
+            notify('房间已关闭。', 'info')
         end
         activeLobby = nil
         pendingSeamlessReturn = payload and payload.seamless == true
@@ -902,9 +902,9 @@ RegisterNetEvent('streetkings:mp:raceResults', function(payload)
             dnf         = my and my.dnf == true or false,
             forfeited   = my and my.forfeited == true or false,
             passed      = my and not didNotFinish or nil,
-            verdict     = my and my.dnf and 'DNF'
-                or (my and my.forfeited and 'FORFEITED')
-                or (myPos == 1 and 'VICTORY' or ('P' .. tostring(myPos))),
+            verdict     = my and my.dnf and '未完赛'
+                or (my and my.forfeited and '已弃赛')
+                or (myPos == 1 and '冠军' or ('第' .. tostring(myPos) .. '名')),
             reward      = my and my.reward or nil,
             vehicleClass = payload.vehicleClass,
             continueKey  = SKInput.getInteractLabel(),

@@ -23,7 +23,7 @@
 SKEvents = {
     rampage_del_perro = {
         id       = 'rampage_del_perro',
-        name     = 'Del Perro Rampage',
+        name     = '德尔佩罗狂暴赛',
         type     = EventType.RAMPAGE,
         start    = vector4(-1841.7855, -1226.3541, 12.5109, 312.9970),
         duration = 150,
@@ -31,7 +31,7 @@ SKEvents = {
 
     rampage_terminal = {
         id       = 'rampage_terminal',
-        name     = 'Terminal Rampage',
+        name     = '码头狂暴赛',
         type     = EventType.RAMPAGE,
         start    = vector4(-1821.2888, -2808.8928, 13.3479, 147.3008),
         duration = 150,
@@ -39,7 +39,7 @@ SKEvents = {
 
     rampage_mirror_park = {
         id       = 'rampage_mirror_park',
-        name     = 'Mirror Park Madness',
+        name     = '镜园公园疯狂赛',
         type     = EventType.RAMPAGE,
         start    = vector4(1383.8683, -600.1317, 73.7403, 53.8033),
         duration = 150,
@@ -47,7 +47,7 @@ SKEvents = {
 
     rampage_downtown = {
         id       = 'rampage_downtown',
-        name     = 'Downtown Disaster',
+        name     = '市中心大混战',
         type     = EventType.RAMPAGE,
         start    = vector4(298.8658, 196.4773, 103.7166, 158.6516),
         duration = 150,
@@ -55,7 +55,7 @@ SKEvents = {
 
     rampage_stab_city = {
         id       = 'rampage_stab_city',
-        name     = 'Stab City Mayhem',
+        name     = '刺城大混乱',
         type     = EventType.RAMPAGE,
         start    = vector4(82.0353, 3753.0422, 39.1527, 176.8056),
         duration = 150,
@@ -63,7 +63,7 @@ SKEvents = {
 
     track_sprint_del_perro_speed = {
         id          = 'track_sprint_del_perro_speed',
-        name        = "Del Perro Speed",
+        name        = "德尔佩罗极速",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -118,7 +118,7 @@ SKEvents = {
     },
     track_sprint_dam_run = {
         id          = 'track_sprint_dam_run',
-        name        = "Dam Run",
+        name        = "水坝竞速",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -164,7 +164,7 @@ SKEvents = {
     },
     track_sprint_afterburner = {
         id          = 'track_sprint_afterburner',
-        name        = "Afterburner",
+        name        = "加力冲刺",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -205,7 +205,7 @@ SKEvents = {
     },
     track_sprint_firebreach = {
         id          = 'track_sprint_firebreach',
-        name        = "Firebreach",
+        name        = "烈焰突袭",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -270,7 +270,7 @@ SKEvents = {
     },
     track_sprint_prism_line = {
         id          = 'track_sprint_prism_line',
-        name        = "Prism Line",
+        name        = "棱镜航线",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -316,7 +316,7 @@ SKEvents = {
     },
     track_sprint_zancudo_blitz = {
         id          = 'track_sprint_zancudo_blitz',
-        name        = "Zancudo Blitz",
+        name        = "赞库多闪电战",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -380,7 +380,7 @@ SKEvents = {
     },
     track_sprint_strip_trap = {
         id          = 'track_sprint_strip_trap',
-        name        = "Strip Trap",
+        name        = "直线陷阱",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -431,7 +431,7 @@ SKEvents = {
     },  
     track_sprint_rockford_smash = {
         id          = 'track_sprint_rockford_smash',
-        name        = "Rockford Smash",
+        name        = "罗克福德粉碎赛",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -463,7 +463,7 @@ SKEvents = {
     },
     track_sprint_vinewood_haul = {
         id          = 'track_sprint_vinewood_haul',
-        name        = "Vinewood Haul",
+        name        = "维恩伍德货运",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -517,7 +517,7 @@ SKEvents = {
     },
     track_sprint_downtown_rally = {
         id          = 'track_sprint_downtown_rally',
-        name        = "Downtown Rally",
+        name        = "市中心拉力赛",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -590,7 +590,7 @@ SKEvents = {
     },
     track_sprint_switchback_pass = {
         id          = 'track_sprint_switchback_pass',
-        name        = "Switchback Pass",
+        name        = "急弯山道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -647,7 +647,7 @@ SKEvents = {
     },
     track_sprint_skyline_run = {
         id          = 'track_sprint_skyline_run',
-        name        = "Skyline Run",
+        name        = "天际线竞速",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -705,7 +705,7 @@ SKEvents = {
     },
     track_sprint_down_by_the_bay = {
         id          = 'track_sprint_down_by_the_bay',
-        name        = "Down by the Bay",
+        name        = "海湾驰骋",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -782,7 +782,7 @@ SKEvents = {
     },
     track_sprint_midnight_club = {
         id          = 'track_sprint_midnight_club',
-        name        = "Midnight Club",
+        name        = "午夜俱乐部",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -835,7 +835,7 @@ SKEvents = {
     },
     track_sprint_3am_dash = {
         id          = 'track_sprint_3am_dash',
-        name        = "3AM Dash",
+        name        = "凌晨三点冲刺",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -937,7 +937,7 @@ SKEvents = {
     },
     track_sprint_spinnin_tires = {
         id          = 'track_sprint_spinnin_tires',
-        name        = "Spinnin Tires",
+        name        = "烧胎狂转",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1005,7 +1005,7 @@ SKEvents = {
     },
     track_sprint_electrostation = {
         id          = 'track_sprint_electrostation',
-        name        = "Electrostation",
+        name        = "电站狂飙",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1087,7 +1087,7 @@ SKEvents = {
     },
     track_sprint_thundering_tires = {
         id          = 'track_sprint_thundering_tires',
-        name        = "Thundering Tires",
+        name        = "雷霆轮胎",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1144,7 +1144,7 @@ SKEvents = {
     },
     track_sprint_vespucci_sands = {
         id          = 'track_sprint_vespucci_sands',
-        name        = "Vespucci Sands",
+        name        = "韦斯普奇沙滩",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1238,7 +1238,7 @@ SKEvents = {
     },
     track_sprint_reflex = {
         id          = 'track_sprint_reflex',
-        name        = "Reflex",
+        name        = "本能反射",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1297,7 +1297,7 @@ SKEvents = {
     },
     track_sprint_vinewood_path = {
         id          = 'track_sprint_vinewood_path',
-        name        = "Vinewood Path",
+        name        = "维恩伍德小径",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1367,7 +1367,7 @@ SKEvents = {
     },
     track_sprint_shadow_drifter = {
         id          = 'track_sprint_shadow_drifter',
-        name        = "Shadow Drifter",
+        name        = "暗影漂移",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1445,7 +1445,7 @@ SKEvents = {
     },
     track_sprint_state_of_emergency = {
         id          = 'track_sprint_state_of_emergency',
-        name        = "State of Emergency",
+        name        = "紧急状态",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -1534,7 +1534,7 @@ SKEvents = {
     },
     track_circuit_code3 = {
         id          = 'track_circuit_code3',
-        name        = "Code Three",
+        name        = "三级警报",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1594,7 +1594,7 @@ SKEvents = {
     },
     track_circuit_airway_attack = {
         id          = 'track_circuit_airway_attack',
-        name        = "Airway Attack",
+        name        = "航线突袭",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1641,7 +1641,7 @@ SKEvents = {
     },
     track_circuit_boulevard_blast = {
         id          = 'track_circuit_boulevard_blast',
-        name        = "Boulevard Blast",
+        name        = "大道狂飙",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1701,7 +1701,7 @@ SKEvents = {
     },
     track_circuit_midtown_madness = {
         id          = 'track_circuit_midtown_madness',
-        name        = "Midtown Madness",
+        name        = "中城疯狂",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1779,7 +1779,7 @@ SKEvents = {
     },
     track_circuit_power_surge = {
         id          = 'track_circuit_power_surge',
-        name        = "Power Surge",
+        name        = "动力狂涌",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1835,7 +1835,7 @@ SKEvents = {
     },
     track_circuit_canyon_run = {
         id          = 'track_circuit_canyon_run',
-        name        = "Canyon Run",
+        name        = "峡谷竞速",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1934,7 +1934,7 @@ SKEvents = {
     },
     track_circuit_freight_mover = {
         id          = 'track_circuit_freight_mover',
-        name        = "Freight Mover",
+        name        = "货运速递",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -1980,7 +1980,7 @@ SKEvents = {
     },
     track_circuit_express_lane = {
         id          = 'track_circuit_express_lane',
-        name        = "Express Lane",
+        name        = "快车道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2042,7 +2042,7 @@ SKEvents = {
     },
     track_circuit_wavy_speedway = {
         id          = 'track_circuit_wavy_speedway',
-        name        = "Wavy Speedway",
+        name        = "波浪赛道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2097,7 +2097,7 @@ SKEvents = {
     },
     track_circuit_innercity_grandprix = {
         id          = 'track_circuit_innercity_grandprix',
-        name        = "Innercity Grand Prix",
+        name        = "内城大奖赛",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2197,7 +2197,7 @@ SKEvents = {
     },
     track_circuit_city_tangle = {
         id          = 'track_circuit_city_tangle',
-        name        = "City Tangle",
+        name        = "城市迷宫",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2268,7 +2268,7 @@ SKEvents = {
     },
     track_circuit_yard_dogs = {
         id          = 'track_circuit_yard_dogs',
-        name        = "Yard Dogs",
+        name        = "场院恶犬",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2347,7 +2347,7 @@ SKEvents = {
     },
     track_circuit_pier_pressure = {
         id          = 'track_circuit_pier_pressure',
-        name        = "Pier Pressure",
+        name        = "码头压力",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2438,7 +2438,7 @@ SKEvents = {
     },
     track_circuit_renegade_rally = {
         id          = 'track_circuit_renegade_rally',
-        name        = "Renegade Rally",
+        name        = "叛逆者拉力",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2487,7 +2487,7 @@ SKEvents = {
     },
     track_circuit_slipstream_syndicate = {
         id          = 'track_circuit_slipstream_syndicate',
-        name        = "Slipstream Syndicate",
+        name        = "尾流集团",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2552,7 +2552,7 @@ SKEvents = {
     },
     track_circuit_docks_exe = {
         id          = 'track_circuit_docks_exe',
-        name        = "Docks.exe",
+        name        = "码头.exe",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2613,7 +2613,7 @@ SKEvents = {
     },
     track_circuit_redmist_marathon = {
         id          = 'track_circuit_redmist_marathon',
-        name        = "Red Mist Marathon",
+        name        = "红雾马拉松",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2670,7 +2670,7 @@ SKEvents = {
     },
     track_circuit_downtown_octane = {
         id          = 'track_circuit_downtown_octane',
-        name        = "Downtown Octane",
+        name        = "市中心高辛烷",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2721,7 +2721,7 @@ SKEvents = {
     },
     track_circuit_big_city_showdown = {
         id          = 'track_circuit_big_city_showdown',
-        name        = "Big City Showdown",
+        name        = "大城对决",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2779,7 +2779,7 @@ SKEvents = {
     },
     track_circuit_cold_start = {
         id          = 'track_circuit_cold_start',
-        name        = "Cold Start",
+        name        = "冷启动",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2836,7 +2836,7 @@ SKEvents = {
     },
     track_circuit_shift_happens = {
         id          = 'track_circuit_shift_happens',
-        name        = "Shift Happens",
+        name        = "换挡时刻",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2902,7 +2902,7 @@ SKEvents = {
     },
     track_circuit_tunnel_rats = {
         id          = 'track_circuit_tunnel_rats',
-        name        = "Tunnel Rats",
+        name        = "隧道恶鼠",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -2991,7 +2991,7 @@ SKEvents = {
     },
     track_circuit_oil_town_rush = {
         id          = 'track_circuit_oil_town_rush',
-        name        = "Oil Town Rush",
+        name        = "油城狂飙",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3027,7 +3027,7 @@ SKEvents = {
     },
     track_circuit_diamond_rush = {
         id          = 'track_circuit_diamond_rush',
-        name        = "Diamond Rush",
+        name        = "钻石冲刺",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3091,7 +3091,7 @@ SKEvents = {
     },
     track_circuit_grove_street_families = {
         id          = 'track_circuit_grove_street_families',
-        name        = "Grove Street Families",
+        name        = "葛洛夫街家族",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3147,7 +3147,7 @@ SKEvents = {
     },
     track_circuit_observatory_ascent = {
         id          = 'track_circuit_observatory_ascent',
-        name        = "Observatory Ascent",
+        name        = "天文台攀峰",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3209,7 +3209,7 @@ SKEvents = {
     },
     track_circuit_inside_track_fever_dream = {
         id          = 'track_circuit_inside_track_fever_dream',
-        name        = "Fever Dream",
+        name        = "狂热迷梦",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3276,7 +3276,7 @@ SKEvents = {
     },
     track_circuit_oilslick_odyssey = {
         id          = 'track_circuit_oilslick_odyssey',
-        name        = "Oilslick Odyssey",
+        name        = "油膜奥德赛",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3364,7 +3364,7 @@ SKEvents = {
     },
     track_circuit_overgrown_parkway = {
         id          = 'track_circuit_overgrown_parkway',
-        name        = "Overgrown Parkway",
+        name        = "荒芜大道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3419,7 +3419,7 @@ SKEvents = {
     },
     track_circuit_paradise_lost = {
         id          = 'track_circuit_paradise_lost',
-        name        = "Paradise Lost",
+        name        = "失乐园",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3472,7 +3472,7 @@ SKEvents = {
     },
     track_circuit_freightliners_route = {
         id          = 'track_circuit_freightliners_route',
-        name        = "Freightliners Route",
+        name        = "货运干线",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3547,7 +3547,7 @@ SKEvents = {
     },
     track_circuit_highvoltage = {
         id          = 'track_circuit_highvoltage',
-        name        = "Highvoltage",
+        name        = "高压电",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3585,7 +3585,7 @@ SKEvents = {
     },
     track_circuit_big_river = {
         id          = 'track_circuit_big_river',
-        name        = "Big River",
+        name        = "大河狂飙",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3673,7 +3673,7 @@ SKEvents = {
     },
     track_circuit_midnight_monolith = {
         id          = 'track_circuit_midnight_monolith',
-        name        = "Midnight Monolith",
+        name        = "午夜巨石",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3736,7 +3736,7 @@ SKEvents = {
     },
     track_circuit_hostile_takeover = {
         id          = 'track_circuit_hostile_takeover',
-        name        = "Hostile Takeover",
+        name        = "恶意收购",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3821,7 +3821,7 @@ SKEvents = {
     },
     track_circuit_scarlett_mile = {
         id          = 'track_circuit_scarlett_mile',
-        name        = "Scarlett Mile",
+        name        = "猩红英里",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3881,7 +3881,7 @@ SKEvents = {
     },
     track_circuit_breakaway_run = {
         id          = 'track_circuit_breakaway_run',
-        name        = "Breakaway Run",
+        name        = "突围冲刺",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -3942,7 +3942,7 @@ SKEvents = {
     },
     track_circuit_singular_calamity = {
         id          = 'track_circuit_singular_calamity',
-        name        = "Singular Calamity",
+        name        = "空前浩劫",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4007,7 +4007,7 @@ SKEvents = {
     },
     track_circuit_neon_necropolis = {
         id          = 'track_circuit_neon_necropolis',
-        name        = "Neon Necropolis",
+        name        = "霓虹墓城",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4037,7 +4037,7 @@ SKEvents = {
     },
     track_circuit_faulty_wiring = {
         id          = 'track_circuit_faulty_wiring',
-        name        = "Faulty Wiring",
+        name        = "线路故障",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4088,7 +4088,7 @@ SKEvents = {
     },
     track_circuit_casino_wheel = {
         id          = 'track_circuit_casino_wheel',
-        name        = "Casino Wheel",
+        name        = "赌场轮盘",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4144,7 +4144,7 @@ SKEvents = {
     },
     track_circuit_polaroid_vultures = {
         id          = 'track_circuit_polaroid_vultures',
-        name        = "Polaroid Vultures",
+        name        = "宝丽来秃鹫",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4215,7 +4215,7 @@ SKEvents = {
     },
     track_circuit_dead_air_circuit = {
         id          = 'track_circuit_dead_air_circuit',
-        name        = "Dead Air Circuit",
+        name        = "死寂赛道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4274,7 +4274,7 @@ SKEvents = {
     },
     track_circuit_hills_loop = {
         id          = 'track_circuit_hills_loop',
-        name        = "Hills Loop",
+        name        = "山丘环道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4359,7 +4359,7 @@ SKEvents = {
     },
     track_circuit_rockford_mourning = {
         id          = 'track_circuit_rockford_mourning',
-        name        = "Rockford Mourning",
+        name        = "罗克福德悼歌",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4415,7 +4415,7 @@ SKEvents = {
     },
     track_circuit_mainline_craze = {
         id          = 'track_circuit_mainline_craze',
-        name        = "Mainline Craze",
+        name        = "干线狂热",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4461,7 +4461,7 @@ SKEvents = {
     },
     track_circuit_mirage_loop = {
         id          = 'track_circuit_mirage_loop',
-        name        = "Mirage Loop",
+        name        = "幻影环道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4514,7 +4514,7 @@ SKEvents = {
     },
     track_circuit_obsidian_street = {
         id          = 'track_circuit_obsidian_street',
-        name        = "Obsidian Street",
+        name        = "黑曜石大街",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4571,7 +4571,7 @@ SKEvents = {
     },
     track_circuit_silver_bullet = {
         id          = 'track_circuit_silver_bullet',
-        name        = "Silver Bullet",
+        name        = "银色子弹",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4597,7 +4597,7 @@ SKEvents = {
     },
     track_circuit_static_shift = {
         id          = 'track_circuit_static_shift',
-        name        = "Static Shift",
+        name        = "静电变挡",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4642,7 +4642,7 @@ SKEvents = {
     },
     track_circuit_southside_apex = {
         id          = 'track_circuit_southside_apex',
-        name        = "Southside Apex",
+        name        = "南区顶点",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4713,7 +4713,7 @@ SKEvents = {
     },
     track_circuit_the_carbon_incident = {
         id          = 'track_circuit_the_carbon_incident',
-        name        = "The Carbon Incident",
+        name        = "碳素事件",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4773,7 +4773,7 @@ SKEvents = {
     },
     track_circuit_vertical_jungle = {
         id          = 'track_circuit_vertical_jungle',
-        name        = "Vertical Jungle",
+        name        = "垂直丛林",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4816,7 +4816,7 @@ SKEvents = {
     },
     track_circuit_wraith_warp = {
         id          = 'track_circuit_wraith_warp',
-        name        = "Wraith Warp",
+        name        = "魅影跃迁",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4864,7 +4864,7 @@ SKEvents = {
     },
     track_circuit_tunnel_mayhem = {
         id          = 'track_circuit_tunnel_mayhem',
-        name        = "Tunnel Mayhem",
+        name        = "隧道大混乱",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4932,7 +4932,7 @@ SKEvents = {
     },
     track_circuit_blindside_tunnels = {
         id          = 'track_circuit_blindside_tunnels',
-        name        = "Blindside Tunnels",
+        name        = "盲区隧道",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -4986,7 +4986,7 @@ SKEvents = {
     },
     track_circuit_torque_disorder = {
         id          = 'track_circuit_torque_disorder',
-        name        = "Torque Disorder",
+        name        = "扭矩失调",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5061,7 +5061,7 @@ SKEvents = {
     },
     track_circuit_sidewalk_surgeon = {
         id          = 'track_circuit_sidewalk_surgeon',
-        name        = "Sidewalk Surgeon",
+        name        = "人行道手术刀",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5124,7 +5124,7 @@ SKEvents = {
     },
     track_circuit_razorwire = {
         id          = 'track_circuit_razorwire',
-        name        = "Razorwire",
+        name        = "剃刀铁丝",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5174,7 +5174,7 @@ SKEvents = {
     },
     track_circuit_getaway_blueprint = {
         id          = 'track_circuit_getaway_blueprint',
-        name        = "Getaway Blueprint",
+        name        = "逃亡蓝图",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5219,7 +5219,7 @@ SKEvents = {
     },
     track_circuit_territory_line = {
         id          = 'track_circuit_territory_line',
-        name        = "Territory Line",
+        name        = "地盘分界线",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5349,7 +5349,7 @@ SKEvents = {
     },
     track_circuit_big_dog_dash = {
         id          = 'track_circuit_big_dog_dash',
-        name        = "Big Dog Dash",
+        name        = "大佬冲刺",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5454,7 +5454,7 @@ SKEvents = {
     },
     track_circuit_superstar_highway = {
         id          = 'track_circuit_superstar_highway',
-        name        = "Superstar Highway",
+        name        = "巨星高速",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5514,7 +5514,7 @@ SKEvents = {
     },
     track_circuit_bowl_encore = {
         id          = 'track_circuit_bowl_encore',
-        name        = "Bowl Encore",
+        name        = "碗池返场",
         type        = EventType.RACE,   
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5601,7 +5601,7 @@ SKEvents = {
     },
     track_circuit_vinewood_storm = {
         id          = 'track_circuit_vinewood_storm',
-        name        = "Vinewood Storm",
+        name        = "维恩伍德风暴",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.CIRCUIT,
@@ -5645,7 +5645,7 @@ SKEvents = {
     },
     track_forged_steel = {
         id          = 'track_forged_steel',
-        name        = "Forged Steel",
+        name        = "锻钢狂飙",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,
@@ -5682,7 +5682,7 @@ SKEvents = {
     },
     track_city_escape = {
         id          = 'track_city_escape',
-        name        = "City Escape",
+        name        = "城市逃亡",
         type        = EventType.RACE,
         mode        = RaceMode.SINGLEPLAYER,
         scheme      = CheckpointScheme.ORDERED,

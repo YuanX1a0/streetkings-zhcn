@@ -25,43 +25,43 @@
 
   var STAT_CATEGORIES = [
     {
-      name: 'Driving',
+      name: '驾驶',
       icon: 'fa-road',
       stats: [
-        { key: 'totalMilesDriven',   label: 'Miles Driven',        fmt: fmtMiles, icon: 'fa-gauge-high' },
-        { key: 'topSpeedMph',        label: 'Top Speed',            fmt: fmtSpeed, icon: 'fa-bolt' },
-        { key: 'totalRepairs',       label: 'Repairs',              fmt: fmtInt,   icon: 'fa-wrench' },
-        { key: 'speedCameraFlashes', label: 'Speed Cam Flashes',    fmt: fmtInt,   icon: 'fa-camera' },
+        { key: 'totalMilesDriven',   label: '累计里程',        fmt: fmtMiles, icon: 'fa-gauge-high' },
+        { key: 'topSpeedMph',        label: '最高速度',            fmt: fmtSpeed, icon: 'fa-bolt' },
+        { key: 'totalRepairs',       label: '维修次数',              fmt: fmtInt,   icon: 'fa-wrench' },
+        { key: 'speedCameraFlashes', label: '测速拍照',    fmt: fmtInt,   icon: 'fa-camera' },
       ],
     },
     {
-      name: 'Economy',
+      name: '经济',
       icon: 'fa-coins',
       stats: [
-        { key: 'totalCashEarned',    label: 'Cash Earned',         fmt: fmtCash, icon: 'fa-arrow-trend-up' },
-        { key: 'totalCashSpent',     label: 'Cash Spent',          fmt: fmtCash, icon: 'fa-arrow-trend-down' },
-        { key: 'clothingPurchased',  label: 'Clothing Purchased',  fmt: fmtInt,  icon: 'fa-shirt' },
-        { key: 'vehiclesOwned',      label: 'Vehicles Owned',      fmt: fmtInt,  icon: 'fa-car' },
-        { key: 'propertiesOwned',    label: 'Properties Owned',    fmt: fmtInt,  icon: 'fa-house' },
+        { key: 'totalCashEarned',    label: '累计收入',         fmt: fmtCash, icon: 'fa-arrow-trend-up' },
+        { key: 'totalCashSpent',     label: '累计支出',          fmt: fmtCash, icon: 'fa-arrow-trend-down' },
+        { key: 'clothingPurchased',  label: '购买服装',  fmt: fmtInt,  icon: 'fa-shirt' },
+        { key: 'vehiclesOwned',      label: '拥有车辆',      fmt: fmtInt,  icon: 'fa-car' },
+        { key: 'propertiesOwned',    label: '拥有房产',    fmt: fmtInt,  icon: 'fa-house' },
       ],
     },
     {
-      name: 'Activities',
+      name: '活动',
       icon: 'fa-trophy',
       stats: [
-        { key: 'racesCompleted',      label: 'Races Completed',     fmt: fmtInt, icon: 'fa-flag-checkered' },
-        { key: 'racesWon',            label: 'Races Won',           fmt: fmtInt, icon: 'fa-medal' },
-        { key: 'npcChallengesWon',    label: 'NPC Challenges Won',  fmt: fmtInt, icon: 'fa-users' },
-        { key: 'rampagesCompleted',   label: 'Rampages',            fmt: fmtInt, icon: 'fa-explosion' },
-        { key: 'stuntJumpsCompleted', label: 'Stunt Jumps',         fmt: fmtInt, icon: 'fa-jet-fighter-up' },
+        { key: 'racesCompleted',      label: '完成比赛',     fmt: fmtInt, icon: 'fa-flag-checkered' },
+        { key: 'racesWon',            label: '比赛胜场',           fmt: fmtInt, icon: 'fa-medal' },
+        { key: 'npcChallengesWon',    label: 'NPC 挑战获胜',  fmt: fmtInt, icon: 'fa-users' },
+        { key: 'rampagesCompleted',   label: '狂暴任务',            fmt: fmtInt, icon: 'fa-explosion' },
+        { key: 'stuntJumpsCompleted', label: '特技跳台',         fmt: fmtInt, icon: 'fa-jet-fighter-up' },
       ],
     },
     {
-      name: 'Police',
+      name: '警察',
       icon: 'fa-shield-halved',
       stats: [
-        { key: 'policeBusts',   label: 'Times Busted',  fmt: fmtInt, icon: 'fa-handcuffs' },
-        { key: 'policeEscapes', label: 'Escapes',        fmt: fmtInt, icon: 'fa-person-running' },
+        { key: 'policeBusts',   label: '被捕次数',  fmt: fmtInt, icon: 'fa-handcuffs' },
+        { key: 'policeEscapes', label: '成功逃脱',        fmt: fmtInt, icon: 'fa-person-running' },
       ],
     },
   ];
@@ -83,13 +83,13 @@
     html +=     '<span class="phone-stats-xp-label">' + (isMax ? 'MAX' : pct + '%') + '</span>';
     html +=   '</div>';
     if (isMax) {
-      html += '<div class="phone-stats-xp-meta">Maximum level</div>';
+      html += '<div class="phone-stats-xp-meta">已达最高等级</div>';
     } else {
       var remain = data.xpRemainingToNext != null ? data.xpRemainingToNext : 0;
       var nextLv = data.nextLevel != null ? data.nextLevel : data.level + 1;
       html += '<div class="phone-stats-xp-meta">';
       html +=   '<span class="phone-stats-xp-meta-this">' + fmtXp(data.xpInLevel) + ' / ' + fmtXp(data.xpNeeded) + '</span>';
-      html +=   '<span class="phone-stats-xp-meta-next">' + fmtXp(remain) + ' required for Level ' + nextLv + '</span>';
+      html +=   '<span class="phone-stats-xp-meta-next">' + '还需 ' + fmtXp(remain) + ' 升至 ' + nextLv + ' 级' + '</span>';
       html += '</div>';
     }
     html += '</div>';
@@ -125,7 +125,7 @@
 
   window.SKPhone.registerApp('Stats', function () {
     var container = document.getElementById('phoneAppStatsContent');
-    if (container) container.innerHTML = '<div class="phone-stats-loading">Loading...</div>';
+    if (container) container.innerHTML = '<div class="phone-stats-loading">加载中...</div>';
 
     SK.nui.post('phone:stats:getData').done(function (data) {
       window.SKPhone.setCashBalance(data.cash);

@@ -181,16 +181,16 @@ end
 ---@return nil
 local function copyDraft()
     if not draft.start then
-        notify('No Start Position Set', 'error')
+        notify('未设置起始位置', 'error')
         return
     end
     if #draft.checkpoints == 0 then
-        notify('No Checkpoints To Copy', 'error')
+        notify('没有可复制的检查点', 'error')
         return
     end
 
     lib.setClipboard(buildEventExport())
-    notify(('Copied %d Checkpoints'):format(#draft.checkpoints), 'success')
+    notify(('已复制 %d 个检查点'):format(#draft.checkpoints), 'success')
 end
 
 ---@return integer|nil
@@ -208,7 +208,7 @@ end
 local function setScheme(scheme)
     draft.scheme = scheme
     refreshPreview()
-    notify(('Scheme: %s'):format(string.upper(scheme)), 'success')
+    notify(('模式：%s'):format(string.upper(scheme)), 'success')
 end
 
 ---@return nil
@@ -225,7 +225,7 @@ end
 local function setStartFromPlayer()
     draft.start = captureStart()
     refreshPreview()
-    notify('Race Start Updated', 'success')
+    notify('已更新比赛起点', 'success')
 end
 
 ---@param checkpoint vector3
@@ -233,17 +233,17 @@ end
 local function addCheckpoint(checkpoint)
     draft.checkpoints[#draft.checkpoints + 1] = checkpoint
     refreshPreview()
-    notify(('Checkpoint %d Added'):format(#draft.checkpoints), 'success')
+    notify(('已添加检查点 %d'):format(#draft.checkpoints), 'success')
 end
 
 ---@return nil
 local function placeCheckpointAtRaycast()
     if not editorEnabled then
-        notify('Editor Mode Is Off', 'error')
+        notify('编辑器模式已关闭', 'error')
         return
     end
     if not raycastHit then
-        notify('No Valid Surface Detected', 'error')
+        notify('未检测到有效地面', 'error')
         return
     end
 
@@ -253,45 +253,45 @@ end
 ---@return nil
 local function moveLastCheckpoint()
     if not editorEnabled then
-        notify('Editor Mode Is Off', 'error')
+        notify('编辑器模式已关闭', 'error')
         return
     end
     if #draft.checkpoints == 0 then
-        notify('No Checkpoint To Move', 'error')
+        notify('没有可移动的检查点', 'error')
         return
     end
     if not raycastHit then
-        notify('No Valid Surface Detected', 'error')
+        notify('未检测到有效地面', 'error')
         return
     end
 
     draft.checkpoints[#draft.checkpoints] = vec3(raycastHit.x, raycastHit.y, raycastHit.z)
     refreshPreview()
-    notify('Last Checkpoint Moved', 'success')
+    notify('最后一个检查点已移动', 'success')
 end
 
 ---@return nil
 local function popCheckpoint()
     if #draft.checkpoints == 0 then
-        notify('No Checkpoints To Remove', 'error')
+        notify('没有可删除的检查点', 'error')
         return
     end
 
     table.remove(draft.checkpoints, #draft.checkpoints)
     refreshPreview()
-    notify(('Removed Last Checkpoint (%d Remaining)'):format(#draft.checkpoints), 'warning')
+    notify(('已删除最后一个检查点（剩余 %d 个）'):format(#draft.checkpoints), 'warning')
 end
 
 ---@return nil
 local function clearCheckpointStack()
     if #draft.checkpoints == 0 then
-        notify('Checkpoint Stack Already Empty', 'warning')
+        notify('检查点列表已为空', 'warning')
         return
     end
 
     draft.checkpoints = {}
     refreshPreview()
-    notify('Checkpoint Stack Cleared', 'warning')
+    notify('检查点列表已清空', 'warning')
 end
 
 ---@return nil
@@ -304,7 +304,7 @@ local function stopEditor()
     raycastHit = nil
     SKRaceEditorFreecam.stop()
     clearPreviewHandles()
-    notify('Race Editor Disabled', 'warning')
+    notify('比赛编辑器已禁用', 'warning')
 end
 
 ---@return nil
@@ -320,7 +320,7 @@ local function startEditor()
     editorEnabled = true
     SKRaceEditorFreecam.start()
     refreshPreview()
-    notify('Race Editor Enabled', 'success')
+    notify('比赛编辑器已启用', 'success')
 
     CreateThread(function()
         while editorEnabled do
@@ -417,15 +417,15 @@ end
 ---@return nil
 local function drawOverlay()
     local lines = {
-        'RACE EDITOR MODE',
-        ('Scheme   %s'):format(string.upper(draft.scheme)),
-        ('Count    %d'):format(#draft.checkpoints),
-        ('Start    %s'):format(draft.start and ('%.2f, %.2f, %.2f'):format(draft.start.x, draft.start.y, draft.start.z) or 'unset'),
-        ('Hit      %s'):format(raycastHit and ('%.2f, %.2f, %.2f'):format(raycastHit.x, raycastHit.y, raycastHit.z) or 'none'),
-        'WASD Move  Q/E Height  Alt Slow  Shift Fast',
-        'LMB Place  R Move Last  Backspace Undo',
-        'Delete Clear  Space Scheme  Enter Copy',
-        'Esc Exit  /racestart Set Start',
+        '比赛编辑器模式',
+        ('模式   %s'):format(string.upper(draft.scheme)),
+        ('数量    %d'):format(#draft.checkpoints),
+        ('起点    %s'):format(draft.start and ('%.2f, %.2f, %.2f'):format(draft.start.x, draft.start.y, draft.start.z) or '未设置'),
+        ('命中    %s'):format(raycastHit and ('%.2f, %.2f, %.2f'):format(raycastHit.x, raycastHit.y, raycastHit.z) or '无'),
+        'WASD 移动  Q/E 高度  Alt 慢速  Shift 快速',
+        '鼠标左键放置  R 移动最后一个  Backspace 撤销',
+        'Delete 清空  Space 模式  Enter 复制',
+        'Esc 退出  /racestart 设置起点',
     }
 
     local centerX = 0.17
@@ -451,7 +451,7 @@ local function drawWorldPreview()
         local startPoint = SKEventRoute.toVector3(draft.start)
         drawCheckpointMarker(startPoint, 82, 167, 255, 110)
         drawSphereMarker(startPoint, 1.0, 82, 167, 255, 180)
-        drawWorldLabel(startPoint, 'START')
+        drawWorldLabel(startPoint, '起点')
     end
 
     for index, checkpoint in ipairs(draft.checkpoints) do
@@ -551,19 +551,19 @@ RegisterCommand('racescheme', function(_, args)
         and value ~= CheckpointScheme.CIRCUIT
         and value ~= CheckpointScheme.THEREANDBACK
         and value ~= CheckpointScheme.UNORDERED then
-        notify('Invalid Scheme', 'error')
+        notify('无效的模式', 'error')
         return
     end
 
     setScheme(value)
 end)
 
-RegisterKeyMapping('raceedit', 'Race Editor Toggle', 'keyboard', 'F6')
-RegisterKeyMapping('racecp', 'Race Editor Place Checkpoint', 'keyboard', 'F7')
-RegisterKeyMapping('racecopy', 'Race Editor Copy Event', 'keyboard', 'F9')
-RegisterKeyMapping('raceclear', 'Race Editor Clear Checkpoints', 'keyboard', 'F10')
-RegisterKeyMapping('racescheme', 'Race Editor Cycle Scheme', 'keyboard', 'F11')
-RegisterKeyMapping('racepop', 'Race Editor Remove Last Checkpoint', 'keyboard', 'F12')
+RegisterKeyMapping('raceedit', '比赛编辑器开关', 'keyboard', 'F6')
+RegisterKeyMapping('racecp', '比赛编辑器放置检查点', 'keyboard', 'F7')
+RegisterKeyMapping('racecopy', '比赛编辑器复制比赛', 'keyboard', 'F9')
+RegisterKeyMapping('raceclear', '比赛编辑器清空检查点', 'keyboard', 'F10')
+RegisterKeyMapping('racescheme', '比赛编辑器切换模式', 'keyboard', 'F11')
+RegisterKeyMapping('racepop', '比赛编辑器删除最后一个检查点', 'keyboard', 'F12')
 
 CreateThread(function()
     while true do

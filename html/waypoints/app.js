@@ -46,7 +46,7 @@
         root.style.display = 'flex';
         applyColor(data.color);
 
-        originalLabel = (data.text || 'WAYPOINT').toUpperCase();
+        originalLabel = (data.text || '目的地').toUpperCase();
         labelEl.textContent = originalLabel;
         const len = originalLabel.length;
         if (len > 16) {
@@ -89,13 +89,13 @@
 
     function setDistance(meters, countdown, interact, interactKey) {
         if (interact) {
-            distEl.innerHTML = '<span class="interact-prompt"><span class="interact-key">' + (interactKey || 'E') + '</span> INTERACT</span>';
+            distEl.innerHTML = '<span class="interact-prompt"><span class="interact-key">' + (interactKey || 'E') + '</span> 互动</span>';
         } else if (meters == null || meters < 0) {
             distEl.innerHTML = '';
         } else if (meters >= 1000) {
-            distEl.innerHTML = (meters / 1000).toFixed(1) + '<span class="unit">KM</span>';
+            distEl.innerHTML = (meters / 1000).toFixed(1) + '<span class="unit">公里</span>';
         } else {
-            distEl.innerHTML = Math.round(meters) + '<span class="unit">M</span>';
+            distEl.innerHTML = Math.round(meters) + '<span class="unit">米</span>';
         }
 
         if (countdown != null && countdown >= 0 && countdownTotal > 0) {
@@ -106,7 +106,7 @@
             if (mins > 0) {
                 timeStr = mins + ':' + String(secs).padStart(2, '0');
             } else {
-                timeStr = secs + '<span class="unit">S</span>';
+                timeStr = secs + '<span class="unit">秒</span>';
             }
             countdownEl.innerHTML = '<i class="fa-solid fa-stopwatch timer-icon"></i>' + timeStr;
 
@@ -114,9 +114,9 @@
             countdownEl.style.color = lerpColor(ratio);
 
             if (ratio <= 0.15) {
-                labelEl.textContent = 'GO GO GO!';
+                labelEl.textContent = '冲！冲！冲！';
             } else if (ratio <= 0.35) {
-                labelEl.textContent = 'HURRY!';
+                labelEl.textContent = '快点！';
             } else {
                 labelEl.textContent = originalLabel;
             }

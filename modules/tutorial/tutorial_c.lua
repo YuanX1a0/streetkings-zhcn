@@ -19,16 +19,16 @@ local MANEUVER_KEYS   = {
 }
 
 local MANEUVER_LABELS = {
-    burnout     = 'BURNOUT',
-    handbrake   = 'HANDBRAKE',
-    slalom      = 'SLALOM AROUND CONES',
-    turn180     = '180 TURN',
-    turn360     = '360 TURN',
-    reverse180  = 'REVERSE 180',
-    speed       = 'SPEED',
-    braketest   = 'BRAKE TEST',
-    drift       = 'DRIFT',
-    checkpoints = 'CHECKPOINTS',
+    burnout     = '烧胎',
+    handbrake   = '手刹',
+    slalom      = '绕桩',
+    turn180     = '180度掉头',
+    turn360     = '360度甩尾',
+    reverse180  = '倒车180度',
+    speed       = '极速',
+    braketest   = '刹车测试',
+    drift       = '漂移',
+    checkpoints = '检查点',
 }
 
 local completed       = {}
@@ -405,7 +405,7 @@ local function playCountdown()
         PlaySoundFrontend(-1, 'CHECKPOINT_UNDER_THE_BRIDGE', 'HUD_MINI_GAME_SOUNDSET', true)
         Wait(1000)
     end
-    SendNUIMessage({ type = 'tutorial:countdown', value = 'GO!' })
+    SendNUIMessage({ type = 'tutorial:countdown', value = '出发！' })
     PlaySoundFrontend(-1, 'CHECKPOINT_AHEAD', 'HUD_MINI_GAME_SOUNDSET', true)
     Wait(600)
     SendNUIMessage({ type = 'tutorial:countdown', value = nil })
@@ -530,7 +530,7 @@ local function showResults(success)
         })
 
         if result and result.summary then
-            SKNotify({ title = 'Tutorial Completed!', type = 'success', duration = 4000 })
+            SKNotify({ title = '新手教程完成！', type = 'success', duration = 4000 })
         end
     else
         attemptCount = attemptCount + 1

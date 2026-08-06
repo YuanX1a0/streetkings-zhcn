@@ -53,6 +53,6 @@ TutorialConfig = {
     },
     CHECKPOINT_RADIUS = 6.0,
 
-    HECTOR_INTRO    = "Nobody gets on my streets without proving they can drive. Burnouts, slides, handbrake turns - the whole playbook. You got sixty seconds. Impress me.",
-    HECTOR_PHONE    = "Your phone is your lifeline out here. Hit TAB to open it - messages, bank, map, all of it. That's how you stay ahead.",
+    HECTOR_INTRO    = "在我的地盘上，不证明你的驾驶技术就别想上路。烧胎、漂移、手刹过弯——全套都得会。你有六十秒时间，让我大开眼界吧。",
+    HECTOR_PHONE    = "手机是你在这里的生命线。按 TAB 键打开它——消息、银行、地图，应有尽有。这就是你保持领先的方式。",
 }

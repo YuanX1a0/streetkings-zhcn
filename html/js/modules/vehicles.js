@@ -52,12 +52,12 @@
     var nextLevelXp = progression.nextLevelXp;
     var currentXp = progression.xp || 0;
     var fill = 100;
-    var text = 'MAX LEVEL';
+    var text = '已满级';
 
     if (nextLevelXp != null) {
       var span = Math.max(1, nextLevelXp - levelStart);
       fill = Math.max(0, Math.min(100, ((currentXp - levelStart) / span) * 100));
-      text = fmtCount(currentXp - levelStart) + ' / ' + fmtCount(span) + ' XP';
+      text = fmtCount(currentXp - levelStart) + ' / ' + fmtCount(span) + ' 经验';
     }
 
     return {
@@ -68,7 +68,7 @@
 
   function buildPartCards(parts) {
     if (!parts.categories.length) {
-      return '<div class="phone-vehicles-empty phone-vehicles-empty--section">No part data synced yet</div>';
+      return '<div class="phone-vehicles-empty phone-vehicles-empty--section">暂无改装件数据</div>';
     }
 
     var html = '<div class="phone-vehicles-mod-grid">';
@@ -76,18 +76,18 @@
       var item = parts.categories[i];
       var unlocked = item.unlockedOptions.length
         ? escapeHtml(item.unlockedOptions.join(', '))
-        : 'None yet';
+        : '暂无';
       var nextUnlock = item.nextUnlock
-        ? 'Next unlock: Lv. ' + item.nextUnlock.level + ' ' + escapeHtml(item.nextUnlock.optionName)
-        : 'Fully unlocked';
+        ? '下一解锁：Lv. ' + item.nextUnlock.level + ' ' + escapeHtml(item.nextUnlock.optionName)
+        : '已全部解锁';
 
       html += '<div class="phone-vehicles-mod-card">'
         + '<div class="phone-vehicles-mod-top">'
         + '<span class="phone-vehicles-mod-name">' + escapeHtml(item.modName) + '</span>'
         + '<span class="phone-vehicles-mod-count">' + item.unlockedCount + ' / ' + item.totalCount + '</span>'
         + '</div>'
-        + '<div class="phone-vehicles-mod-current">Current: ' + escapeHtml(item.currentOptionName) + '</div>'
-        + '<div class="phone-vehicles-mod-unlocked">Unlocked: ' + unlocked + '</div>'
+        + '<div class="phone-vehicles-mod-current">当前：' + escapeHtml(item.currentOptionName) + '</div>'
+        + '<div class="phone-vehicles-mod-unlocked">已解锁：' + unlocked + '</div>'
         + '<div class="phone-vehicles-mod-next">' + nextUnlock + '</div>'
         + '</div>';
     }
@@ -98,7 +98,7 @@
 
   function buildFutureUnlockCards(items) {
     if (!items.length) {
-      return '<div class="phone-vehicles-empty phone-vehicles-empty--section">Nothing else queued</div>';
+      return '<div class="phone-vehicles-empty phone-vehicles-empty--section">暂无其他待解锁</div>';
     }
 
     var html = '<div class="phone-vehicles-compact-grid">';
@@ -119,7 +119,7 @@
 
   function buildEventRows(items) {
     if (!items.length) {
-      return '<div class="phone-vehicles-empty phone-vehicles-empty--section">No recorded event times in this vehicle</div>';
+      return '<div class="phone-vehicles-empty phone-vehicles-empty--section">这辆车暂无赛事成绩记录</div>';
     }
 
     var html = '<div class="phone-vehicles-event-list">';
@@ -128,8 +128,8 @@
       var goal = '';
       if (item.goalTime != null) {
         goal = item.passed
-          ? '<span class="phone-vehicles-event-goal is-pass">Goal Beat</span>'
-          : '<span class="phone-vehicles-event-goal">Goal: ' + formatTime(item.goalTime * 1000) + '</span>';
+          ? '<span class="phone-vehicles-event-goal is-pass">已达成目标</span>'
+          : '<span class="phone-vehicles-event-goal">目标：' + formatTime(item.goalTime * 1000) + '</span>';
       }
 
       html += '<div class="phone-vehicles-event-row">'
@@ -149,7 +149,7 @@
     if (!els.list) return;
 
     if (!state.vehicles.length) {
-      els.list.innerHTML = '<div class="phone-vehicles-empty">No owned vehicles yet</div>';
+      els.list.innerHTML = '<div class="phone-vehicles-empty">暂无已拥有的车辆</div>';
       return;
     }
 
@@ -167,7 +167,7 @@
         + '</div>'
         + '<div class="phone-vehicles-list-meta">'
         + '<span class="phone-vehicles-list-model">' + escapeHtml(vehicle.modelName) + '</span>'
-        + (vehicle.id === state.activeVehicleId ? '<span class="phone-vehicles-list-badge">ACTIVE</span>' : '')
+        + (vehicle.id === state.activeVehicleId ? '<span class="phone-vehicles-list-badge">使用中</span>' : '')
         + '</div>'
         + '</button>';
     }
@@ -180,7 +180,7 @@
 
     var vehicle = getVehicleById(state.selectedVehicleId);
     if (!vehicle) {
-      els.panel.innerHTML = '<div class="phone-vehicles-empty">Select a vehicle</div>';
+      els.panel.innerHTML = '<div class="phone-vehicles-empty">选择一辆车辆</div>';
       return;
     }
 
@@ -194,37 +194,37 @@
       + '<span class="phone-vehicles-eyebrow">' + escapeHtml(vehicle.modelName) + '</span>'
       + '<h2 class="phone-vehicles-name">' + escapeHtml(vehicle.displayName) + '</h2>'
       + '<div class="phone-vehicles-tags">'
-      + (vehicle.id === state.activeVehicleId ? '<span class="phone-vehicles-tag is-active">ACTIVE VEHICLE</span>' : '<span class="phone-vehicles-tag">OWNED VEHICLE</span>')
+      + (vehicle.id === state.activeVehicleId ? '<span class="phone-vehicles-tag is-active">当前车辆</span>' : '<span class="phone-vehicles-tag">已拥有车辆</span>')
       + '<span class="phone-vehicles-tag">LV ' + (progression.level || 1) + '</span>'
       + '</div>'
       + '</div>'
       + '<div class="phone-vehicles-summary-grid">'
       + '<div class="phone-vehicles-summary-card">'
-      + '<span class="phone-vehicles-summary-label">Visual Unlocks</span>'
+      + '<span class="phone-vehicles-summary-label">外观解锁</span>'
       + '<span class="phone-vehicles-summary-value">' + vehicle.visualParts.unlockedCount + ' / ' + vehicle.visualParts.totalCount + '</span>'
       + '</div>'
       + '<div class="phone-vehicles-summary-card">'
-      + '<span class="phone-vehicles-summary-label">Performance Unlocks</span>'
+      + '<span class="phone-vehicles-summary-label">性能解锁</span>'
       + '<span class="phone-vehicles-summary-value">' + vehicle.performanceParts.unlockedCount + ' / ' + vehicle.performanceParts.totalCount + '</span>'
       + '</div>'
       + '<div class="phone-vehicles-summary-card">'
-      + '<span class="phone-vehicles-summary-label">Future Unlocks</span>'
+      + '<span class="phone-vehicles-summary-label">后续解锁</span>'
       + '<span class="phone-vehicles-summary-value">' + totalFutureUnlocks + '</span>'
       + '</div>'
       + '<div class="phone-vehicles-summary-card">'
-      + '<span class="phone-vehicles-summary-label">Event Times</span>'
+      + '<span class="phone-vehicles-summary-label">赛事成绩</span>'
       + '<span class="phone-vehicles-summary-value">' + vehicle.eventResults.length + '</span>'
       + '</div>'
       + '</div>'
       + '</div>'
       + '<div class="phone-vehicles-section">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Progression</span>'
-      + '<span class="phone-vehicles-section-stat">Max ' + (progression.maxLevel || 1) + '</span>'
+      + '<span class="phone-vehicles-section-title">成长进度</span>'
+      + '<span class="phone-vehicles-section-stat">最高 ' + (progression.maxLevel || 1) + '</span>'
       + '</div>'
       + '<div class="phone-vehicles-progress-card">'
       + '<div class="phone-vehicles-progress-top">'
-      + '<span class="phone-vehicles-progress-level">Level ' + (progression.level || 1) + '</span>'
+      + '<span class="phone-vehicles-progress-level">等级 ' + (progression.level || 1) + '</span>'
       + '<span class="phone-vehicles-progress-xp">' + escapeHtml(xpMeta.text) + '</span>'
       + '</div>'
       + '<div class="phone-vehicles-progress-bar"><span class="phone-vehicles-progress-fill" style="width:' + xpMeta.fill + '%"></span></div>'
@@ -234,15 +234,15 @@
       + '<div class="phone-vehicles-main-col">'
       + '<div class="phone-vehicles-section">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Visual Parts</span>'
-      + '<span class="phone-vehicles-section-stat">' + vehicle.visualParts.unlockedCount + ' / ' + vehicle.visualParts.totalCount + ' unlocked</span>'
+      + '<span class="phone-vehicles-section-title">外观配件</span>'
+      + '<span class="phone-vehicles-section-stat">' + vehicle.visualParts.unlockedCount + ' / ' + vehicle.visualParts.totalCount + ' 已解锁</span>'
       + '</div>'
       + buildPartCards(vehicle.visualParts)
       + '</div>'
       + '<div class="phone-vehicles-section">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Performance Parts</span>'
-      + '<span class="phone-vehicles-section-stat">' + vehicle.performanceParts.unlockedCount + ' / ' + vehicle.performanceParts.totalCount + ' unlocked</span>'
+      + '<span class="phone-vehicles-section-title">性能配件</span>'
+      + '<span class="phone-vehicles-section-stat">' + vehicle.performanceParts.unlockedCount + ' / ' + vehicle.performanceParts.totalCount + ' 已解锁</span>'
       + '</div>'
       + buildPartCards(vehicle.performanceParts)
       + '</div>'
@@ -250,20 +250,20 @@
       + '<div class="phone-vehicles-side-col">'
       + '<div class="phone-vehicles-section">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Next Level Unlocks</span>'
-      + '<span class="phone-vehicles-section-stat">' + totalFutureUnlocks + ' pending</span>'
+      + '<span class="phone-vehicles-section-title">下一等级解锁</span>'
+      + '<span class="phone-vehicles-section-stat">' + totalFutureUnlocks + ' 项待解锁</span>'
       + '</div>'
       + '<div class="phone-vehicles-next-grid">'
       + '<div class="phone-vehicles-next-card">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Visual</span>'
+      + '<span class="phone-vehicles-section-title">外观</span>'
       + '<span class="phone-vehicles-section-stat">' + vehicle.futureVisualUnlocks.length + '</span>'
       + '</div>'
       + buildFutureUnlockCards(vehicle.futureVisualUnlocks)
       + '</div>'
       + '<div class="phone-vehicles-next-card">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Performance</span>'
+      + '<span class="phone-vehicles-section-title">性能</span>'
       + '<span class="phone-vehicles-section-stat">' + vehicle.futurePerformanceUnlocks.length + '</span>'
       + '</div>'
       + buildFutureUnlockCards(vehicle.futurePerformanceUnlocks)
@@ -272,8 +272,8 @@
       + '</div>'
       + '<div class="phone-vehicles-section">'
       + '<div class="phone-vehicles-section-head">'
-      + '<span class="phone-vehicles-section-title">Event Times</span>'
-      + '<span class="phone-vehicles-section-stat">' + vehicle.eventResults.length + ' results</span>'
+      + '<span class="phone-vehicles-section-title">赛事成绩</span>'
+      + '<span class="phone-vehicles-section-stat">' + vehicle.eventResults.length + ' 条记录</span>'
       + '</div>'
       + buildEventRows(vehicle.eventResults)
       + '</div>'
@@ -290,8 +290,8 @@
   function loadVehicles() {
     if (!els.list || !els.panel) return;
 
-    els.list.innerHTML = '<div class="phone-vehicles-empty">Loading...</div>';
-    els.panel.innerHTML = '<div class="phone-vehicles-empty">Loading vehicle overview...</div>';
+    els.list.innerHTML = '<div class="phone-vehicles-empty">加载中...</div>';
+    els.panel.innerHTML = '<div class="phone-vehicles-empty">正在加载车辆总览...</div>';
 
     SK.nui.post('phone:vehicles:getData').done(function (data) {
       state.vehicles = data.vehicles || [];
@@ -308,8 +308,8 @@
       state.vehicles = [];
       state.activeVehicleId = '';
       state.selectedVehicleId = '';
-      els.list.innerHTML = '<div class="phone-vehicles-empty">Unable to load vehicles</div>';
-      els.panel.innerHTML = '<div class="phone-vehicles-empty">Unable to load vehicle overview</div>';
+      els.list.innerHTML = '<div class="phone-vehicles-empty">无法加载车辆</div>';
+      els.panel.innerHTML = '<div class="phone-vehicles-empty">无法加载车辆总览</div>';
     });
   }
 

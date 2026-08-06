@@ -40,8 +40,8 @@ lib.callback.register('streetkings:tutorial:complete', function(source)
 
     local parts = {}
     if cashAmount > 0 then parts[#parts + 1] = ('$%d'):format(cashAmount) end
-    if playerReward.xpGained > 0 then parts[#parts + 1] = ('Player +%d XP'):format(playerReward.xpGained) end
-    if vehicleReward.xpGained > 0 then parts[#parts + 1] = ('Vehicle +%d XP'):format(vehicleReward.xpGained) end
+    if playerReward.xpGained > 0 then parts[#parts + 1] = ('玩家 +%d 经验值'):format(playerReward.xpGained) end
+    if vehicleReward.xpGained > 0 then parts[#parts + 1] = ('车辆 +%d 经验值'):format(vehicleReward.xpGained) end
     if playerReward.cosmeticCurrencyAwarded > 0 then parts[#parts + 1] = ('GearCoins +%d'):format(playerReward.cosmeticCurrencyAwarded) end
 
     SKMissionsServer.initializeForPlayer(source)

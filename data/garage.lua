@@ -23,7 +23,7 @@ SKGarageConfig = {
         },
         {
             id             = 'garage_1',
-            name           = 'Downtown Garage',
+            name           = '市中心车库',
             coords         = vector3(888.9626, -889.3582, 26.4154),
             exitCoords     = vector3(880.2330, -889.4374, 25.8257),
             exitHeading    = 93.0,
@@ -63,7 +63,7 @@ SKGarageConfig = {
         },
         {
             id = 'garage_6',
-            name = 'Little Seoul Garage',
+            name = '小首尔车库',
             coords = vector3(-786.7780, -804.3560, 18.9282),
             exitCoords = vector3(-787.1077, -811.5824, 18.9282),
             exitHeading = 175.7480,
@@ -73,7 +73,7 @@ SKGarageConfig = {
         },
         {
             id = 'garage_7',
-            name = 'Vinewood Garage',
+            name = '好麦坞车库',
             coords = vector3(64.7736, 188.2286, 103.2953),
             exitCoords = vector3(56.6637, 188.6769, 103.2616),
             exitHeading = 68.0315,
@@ -83,7 +83,7 @@ SKGarageConfig = {
         },
         {
             id = 'garage_8',
-            name = 'Alta Street Garage',
+            name = '阿尔塔街车库',
             coords = vector3(-337.9780, -1075.7274, 21.3209),
             exitCoords = vector3(-336.3297, -1087.2000, 22.3209),
             exitHeading = 229.6063,
@@ -93,7 +93,7 @@ SKGarageConfig = {
         },
         {
             id = 'garage_9',
-            name = 'Grand Senora Garage',
+            name = '大塞诺拉车库',
             coords = vector3(2045.3539, 3180.7122, 44.3099),
             exitCoords = vector3(2045.3539, 3180.7122, 44.3099),
             exitHeading = 150.0,
@@ -103,7 +103,7 @@ SKGarageConfig = {
         },
         {
             id = 'garage_10',
-            name = 'Paleto Bay Garage',
+            name = '帕莱托湾车库',
             coords = vector3(86.8879, 6370.3120, 29.5267),
             exitCoords = vector3(91.0681, 6378.9624, 29.5267),
             exitHeading = 331.0,

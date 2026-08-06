@@ -31,9 +31,9 @@ SKMessageDefs = {
             delayMinutes = { min = 0.25, max = 0.25 },
             conditions = { isNew = true },
         },
-        body   = [[Welcome to Street Kings. Out here your real opponent is the clock - new track rotation drops every day. Post your times, stack the cash and the XP.
+        body   = [[欢迎来到 Street Kings。在这里你真正的对手是时间——每天都有新的赛道轮换。刷出你的成绩，攒下现金和经验值。
 
-Put in the work, you climb. Slack off, you stay a nobody. Don't embarrass me.]],
+付出努力，你就能往上爬。偷懒摸鱼，你就永远是个无名小卒。别给我丢脸。]],
     },
     hector_welcome_followup_one = {
         sender = 'Hector',
@@ -44,9 +44,9 @@ Put in the work, you climb. Slack off, you stay a nobody. Don't embarrass me.]],
             delayMinutes = { min = 2, max = 5 },
             conditions = { isNew = true },
         },
-        body   = [[One more thing - don't just cruise around with no plan.
+        body   = [[还有一件事——别漫无目的地瞎转悠。
 
-Open your phone, check what's live, get your name on the boards. Cash keeps you moving, but rep is what carries out here.]],
+打开手机，看看有什么活动，把你的名字挂上排行榜。现金能让你继续跑，但在这里真正有分量的是声望。]],
     },
     hector_welcome_followup_two = {
         sender = 'Hector',
@@ -57,8 +57,8 @@ Open your phone, check what's live, get your name on the boards. Cash keeps you 
             delayMinutes = { min = 7, max = 10 },
             conditions = { isNew = true },
         },
-        body   = [[Here's the part most rookies miss.
+        body   = [[这是大多数新手都会忽略的一点。
 
-Pick a car you actually like. Learn how it moves. Drive it clean. A flashy run don't mean a thing if you can't repeat it when it matters.]],
+选一辆你真正喜欢的车。熟悉它的操控，把车开得干净利落。如果你在关键时刻跑不出那样的成绩，一次花哨的表演毫无意义。]],
     },
 }

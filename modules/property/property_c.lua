@@ -31,8 +31,8 @@ local function isOwned(propertyId) return ownedProperties[propertyId] == true en
 local function registerPropertyBlipCategories()
     if propertyBlipCategoriesRegistered then return end
     propertyBlipCategoriesRegistered = true
-    AddTextEntry(('BLIP_CAT_%d'):format(PROPERTY_BLIP_CAT_OWNED), 'Owned Properties')
-    AddTextEntry(('BLIP_CAT_%d'):format(PROPERTY_BLIP_CAT_UNOWNED), 'Unowned Properties')
+    AddTextEntry(('BLIP_CAT_%d'):format(PROPERTY_BLIP_CAT_OWNED), '已拥有的房产')
+    AddTextEntry(('BLIP_CAT_%d'):format(PROPERTY_BLIP_CAT_UNOWNED), '未拥有的房产')
 end
 
 ---@param entry SKPropertyEntry
@@ -105,17 +105,17 @@ end
 ---@param entry SKPropertyEntry
 local function promptText(entry)
     if isOwned(entry.id) then
-        return 'Enter ' .. entry.name
+        return '进入 ' .. entry.name
     end
 
     if SKPropertyInvite.hasInvite(entry.id) then
         local invite = SKPropertyInvite.getActiveInvite()
         if invite then
-            return 'Join ' .. invite.inviterName
+            return '加入 ' .. invite.inviterName
         end
     end
 
-    return 'View ' .. entry.name
+    return '查看 ' .. entry.name
 end
 
 ---@param entry SKPropertyEntry
@@ -196,7 +196,7 @@ local function createExitPoint()
 
         onEnter = function()
             promptKey = SKInput.getInteractLabel()
-            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Exit Property' })
+            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '离开房产' })
         end,
 
         onExit = function()
@@ -218,7 +218,7 @@ local function createExitPoint()
             local nextPromptKey = SKInput.getInteractLabel()
             if nextPromptKey ~= promptKey then
                 promptKey = nextPromptKey
-                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Exit Property' })
+                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '离开房产' })
             end
 
             if SKInput.isInteractJustReleased() then
@@ -245,7 +245,7 @@ local function createWardrobePoint()
 
         onEnter = function()
             wardrobePromptKey = SKInput.getInteractLabel()
-            SendNUIMessage({ type = 'prompt:show', key = wardrobePromptKey, text = 'Open Wardrobe' })
+            SendNUIMessage({ type = 'prompt:show', key = wardrobePromptKey, text = '打开衣柜' })
         end,
 
         onExit = function()
@@ -257,7 +257,7 @@ local function createWardrobePoint()
             local nextPromptKey = SKInput.getInteractLabel()
             if nextPromptKey ~= wardrobePromptKey then
                 wardrobePromptKey = nextPromptKey
-                SendNUIMessage({ type = 'prompt:show', key = wardrobePromptKey, text = 'Open Wardrobe' })
+                SendNUIMessage({ type = 'prompt:show', key = wardrobePromptKey, text = '打开衣柜' })
             end
 
             if SKInput.isInteractJustReleased() then
@@ -464,31 +464,31 @@ end
 ---@param result table
 local function notifyPurchaseFailure(result)
     if result.reason == 'already_owned' then
-        SKNotify({ type = 'warning', title = 'Already Owned' })
+        SKNotify({ type = 'warning', title = '已拥有' })
         return
     end
 
     if result.reason == 'insufficient_funds' then
-        SKNotify({ type = 'error', title = 'Need More Cash' })
+        SKNotify({ type = 'error', title = '资金不足' })
         return
     end
 
-    SKNotify({ type = 'error', title = 'Purchase Failed' })
+    SKNotify({ type = 'error', title = '购买失败' })
 end
 
 ---@param result table
 local function notifyWarpFailure(result)
     if result.reason == 'not_owned' then
-        SKNotify({ type = 'warning', title = 'Property Not Owned' })
+        SKNotify({ type = 'warning', title = '未拥有该房产' })
         return
     end
 
     if result.reason == 'insufficient_funds' then
-        SKNotify({ type = 'error', title = 'Need More Cash' })
+        SKNotify({ type = 'error', title = '资金不足' })
         return
     end
 
-    SKNotify({ type = 'error', title = 'Warp Failed' })
+    SKNotify({ type = 'error', title = '传送失败' })
 end
 
 RegisterNUICallback('phone:realestate:list', function(data, cb)
@@ -522,7 +522,7 @@ RegisterNUICallback('phone:realestate:purchase', function(data, cb)
         return
     end
 
-    SKNotify({ type = 'success', title = 'Property Purchased' })
+    SKNotify({ type = 'success', title = '房产购买成功' })
 end)
 
 RegisterNUICallback('phone:realestate:warp', function(data, cb)
@@ -540,7 +540,7 @@ RegisterNUICallback('phone:realestate:warp', function(data, cb)
         return
     end
 
-    SKNotify({ type = 'success', title = 'Warped To Property' })
+    SKNotify({ type = 'success', title = '已传送至房产' })
 
     if SKPhone.isOpen() then
         SKPhone.close()
@@ -560,7 +560,7 @@ RegisterNUICallback('phone:realestate:setWaypoint', function(data, cb)
     end
 
     SetNewWaypoint(entry.exterior.x, entry.exterior.y)
-    SKNotify({ type = 'success', title = 'Property Marked' })
+    SKNotify({ type = 'success', title = '房产已标记' })
     cb({ ok = true })
 end)
 

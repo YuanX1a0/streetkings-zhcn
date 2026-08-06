@@ -41,11 +41,11 @@
     if (controllerEnabled) {
       elNotifHint.innerHTML = '<span class="sk-msg-notif-hint-glyph">'
         + controllerGlyphs.getHtml('DPAD_UP', 'sk-msg-notif-hint-icon')
-        + '</span> <span>TO OPEN</span>';
+        + '</span> <span>打开</span>';
       return;
     }
 
-    elNotifHint.textContent = 'TAB TO OPEN';
+    elNotifHint.textContent = '按 TAB 打开';
   }
 
   function showNotif(msg) {
@@ -171,18 +171,18 @@
           var expired = msg.action.expiresAt && nowSec >= msg.action.expiresAt;
           if (expired) {
             inner += '<div class="phone-msg-bubble-action">'
-              + '<span class="phone-msg-action-expired">Invite Expired</span>'
+              + '<span class="phone-msg-action-expired">邀请已过期</span>'
               + '</div>';
           } else {
             inner += '<div class="phone-msg-bubble-action phone-msg-bubble-action--invite">'
-              + '<button type="button" class="phone-msg-action-btn phone-msg-action-btn--accept" data-invite-response="accept">Accept</button>'
-              + '<button type="button" class="phone-msg-action-btn phone-msg-action-btn--decline" data-invite-response="decline">Decline</button>'
+              + '<button type="button" class="phone-msg-action-btn phone-msg-action-btn--accept" data-invite-response="accept">接受</button>'
+              + '<button type="button" class="phone-msg-action-btn phone-msg-action-btn--decline" data-invite-response="decline">拒绝</button>'
               + '</div>';
           }
         } else {
           inner += '<div class="phone-msg-bubble-action">'
             + '<button type="button" class="phone-msg-action-btn">'
-            + (msg.action.label || 'Open')
+            + (msg.action.label || '打开')
             + '</button>'
             + '</div>';
         }
@@ -208,7 +208,7 @@
                 var container = bubble.querySelector('.phone-msg-bubble-action--invite');
                 if (container) {
                   container.className = 'phone-msg-bubble-action';
-                  container.innerHTML = '<span class="phone-msg-action-expired">Invite Expired</span>';
+                  container.innerHTML = '<span class="phone-msg-action-expired">邀请已过期</span>';
                 }
               }, remainMs);
             }

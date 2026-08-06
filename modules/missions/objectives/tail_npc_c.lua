@@ -49,7 +49,7 @@ local function scheduleMidMessages(ctx, obj)
         CreateThread(function()
             Wait((m.delaySeconds or 30) * 1000)
             if not session or not session.active then return end
-            TriggerServerEvent('streetkings:missions:midMessage', m.sender or 'Unknown', m.avatar or 'unknown', m.body)
+            TriggerServerEvent('streetkings:missions:midMessage', m.sender or '未知', m.avatar or 'unknown', m.body)
         end)
     end
 end
@@ -129,8 +129,8 @@ function runIntroCutscene(obj)
 
     SendNUIMessage({
         type = 'missions:subtitle',
-        speaker = 'You',
-        body = "That's Gabe. Let's see where he's headed.",
+        speaker = '你',
+        body = "那是 Gabe。看看他要往哪去。",
         duration = 3500,
     })
     if doorCoords and type(doorCoords) == 'vector4' then
@@ -190,16 +190,16 @@ function runIntroCutscene(obj)
         end,
         onFail = function(reason)
             local failNotify = {
-                spotted     = 'He saw you! Cover blown.',
-                spooked     = 'You spooked him!',
-                lost        = 'You lost him.',
-                timeout     = 'Took too long.',
-                target_lost = 'Target vanished.',
+                spotted     = '他发现你了！暴露了。',
+                spooked     = '你惊动他了！',
+                lost        = '你跟丢他了。',
+                timeout     = '耗时太长了。',
+                target_lost = '目标消失了。',
             }
-            SKNotify({ title = failNotify[reason] or 'Mission Failed', type = 'error', duration = 5000 })
+            SKNotify({ title = failNotify[reason] or '任务失败', type = 'error', duration = 5000 })
             SendNUIMessage({ type = 'missions:tailFailed', reason = reason })
             Wait(4000)
-            TriggerServerEvent('streetkings:missions:midMessage', 'Saint', 'saint', "He must be getting suspicious. Lay low for a bit, I'll let you know when we can try again.")
+            TriggerServerEvent('streetkings:missions:midMessage', 'Saint', 'saint', "他肯定起疑心了。先低调一阵子，能再试的时候我会告诉你。")
             Wait(7000)
             SKC.SetGameState(GameState.FREEROAM)
             lib.callback.await('streetkings:missions:abort', false)

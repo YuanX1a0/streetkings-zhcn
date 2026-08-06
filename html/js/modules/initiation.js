@@ -75,8 +75,8 @@
   }
 
   var headerSub = document.querySelector('.initiation-header-sub');
-  var HINT_MOUSE = 'Hover over a vehicle to inspect it \u2014 click to select';
-  var HINT_CONTROLLER = 'Use D-Pad or Left Stick to browse \u2014 press A to select';
+  var HINT_MOUSE = '悬停车辆查看详情 \u2014 点击选择';
+  var HINT_CONTROLLER = '使用方向键或左摇杆浏览 \u2014 按 A 选择';
 
   window.addEventListener('message', function (event) {
     var data = event.data;

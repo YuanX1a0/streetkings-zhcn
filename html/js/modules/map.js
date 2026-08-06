@@ -75,7 +75,7 @@
   }
 
   function formatTime(seconds) {
-    if (seconds == null) return 'None';
+    if (seconds == null) return '无';
     var m = Math.floor(seconds / 60);
     var s = Math.floor(seconds % 60);
     var cs = Math.floor((seconds % 1) * 100);
@@ -399,8 +399,8 @@
       return sectionHtml;
     }
 
-    html += buildEventRows(dailyEvents, 'Active Daily Events');
-    html += buildEventRows(otherEvents, 'All Events');
+    html += buildEventRows(dailyEvents, '每日活跃赛事');
+    html += buildEventRows(otherEvents, '全部赛事');
 
     elEventList.innerHTML = html;
   }
@@ -562,7 +562,7 @@
       hide(elOverlay);
       hide(elLoading);
       show(elEmpty);
-      if (elEmpty) elEmpty.textContent = 'Failed to load map data.';
+      if (elEmpty) elEmpty.textContent = '地图数据加载失败。';
     });
   }
 

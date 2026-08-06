@@ -16,7 +16,7 @@ local function scheduleMidMessages(ctx, obj)
         CreateThread(function()
             Wait((m.delaySeconds or 30) * 1000)
             if not ctx.active then return end
-            TriggerServerEvent('streetkings:missions:midMessage', m.sender or 'Unknown', m.avatar or 'unknown', m.body)
+            TriggerServerEvent('streetkings:missions:midMessage', m.sender or '未知', m.avatar or 'unknown', m.body)
         end)
     end
 end
@@ -82,10 +82,10 @@ function handler.start(ctx)
             local cinematicStart = GetGameTimer()
             CreateThread(function()
                 local subs = {
-                    { atMs = 400,  speaker = 'Radio', body = "Dispatch - all units, suspect spotted downtown. Pursue and detain.", duration = 3000 },
-                    { atMs = 2800, speaker = 'You',   body = "Sirens. Already?",                          duration = 2000 },
-                    { atMs = 5200, speaker = 'You',   body = "Only Saint knew I'd be here.",               duration = 2500 },
-                    { atMs = 8000, speaker = 'You',   body = "Drive. Think later.",                        duration = 2000 },
+                    { atMs = 400,  speaker = '电台', body = "调度中心呼叫各单元，市区发现嫌疑人。立即追击并拦截。", duration = 3000 },
+                    { atMs = 2800, speaker = '你',   body = "警笛？这么快？",                          duration = 2000 },
+                    { atMs = 5200, speaker = '你',   body = "只有 Saint 知道我会来这里。",               duration = 2500 },
+                    { atMs = 8000, speaker = '你',   body = "先开车，再想事。",                        duration = 2000 },
                 }
                 for _, sub in ipairs(subs) do
                     local waitTime = sub.atMs - (GetGameTimer() - cinematicStart)

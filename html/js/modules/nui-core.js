@@ -32,7 +32,7 @@
       Y: 'Y',
       LB: 'LB',
       RB: 'RB',
-      DPAD_UP: 'Dpad Up'
+      DPAD_UP: '方向键上'
     },
     ps5: {
       A: 'Cross',
@@ -41,7 +41,7 @@
       Y: 'Triangle',
       LB: 'L1',
       RB: 'R1',
-      DPAD_UP: 'Dpad Up'
+      DPAD_UP: '方向键上'
     }
   };
 

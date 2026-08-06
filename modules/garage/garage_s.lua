@@ -47,7 +47,7 @@ end
 local function getCurrentOptionName(vehicleData, mod)
     local currentIndex = vehicleData.mods[tostring(mod.modType)]
     if type(currentIndex) ~= 'number' or currentIndex < 0 then
-        return 'Stock'
+        return '原厂'
     end
 
     for _, option in ipairs(mod.options) do
@@ -56,7 +56,7 @@ local function getCurrentOptionName(vehicleData, mod)
         end
     end
 
-    return 'Custom'
+    return '自定义'
 end
 
 ---@param vehicleData table
@@ -133,7 +133,7 @@ local function buildFutureUnlocks(vehicleData, performanceOnly)
 
             group.count = group.count + 1
             if group.count > 1 then
-                group.optionName = tostring(group.count) .. ' wheel styles'
+                group.optionName = tostring(group.count) .. ' 款轮毂样式'
             end
         end
     end

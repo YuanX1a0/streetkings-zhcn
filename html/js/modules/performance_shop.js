@@ -23,7 +23,7 @@
   }
 
   function fmtUnlock(level) {
-    return 'Unlocks at Lv. ' + level;
+    return 'Lv. ' + level + ' 解锁';
   }
 
   function isOpen() {
@@ -213,7 +213,7 @@
       els.vehicleLevel.textContent = 'Lv. 1';
       els.xpFill.style.width = '0%';
       els.xpText.textContent = '0 / 0 XP';
-      els.unlockSummary.textContent = '0 / 0 unlocked';
+      els.unlockSummary.textContent = '0 / 0 已解锁';
       return;
     }
 
@@ -221,7 +221,7 @@
     var nextXp = prog.nextLevelXp;
     var currentXp = prog.xp || 0;
     var fill = 100;
-    var xpLabel = 'MAX LEVEL';
+    var xpLabel = '已满级';
 
     if (nextXp != null) {
       var span = Math.max(1, nextXp - levelStart);
@@ -232,7 +232,7 @@
     els.vehicleLevel.textContent = 'Lv. ' + prog.level;
     els.xpFill.style.width = fill + '%';
     els.xpText.textContent = xpLabel;
-    els.unlockSummary.textContent = fmtCount(prog.unlockedCount || 0) + ' / ' + fmtCount(prog.totalUnlocks || 0) + ' unlocked';
+    els.unlockSummary.textContent = fmtCount(prog.unlockedCount || 0) + ' / ' + fmtCount(prog.totalUnlocks || 0) + ' 已解锁';
   }
 
   function buildOptionButton(mod, opt) {
@@ -243,30 +243,30 @@
     var tag = document.createElement('span');
     var stageText;
     if (mod.isGearbox) {
-      var gearboxStageLabels = { '-1': 'Auto', '0': 'Beginner', '1': 'Expert' };
-      stageText = gearboxStageLabels[String(opt.index)] || 'Auto';
+      var gearboxStageLabels = { '-1': '自动挡', '0': '新手', '1': '专家' };
+      stageText = gearboxStageLabels[String(opt.index)] || '自动挡';
     } else if (mod.isNitrous) {
-      var nitrousStageLabels = { '-1': 'Stock', '0': 'Level 1', '1': 'Level 2', '2': 'Level 3' };
-      stageText = nitrousStageLabels[String(opt.index)] || 'Stock';
+      var nitrousStageLabels = { '-1': '原厂', '0': '1 级', '1': '2 级', '2': '3 级' };
+      stageText = nitrousStageLabels[String(opt.index)] || '原厂';
     } else {
-      stageText = opt.index < 0 ? 'Stock' : 'Stage ' + (opt.index + 1);
+      stageText = opt.index < 0 ? '原厂' : '阶段 ' + (opt.index + 1);
     }
     var optionPrice = getOptionPrice(mod, opt);
-    var metaText = (mod.isGearbox && opt.index < 0) ? 'Remove and restore automatic.' : 'Install for ' + fmt(optionPrice);
+    var metaText = (mod.isGearbox && opt.index < 0) ? '移除并恢复自动挡。' : '安装费用：' + fmt(optionPrice);
     if (mod.isNitrous && opt.index < 0) {
-      metaText = 'Remove the nitrous kit.';
+      metaText = '移除氮气套件。';
     }
-    var tagText = 'Ready';
+    var tagText = '就绪';
 
     btn.className = 'sk-perfshop-option';
     if (opt.index === mod.current) {
       btn.classList.add('is-owned');
-      metaText = 'Installed on this vehicle.';
-      tagText = 'Installed';
+      metaText = '已安装在此车辆上。';
+      tagText = '已安装';
     } else if (opt.locked) {
       btn.classList.add('is-locked');
       metaText = fmtUnlock(opt.unlockLevel);
-      tagText = 'Locked';
+      tagText = '已锁定';
     }
 
     btn.dataset.modType = mod.modType;
@@ -296,8 +296,8 @@
       btn.classList.add('is-selected');
 
       if (opt.locked) {
-        setSelection(opt.name, 'Vehicle level ' + opt.unlockLevel + ' is required before this tuning stage can be installed.');
-        setInstallState(fmtUnlock(opt.unlockLevel), 'Locked stage. Earn more vehicle XP to unlock it.', 'Locked', true);
+        setSelection(opt.name, '需要车辆等级 ' + opt.unlockLevel + ' 才能安装该改装阶段。');
+        setInstallState(fmtUnlock(opt.unlockLevel), '阶段已锁定，赚取更多车辆经验值来解锁。', '已锁定', true);
         return;
       }
 
@@ -306,31 +306,31 @@
       }
 
       if (opt.index === mod.current) {
-        setSelection(opt.name, 'This tuning stage is already fitted to your active vehicle.');
-        setInstallState('Installed', 'Select another stage to preview a different setup.', 'Installed', true);
+        setSelection(opt.name, '该改装阶段已装备在你当前激活的车辆上。');
+        setInstallState('已安装', '选择其他阶段以预览不同配置。', '已安装', true);
       } else if (mod.isGearbox && opt.index < 0) {
-        setSelection(opt.name, 'Remove the manual gearbox and restore automatic transmission.');
-        setInstallState('Free', 'No cost to remove.', 'Remove', false);
+        setSelection(opt.name, '移除手动变速箱并恢复自动挡。');
+        setInstallState('免费', '移除无需任何费用。', '移除', false);
       } else if (mod.isNitrous && opt.index < 0) {
-        setSelection(opt.name, 'Remove the installed nitrous system.');
-        setInstallState('Free', 'No cost to remove.', 'Remove', false);
+        setSelection(opt.name, '移除已安装的氮气系统。');
+        setInstallState('免费', '移除无需任何费用。', '移除', false);
       } else {
         var subtitle;
         if (mod.isGearbox) {
           subtitle = opt.index === 0
-            ? 'Beginner manual - forgiving shift timing, no engine stall.'
-            : 'Expert manual - clutch required, engine can stall at low RPM.';
+            ? '新手手动挡——换挡时机宽松，不会熄火。'
+            : '专家手动挡——需要离合操作，低转速时发动机可能熄火。';
         } else if (mod.isNitrous) {
           subtitle = [
-            'Entry bottle with a short boost window.',
-            'Larger bottle with a longer boost window.',
-            'Largest bottle with the longest boost window.'
+            '入门级气瓶，增压时间较短。',
+            '更大容量的气瓶，增压时间更长。',
+            '最大容量的气瓶，增压时间最长。'
           ][opt.index];
         } else {
-          subtitle = mod.name + ' upgrade ready to install.';
+          subtitle = mod.name + ' 升级已就绪，可立即安装。';
         }
         setSelection(opt.name, subtitle);
-        setInstallState(fmt(optionPrice), 'Install this upgrade on your active vehicle.', 'Install', false);
+        setInstallState(fmt(optionPrice), '将此升级安装到你的当前车辆上。', 'Install', false);
       }
 
       els.buy.dataset.modType = mod.modType;
@@ -342,8 +342,8 @@
 
   function selectCategory(mod, focusIndex) {
     state.selectedMod = mod;
-    setSelection(mod.name, mod.options.length + ' tuning stages available in this category.');
-    setInstallState('', 'Select a stage to preview it.', 'Install', true);
+    setSelection(mod.name, mod.options.length + ' 个改装阶段可供选择。');
+    setInstallState('', '选择一个阶段进行预览。', 'Install', true);
 
     els.categories.querySelectorAll('.sk-perfshop-cat').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.dataset.modType === String(mod.modType));
@@ -382,8 +382,8 @@
 
     els.categories.innerHTML = '';
     els.options.innerHTML = '';
-    setSelection('Choose a category', 'Select a tuning stage to preview install cost and unlock state.');
-    setInstallState('', 'Select a stage to preview it.', 'Install', true);
+    setSelection('选择类别', '选择一个改装阶段以预览安装费用和解锁状态。');
+    setInstallState('', '选择一个阶段进行预览。', 'Install', true);
 
     state.mods.forEach(function (mod) {
       var btn = document.createElement('button');
@@ -417,8 +417,8 @@
     els.root.style.display = 'none';
     els.categories.innerHTML = '';
     els.options.innerHTML = '';
-    setSelection('Choose a category', 'Select a tuning stage to preview install cost and unlock state.');
-    setInstallState('', 'Select a stage to preview it.', 'Install', true);
+    setSelection('选择类别', '选择一个改装阶段以预览安装费用和解锁状态。');
+    setInstallState('', '选择一个阶段进行预览。', 'Install', true);
     state.progression = null;
     state.selectedMod = null;
     state.mods = [];
@@ -477,7 +477,7 @@
       SK.nui.post('perfshop:purchaseNitrous', { type: nitrousType }).done(function (result) {
         if (!result.ok) {
           if (result.reason === 'locked' && result.unlockLevel) {
-            setInstallState(fmtUnlock(result.unlockLevel), 'This stage is still locked for your vehicle.', 'Locked', true);
+            setInstallState(fmtUnlock(result.unlockLevel), '该阶段对你的车辆仍处于锁定状态。', '已锁定', true);
             return;
           }
           els.buy.disabled = false;
@@ -498,7 +498,7 @@
     SK.nui.post('perfshop:purchaseMod', { modType: modType, modIndex: modIndex }).done(function (result) {
       if (!result.ok) {
         if (result.reason === 'locked' && result.unlockLevel) {
-          setInstallState(fmtUnlock(result.unlockLevel), 'This stage is still locked for your vehicle.', 'Locked', true);
+          setInstallState(fmtUnlock(result.unlockLevel), '该阶段对你的车辆仍处于锁定状态。', '已锁定', true);
           return;
         }
         els.buy.disabled = false;

@@ -52,21 +52,21 @@
 
   function toastAvatarActionError(result, categoryLabel) {
     if (!result) {
-      toast('Could not apply ' + categoryLabel, 'error', 2800);
+      toast('无法应用 ' + categoryLabel, 'error', 2800);
       return;
     }
 
     if (result.error === 'insufficient_funds') {
-      toast('Insufficient GearCoins', 'error', 3000);
+      toast('GearCoins 不足', 'error', 3000);
       return;
     }
 
     if (result.error === 'not_owned') {
-      toast('Variation not owned', 'error', 2800);
+      toast('未拥有该款式', 'error', 2800);
       return;
     }
 
-    toast('Could not apply ' + categoryLabel, 'error', 2800);
+    toast('无法应用 ' + categoryLabel, 'error', 2800);
   }
 
   function formatLabel(key) {
@@ -121,9 +121,9 @@
 
   function setDefaultBrowseText() {
     if (isWardrobe()) {
-      setPreviewText('Wardrobe', 'Equip owned clothing', 'Browse your owned clothing and props to change your outfit.');
+      setPreviewText('衣橱', '装备已拥有的服装', '浏览你已拥有的服装和配饰来更换穿搭。');
     } else {
-      setPreviewText('Wearables', 'Browse clothing and props', 'Open Clothing or Props on the right to browse owned and purchasable variations.');
+      setPreviewText('穿搭', '浏览服装和配饰', '在右侧打开服装或配饰，浏览已拥有和可购买的款式。');
     }
   }
 
@@ -210,7 +210,7 @@
     var prev = document.createElement('button');
     prev.type = 'button';
     prev.className = 'sk-avatar-mini-btn';
-    prev.textContent = 'Prev';
+    prev.textContent = '上一个';
     prev.disabled = !!config.disabled;
     prev.addEventListener('click', function () {
       if (config.onStep) {
@@ -223,7 +223,7 @@
     var next = document.createElement('button');
     next.type = 'button';
     next.className = 'sk-avatar-mini-btn';
-    next.textContent = 'Next';
+    next.textContent = '下一个';
     next.disabled = !!config.disabled;
     next.addEventListener('click', function () {
       if (config.onStep) {
@@ -305,8 +305,8 @@
     els.gender.innerHTML = '';
 
     [
-      { key: 'male', label: 'Male' },
-      { key: 'female', label: 'Female' },
+      { key: 'male', label: '男性' },
+      { key: 'female', label: '女性' },
     ].forEach(function (gender) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -327,8 +327,8 @@
     els.tabs.innerHTML = '';
 
     [
-      { key: 'face', label: 'Face' },
-      { key: 'features', label: 'Features' },
+      { key: 'face', label: '面容' },
+      { key: 'features', label: '五官' },
     ].forEach(function (tab) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -348,13 +348,13 @@
     els.browseTabs.innerHTML = '';
 
     var tabs = [
-      { key: 'clothing', label: 'Clothing' },
-      { key: 'props', label: 'Props' },
+      { key: 'clothing', label: '服装' },
+      { key: 'props', label: '配饰' },
     ];
 
     if (!isWardrobe()) {
       var cartCount = Object.keys(state.cart).length;
-      tabs.push({ key: 'cart', label: cartCount > 0 ? 'Cart (' + cartCount + ')' : 'Cart' });
+      tabs.push({ key: 'cart', label: cartCount > 0 ? '购物车 (' + cartCount + ')' : '购物车' });
     }
 
     tabs.forEach(function (tab) {
@@ -377,12 +377,12 @@
     var appearance = getAppearance();
     var root = els.controls;
     root.innerHTML = '';
-    setPanelText('Face', 'Shape, skin, and detail', 'Refine the overall look first, then move into individual face features or clothing.', true);
+    setPanelText('面容', '脸型、肤色和细节', '先调整整体外观，再进入具体的面部特征或服装。', true);
 
-    renderSectionTitle(root, 'Head Blend', 'Shape and skin values are free and shared across saves.');
+    renderSectionTitle(root, '头部融合', '脸型和肤色调整免费，并会同步到所有存档。');
 
     renderStepper(root, {
-      label: 'Shape First',
+      label: '第一脸型',
       value: appearance.headBlend.shapeFirst,
       step: 1,
       onChange: function (next) {
@@ -393,7 +393,7 @@
     });
 
     renderStepper(root, {
-      label: 'Shape Second',
+      label: '第二脸型',
       value: appearance.headBlend.shapeSecond,
       step: 1,
       onChange: function (next) {
@@ -404,7 +404,7 @@
     });
 
     renderStepper(root, {
-      label: 'Skin First',
+      label: '第一肤色',
       value: appearance.headBlend.skinFirst,
       step: 1,
       onChange: function (next) {
@@ -415,7 +415,7 @@
     });
 
     renderStepper(root, {
-      label: 'Skin Second',
+      label: '第二肤色',
       value: appearance.headBlend.skinSecond,
       step: 1,
       onChange: function (next) {
@@ -425,22 +425,22 @@
       },
     });
 
-    renderSlider(root, 'Shape Mix', appearance.headBlend.shapeMix, function (next) {
+    renderSlider(root, '脸型混合', appearance.headBlend.shapeMix, function (next) {
       commitAppearance(function (draft) {
         draft.headBlend.shapeMix = clamp(Number(next.toFixed(1)), 0, 1);
       });
     }, { min: 0, max: 1, step: 0.1 });
 
-    renderSlider(root, 'Skin Mix', appearance.headBlend.skinMix, function (next) {
+    renderSlider(root, '肤色混合', appearance.headBlend.skinMix, function (next) {
       commitAppearance(function (draft) {
         draft.headBlend.skinMix = clamp(Number(next.toFixed(1)), 0, 1);
       });
     }, { min: 0, max: 1, step: 0.1 });
 
-    renderSectionTitle(root, 'Hair And Eyes', 'Hair and eye edits are free.');
+    renderSectionTitle(root, '发型与眼睛', '发型和眼睛的编辑都是免费的。');
 
     renderStepper(root, {
-      label: 'Hair Style',
+      label: '发型',
       value: appearance.hair.style,
       step: 1,
       onChange: function (next) {
@@ -452,7 +452,7 @@
     });
 
     renderStepper(root, {
-      label: 'Hair Texture',
+      label: '头发纹理',
       value: appearance.hair.texture,
       step: 1,
       onChange: function (next) {
@@ -463,7 +463,7 @@
     });
 
     renderStepper(root, {
-      label: 'Hair Color',
+      label: '头发颜色',
       value: appearance.hair.color,
       step: 1,
       onChange: function (next) {
@@ -474,7 +474,7 @@
     });
 
     renderStepper(root, {
-      label: 'Highlight',
+      label: '高光',
       value: appearance.hair.highlight,
       step: 1,
       onChange: function (next) {
@@ -485,7 +485,7 @@
     });
 
     renderStepper(root, {
-      label: 'Eye Color',
+      label: '眼睛颜色',
       value: appearance.eyeColor,
       step: 1,
       onChange: function (next) {
@@ -495,11 +495,11 @@
       },
     });
 
-    renderSectionTitle(root, 'Overlays', 'Makeup, facial hair, and skin details are also free.');
+    renderSectionTitle(root, '覆盖层', '妆容、胡须和皮肤细节同样免费。');
 
     state.ui.headOverlays.forEach(function (overlayMeta) {
       renderStepper(root, {
-        label: formatLabel(overlayMeta.key) + ' Style',
+        label: formatLabel(overlayMeta.key) + ' 样式',
         value: appearance.headOverlays[overlayMeta.key].style,
         step: 1,
         onChange: function (next) {
@@ -509,7 +509,7 @@
         },
       });
 
-      renderSlider(root, formatLabel(overlayMeta.key) + ' Opacity', appearance.headOverlays[overlayMeta.key].opacity, function (next) {
+      renderSlider(root, formatLabel(overlayMeta.key) + ' 不透明度', appearance.headOverlays[overlayMeta.key].opacity, function (next) {
         commitAppearance(function (draft) {
           draft.headOverlays[overlayMeta.key].opacity = clamp(Number(next.toFixed(1)), 0, 1);
         });
@@ -521,9 +521,9 @@
     var appearance = getAppearance();
     var root = els.controls;
     root.innerHTML = '';
-    setPanelText('Features', 'Sculpt the face', 'Use the sliders to shape the nose, jaw, cheeks, chin, and other facial proportions.', true);
+    setPanelText('五官', '雕塑面容', '使用滑块调整鼻子、下巴、脸颊、下颚等面部比例。', true);
 
-    renderSectionTitle(root, 'Face Features', 'Each slider is free and saved immediately when you release it.');
+    renderSectionTitle(root, '面部五官', '每个滑块都是免费的，松开后立即保存。');
 
     state.ui.faceFeatures.forEach(function (key) {
       renderSlider(root, formatLabel(key), appearance.faceFeatures[key], function (next) {
@@ -553,9 +553,9 @@
   }
 
   function specialNoDrawableLabel(category) {
-    if (category.key === 'shirts') return 'NO SHIRT';
-    if (category.key === 'tops') return 'NO JACKET';
-    return 'OFF';
+    if (category.key === 'shirts') return '不穿上衣';
+    if (category.key === 'tops') return '不穿外套';
+    return '无';
   }
 
   function drawableSequence(category) {
@@ -577,7 +577,7 @@
     if (hasSpecialNoDrawable(category) && drawable === 15) {
       return specialNoDrawableLabel(category);
     }
-    return drawable < 0 ? 'Off' : String(drawable);
+    return drawable < 0 ? '无' : String(drawable);
   }
 
   function stepDrawableValue(category, current, delta) {
@@ -613,7 +613,7 @@
 
   function renderBrowseMessage() {
     els.controls.innerHTML = '';
-    els.controls.appendChild(createBrowserNote('Use the browser on the right to preview, equip, and buy variations in this category.'));
+    els.controls.appendChild(createBrowserNote('使用右侧的浏览器预览、装备和购买该分类下的款式。'));
   }
 
   function createBrowserNote(text) {
@@ -664,7 +664,7 @@
 
     var category = selectedCategory(kind, categories);
     if (!category) {
-      els.browser.textContent = 'No categories available.';
+      els.browser.textContent = '没有可用的分类。';
       return;
     }
 
@@ -698,19 +698,19 @@
     meta.className = 'sk-avatar-browser-meta';
     if (isWardrobe()) {
       meta.textContent = selection.owned
-        ? 'Owned variation ready to equip.'
-        : 'Not owned. Visit a clothing store to purchase.';
+        ? '已拥有该款式，可立即装备。'
+        : '未拥有。请前往服装店购买。';
     } else {
       meta.textContent = selection.owned
-        ? 'Owned variation ready to equip.'
-        : 'Costs ' + fmtCurrency(selection.price) + ' GearCoins.';
+        ? '已拥有该款式，可立即装备。'
+        : '需要 ' + fmtCurrency(selection.price) + ' GearCoins。';
     }
 
     card.appendChild(title);
     card.appendChild(meta);
 
     renderStepper(card, {
-      label: 'Drawable',
+      label: '模型',
       value: selection.drawable,
       step: 1,
       editable: true,
@@ -734,10 +734,10 @@
     });
 
     renderStepper(card, {
-      label: 'Texture',
+      label: '贴图',
       value: selection.texture,
       step: 1,
-      format: function (value) { return value < 0 ? 'Off' : String(value); },
+      format: function (value) { return value < 0 ? '无' : String(value); },
       disabled: selection.drawable === -1,
       editable: true,
       editStep: 1,
@@ -766,14 +766,14 @@
     if (wardrobe && !selection.owned) {
       var notOwned = document.createElement('span');
       notOwned.className = 'sk-avatar-browser-locked';
-      notOwned.textContent = 'Not Owned';
+      notOwned.textContent = '未拥有';
       actionRow.appendChild(notOwned);
     } else if (selection.owned || wardrobe) {
       // Equip owned directly
       var action = document.createElement('button');
       action.type = 'button';
       action.className = 'sk-avatar-action-btn';
-      action.textContent = 'Equip Owned';
+      action.textContent = '立即装备';
       action.addEventListener('click', function () {
         SK.nui.post('avatar:equipOwnedVariation', {
           categoryKey: category.key,
@@ -784,7 +784,7 @@
             toastAvatarActionError(result, category.label);
             return;
           }
-          toast('Equipped owned ' + category.label, 'success', 2200);
+          toast('已装备 ' + category.label, 'success', 2200);
           if (result && result.ok && state.browse[kind] && state.browse[kind][category.key]) {
             delete state.browse[kind][category.key];
           }
@@ -803,12 +803,12 @@
       if (inCart) {
         var inCartLabel = document.createElement('span');
         inCartLabel.className = 'sk-avatar-in-cart-label';
-        inCartLabel.textContent = '✓ In Cart';
+        inCartLabel.textContent = '✓ 已在购物车';
 
         var removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className = 'sk-avatar-action-btn sk-avatar-action-btn--remove';
-        removeBtn.textContent = 'Remove';
+        removeBtn.textContent = '移除';
         removeBtn.addEventListener('click', function () {
           delete state.cart[category.key];
           SK.nui.post('avatar:resetCategoryPreview', { categoryKey: category.key });
@@ -821,7 +821,7 @@
         var addBtn = document.createElement('button');
         addBtn.type = 'button';
         addBtn.className = 'sk-avatar-action-btn sk-avatar-action-btn--add-cart';
-        addBtn.textContent = 'Add to Cart  –  ' + fmtCurrency(selection.price) + ' GC';
+        addBtn.textContent = '加入购物车  –  ' + fmtCurrency(selection.price) + ' GC';
         addBtn.addEventListener('click', function () {
           state.cart[category.key] = {
             drawable: selection.drawable,
@@ -841,13 +841,13 @@
     els.browser.appendChild(card);
 
     setPreviewText(
-      kind === 'clothing' ? 'Clothing' : 'Props',
+      kind === 'clothing' ? '服装' : '配饰',
       category.label,
       selection.owned
-        ? 'Preview owned variations and equip them instantly.'
+        ? '预览已拥有的款式并立即装备。'
         : isWardrobe()
-          ? 'Visit a clothing store to purchase this variation.'
-          : 'Browse the current category, preview a variation, then buy it once to keep it forever.'
+          ? '请前往服装店购买该款式。'
+          : '浏览当前分类，预览款式，购买一次即可永久拥有。'
     );
   }
 
@@ -856,12 +856,12 @@
 
     var cartKeys = Object.keys(state.cart);
 
-    setPreviewText('Cart', cartKeys.length + ' item' + (cartKeys.length !== 1 ? 's' : ''), 'Review your outfit and purchase everything at once.');
+    setPreviewText('购物车', cartKeys.length + ' 件商品', '查看你的穿搭并一次性全部购买。');
 
     if (cartKeys.length === 0) {
       var empty = document.createElement('div');
       empty.className = 'sk-avatar-cart-empty';
-      empty.textContent = 'Your cart is empty. Browse Clothing or Props and add items to build an outfit.';
+      empty.textContent = '购物车是空的。浏览服装或配饰，添加商品来搭配穿搭。';
       els.browser.appendChild(empty);
       return;
     }
@@ -886,7 +886,7 @@
 
       var sub = document.createElement('span');
       sub.className = 'sk-avatar-cart-item-sub';
-      sub.textContent = 'Drawable ' + item.drawable + ' · Texture ' + item.texture;
+      sub.textContent = '模型 ' + item.drawable + ' · 贴图 ' + item.texture;
 
       info.appendChild(label);
       info.appendChild(sub);
@@ -899,7 +899,7 @@
       removeBtn.type = 'button';
       removeBtn.className = 'sk-avatar-cart-remove-btn';
       removeBtn.textContent = '×';
-      removeBtn.title = 'Remove ' + item.label;
+      removeBtn.title = '移除 ' + item.label;
       removeBtn.addEventListener('click', (function (capturedKey) {
         return function () {
           delete state.cart[capturedKey];
@@ -919,7 +919,7 @@
 
     var totalLabel = document.createElement('span');
     totalLabel.className = 'sk-avatar-cart-total-label';
-    totalLabel.textContent = 'Total';
+    totalLabel.textContent = '合计';
 
     var totalValue = document.createElement('span');
     totalValue.className = 'sk-avatar-cart-total-value';
@@ -931,12 +931,12 @@
     var buyBtn = document.createElement('button');
     buyBtn.type = 'button';
     buyBtn.className = 'sk-avatar-action-btn sk-avatar-cart-buy-btn';
-    buyBtn.textContent = 'Buy All  –  ' + fmtCurrency(total) + ' GC';
+    buyBtn.textContent = '全部购买  –  ' + fmtCurrency(total) + ' GC';
 
     var canAfford = state.ui && state.ui.cosmeticCurrency >= total;
     if (!canAfford) {
       buyBtn.disabled = true;
-      buyBtn.title = 'Not enough GearCoins';
+      buyBtn.title = 'GearCoins 不足';
     }
 
     buyBtn.addEventListener('click', function () {
@@ -949,16 +949,16 @@
         };
       });
       buyBtn.disabled = true;
-      buyBtn.textContent = 'Purchasing…';
+      buyBtn.textContent = '正在购买…';
       SK.nui.post('avatar:purchaseCart', { items: items }).done(function (result) {
         if (!result || !result.ok) {
-          toastAvatarActionError(result, 'outfit');
+          toastAvatarActionError(result, '穿搭');
           buyBtn.disabled = false;
-          buyBtn.textContent = 'Buy All  –  ' + fmtCurrency(total) + ' GC';
+          buyBtn.textContent = '全部购买  –  ' + fmtCurrency(total) + ' GC';
           return;
         }
         var count = result.purchasedCount || 0;
-        toast('Purchased ' + count + ' item' + (count !== 1 ? 's' : ''), 'success', 2800);
+        toast('已购买 ' + count + ' 件商品', 'success', 2800);
         state.cart = {};
         state.browse.clothing = {};
         state.browse.props = {};
@@ -980,7 +980,7 @@
 
     var body = document.createElement('p');
     body.className = 'sk-avatar-wardrobe-body';
-    body.textContent = 'Equip owned clothing and props. See something you don\u2019t own yet? Pick it up at a clothing store.';
+    body.textContent = '装备你已拥有的服装和配饰。看到还没拥有的东西？去服装店买下来吧。';
 
     wrap.appendChild(body);
     els.controls.appendChild(wrap);
@@ -1034,7 +1034,7 @@
     state.visible = true;
     state.ui = data.state;
     var wardrobe = isWardrobe();
-    els.title.textContent = wardrobe ? 'Wardrobe' : 'Customize Avatar';
+    els.title.textContent = wardrobe ? '衣橱' : '自定义形象';
     els.root.classList.toggle('sk-avatar--wardrobe', wardrobe);
     els.root.style.display = '';
     render();
@@ -1113,11 +1113,11 @@
 
       var title = document.createElement('h3');
       title.className = 'sk-avatar-exit-modal-title';
-      title.textContent = 'Leave without buying?';
+      title.textContent = '不购买就离开吗？';
 
       var body = document.createElement('p');
       body.className = 'sk-avatar-exit-modal-body';
-      body.textContent = 'You have ' + cartKeys.length + ' item' + (cartKeys.length !== 1 ? 's' : '') + ' in your cart. Abandon them or go to checkout first?';
+      body.textContent = '你的购物车中有 ' + cartKeys.length + ' 件商品。要放弃它们还是先去结算？';
 
       var actions = document.createElement('div');
       actions.className = 'sk-avatar-exit-modal-actions';
@@ -1125,7 +1125,7 @@
       var abandonBtn = document.createElement('button');
       abandonBtn.type = 'button';
       abandonBtn.className = 'sk-avatar-exit-modal-btn sk-avatar-exit-modal-btn--abandon';
-      abandonBtn.textContent = 'Leave Anyway';
+      abandonBtn.textContent = '直接离开';
       abandonBtn.addEventListener('click', function () {
         modal.remove();
         SK.nui.post('avatar:exit', {});
@@ -1134,7 +1134,7 @@
       var checkoutBtn = document.createElement('button');
       checkoutBtn.type = 'button';
       checkoutBtn.className = 'sk-avatar-exit-modal-btn sk-avatar-exit-modal-btn--checkout';
-      checkoutBtn.textContent = 'Go to Cart';
+      checkoutBtn.textContent = '前往购物车';
       checkoutBtn.addEventListener('click', function () {
         modal.remove();
         state.activeRightTab = 'cart';
@@ -1145,7 +1145,7 @@
       var stayBtn = document.createElement('button');
       stayBtn.type = 'button';
       stayBtn.className = 'sk-avatar-exit-modal-btn sk-avatar-exit-modal-btn--stay';
-      stayBtn.textContent = 'Keep Browsing';
+      stayBtn.textContent = '继续浏览';
       stayBtn.addEventListener('click', function () {
         modal.remove();
       });

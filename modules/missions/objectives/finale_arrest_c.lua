@@ -209,13 +209,13 @@ local function runInterrogation(ctx, obj)
     DestroyCam(activeCam, false)
     activeCam = varCam
 
-    showSubtitle('Vargas', "End of the line, racer.", 3000)
+    showSubtitle('Vargas', "到头了，车手。", 3000)
     playChatter(vargasPed, 3000)
     Wait(3500)
-    showSubtitle('Vargas', "Grand theft. Armed robbery. Criminal conspiracy. Three felonies, one night.", 4000)
+    showSubtitle('Vargas', "盗车、持械抢劫、犯罪同谋。一个晚上，三项重罪。", 4000)
     playChatter(vargasPed, 4000)
     Wait(4500)
-    showSubtitle('Vargas', "Twenty years minimum. Unless you want to hear option B.", 3500)
+    showSubtitle('Vargas', "最低二十年。除非你想听听方案 B。", 3500)
     playChatter(vargasPed, 3500)
     Wait(4000)
 
@@ -228,7 +228,7 @@ local function runInterrogation(ctx, obj)
     DestroyCam(activeCam, false)
     activeCam = plyCam
 
-    showSubtitle('You', "...Gabe?", 2500)
+    showSubtitle('你', "...Gabe？", 2500)
     Wait(3000)
 
     local gabCam = CreateCam('DEFAULT_SCRIPTED_CAMERA', true)
@@ -240,10 +240,10 @@ local function runInterrogation(ctx, obj)
     DestroyCam(activeCam, false)
     activeCam = gabCam
 
-    showSubtitle('Gabe', "Detective Gabriel Reyes, LSPD Organized Crime Unit. It's been a long three weeks.", 4000)
+    showSubtitle('Gabe', "Gabriel Reyes 探员，LSPD 有组织犯罪调查科。这三周可真够长的。", 4000)
     playChatter(gabePed, 4000)
     Wait(4500)
-    showSubtitle('Gabe', "Every drop. Every plate. Every face. You handed it all to me.", 4000)
+    showSubtitle('Gabe', "每一次送货、每一块车牌、每一张脸。都是你亲手送到我手上的。", 4000)
     playChatter(gabePed, 4000)
     Wait(4500)
 
@@ -256,7 +256,7 @@ local function runInterrogation(ctx, obj)
     DestroyCam(activeCam, false)
     activeCam = varCam2
 
-    showSubtitle('Vargas', "So here's the deal.", 2200)
+    showSubtitle('Vargas', "所以，条件是这样的。", 2200)
     playChatter(vargasPed, 2200)
     Wait(2800)
 
@@ -269,13 +269,13 @@ local function runInterrogation(ctx, obj)
     DestroyCam(activeCam, false)
     activeCam = gabCam2
 
-    showSubtitle('Gabe', "You get back on the street. You keep driving. For Saint. For us.", 4000)
+    showSubtitle('Gabe', "你回到街上。继续开车。为了 Saint，也为了我们。", 4000)
     playChatter(gabePed, 4000)
     Wait(4500)
-    showSubtitle('Gabe', "You tell me everything. Every pickup, every drop, every name.", 4000)
+    showSubtitle('Gabe', "你把一切都告诉我。每次取货、每次交货、每个名字。", 4000)
     playChatter(gabePed, 4000)
     Wait(4500)
-    showSubtitle('Gabe', "You cooperate, and in six months this all goes away. You don't... well. Vargas has a cell with your name on it.", 5000)
+    showSubtitle('Gabe', "你配合的话，六个月后这些事一笔勾销。要是你不配合……那 Vargas 有间牢房正等着你。", 5000)
     playChatter(gabePed, 5000)
     Wait(5500)
 
@@ -288,7 +288,7 @@ local function runInterrogation(ctx, obj)
     DestroyCam(activeCam, false)
     activeCam = varCam3
 
-    showSubtitle('Vargas', "Choose now. Clock's ticking.", 3000)
+    showSubtitle('Vargas', "现在就选。时间不等人。", 3000)
     playChatter(vargasPed, 3000)
     Wait(3500)
     Wait(2000)

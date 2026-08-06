@@ -35,36 +35,36 @@ end
 ---@return string
 local function getSchemeLabel(def)
     if def.type == EventType.DELIVERY then
-        return 'DIRECT'
+        return '直达'
     end
     if def.scheme == CheckpointScheme.CIRCUIT then
-        return 'LOOP'
+        return '环形'
     end
     if def.scheme == CheckpointScheme.THEREANDBACK then
-        return 'OUT AND BACK'
+        return '往返'
     end
     if def.scheme == CheckpointScheme.UNORDERED then
-        return 'FREE ORDER'
+        return '自由顺序'
     end
-    return 'POINT TO POINT'
+    return '点对点'
 end
 
 ---@param def table
 ---@return string
 local function getRouteDescription(def)
     if def.type == EventType.DELIVERY then
-        return 'Drive from the event start to the delivery point.'
+        return '从赛事起点开到送货点。'
     end
     if def.scheme == CheckpointScheme.CIRCUIT then
-        return 'Complete the route and cross back over the starting line to finish.'
+        return '跑完整条路线并再次越过起点线即可完成。'
     end
     if def.scheme == CheckpointScheme.THEREANDBACK then
-        return 'Drive to the far checkpoint, then retrace the route back to the start.'
+        return '开到最远处的检查点，再沿原路返回起点。'
     end
     if def.scheme == CheckpointScheme.UNORDERED then
-        return 'Hit each checkpoint in any order, then finish the event.'
+        return '以任意顺序通过各检查点，然后完成赛事。'
     end
-    return 'Follow the route from start to finish in checkpoint order.'
+    return '按检查点顺序从起点一路跑到终点。'
 end
 
 ---@param def table
@@ -183,6 +183,6 @@ RegisterNUICallback('phone:map:setWaypoint', function(data, cb)
     end
 
     SetNewWaypoint(def.start.x, def.start.y)
-    SKNotify({ type = 'success', title = 'Event Marked' })
+    SKNotify({ type = 'success', title = '赛事已标记' })
     cb({ ok = true })
 end)

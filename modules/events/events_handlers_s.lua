@@ -12,7 +12,7 @@ AddEventHandler('streetkings:server:recordNpcRace', function(source, isWin, vehi
     if not license then return end
 
     local savedAlias = SKSaves.read(source, 'profile.alias')
-    local alias = (savedAlias ~= '' and savedAlias) or GetPlayerName(source) or 'Unknown'
+    local alias = (savedAlias ~= '' and savedAlias) or GetPlayerName(source) or '未知'
     local eventId = isWin and 'npc_street_wins' or 'npc_street_losses'
     local model = (type(vehicleModel) == 'string' and #vehicleModel <= 64) and vehicleModel or ''
 

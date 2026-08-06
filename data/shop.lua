@@ -42,14 +42,14 @@ SKShopShared.TYPES = {
     visual = {
         key = 'visual',
         gameState = GameState.VISUALSHOP,
-        label = 'Visual Mods',
+        label = '外观改装',
         nui = 'modshop',
         allowsColors = true,
     },
     performance = {
         key = 'performance',
         gameState = GameState.PERFORMANCESHOP,
-        label = 'Performance Shop',
+        label = '性能改装店',
         nui = 'perfshop',
         allowsColors = false,
     },
@@ -62,7 +62,7 @@ SKShopShared.LOCATIONS = {
         coords = vector3(-361.0286, -132.9494, 38.3956),
         entryHeading = 70.0,
         exitHeading = 70.0,
-        name = 'Visual Mods',
+        name = '外观改装',
         display = vector4(-146.6166, -596.6301, 166.0, 180.0),
     },
     {
@@ -70,7 +70,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'performance',
         coords = vector3(-1140.7384, -1986.4088, 11.5648),
         entryHeading = 342.9921,
-        name = 'Performance Shop',
+        name = '性能改装店',
         display = vector4(-1154.8616, -2005.6747, 11.5648, 342.9921),
     },
     {
@@ -78,7 +78,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'performance',
         coords = vector3(1182.2902, 2650.6682, 36.1318),
         entryHeading = 317.0,
-        name = 'Performance Shop',
+        name = '性能改装店',
         display = vector4(1175.3275, 2639.9341, 36.0645, 11.3386),
     },
     {
@@ -86,7 +86,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'visual',
         coords = vector3(-205.9912, -1306.4044, 29.6278),
         entryHeading = 36.9921,
-        name = 'Visual Mods',
+        name = '外观改装',
         display = vector4(-211.2527, -1323.6791, 29.1897, 323.1496),
     },
     {
@@ -94,7 +94,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'performance',
         coords = vector3(717.8505, -1088.2021, 20.6300),
         entryHeading = 93.5433,
-        name = 'Performance Shop',
+        name = '性能改装店',
         display = vector4(730.9978, -1087.9648, 20.4784, 93.5433),
     },
     {
@@ -102,7 +102,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'visual',
         coords = vector3(119.3934, 6618.1187, 30.1333),
         entryHeading = 223.9370,
-        name = 'Visual Mods',
+        name = '外观改装',
         display = vector4(110.4923, 6626.9404, 30.0828, 226.7717),
     },
     {
@@ -110,7 +110,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'performance',
         coords = vector3(-196.2989, 6270.6855, 29.7964),
         entryHeading = 12.0,
-        name = 'Performance Shop',
+        name = '性能改装店',
         display = vector4(730.9978, -1087.9648, 20.4784, 93.5433),
     },
     {
@@ -118,7 +118,7 @@ SKShopShared.LOCATIONS = {
         shopType = 'visual',
         coords = vector3(1778.8616, 3336.3296, 39.4176),
         entryHeading = 12.0,
-        name = 'Visual Mods',
+        name = '外观改装',
         display = vector4(110.4923, 6626.9404, 30.0828, 226.7717),
     }
 }

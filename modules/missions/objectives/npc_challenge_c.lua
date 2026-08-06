@@ -14,7 +14,7 @@ end
 
 function handler.start(ctx)
     local hint = (ctx and ctx.objective and ctx.objective.label)
-        or 'Burnout next to a racer to challenge them'
+        or '在赛车手旁边烧胎即可发起挑战'
 
     SendNUIMessage({ type = 'missions:objectiveHint', text = hint })
 

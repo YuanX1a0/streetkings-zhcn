@@ -8,7 +8,7 @@ local blipCategoryRegistered = false
 local function addBlip(store)
     if not blipCategoryRegistered then
         blipCategoryRegistered = true
-        AddTextEntry(('BLIP_CAT_%d'):format(CLOTHING_BLIP_CATEGORY), 'Clothing Stores')
+        AddTextEntry(('BLIP_CAT_%d'):format(CLOTHING_BLIP_CATEGORY), '服装店')
     end
     local blip = AddBlipForCoord(store.marker.x, store.marker.y, store.marker.z)
     SetBlipSprite(blip, store.blip)
@@ -42,7 +42,7 @@ local function setupStorePoints(store)
 
         onEnter = function()
             promptKey = SKInput.getInteractLabel()
-            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. store.name })
+            SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. store.name })
         end,
 
         onExit = function()
@@ -54,7 +54,7 @@ local function setupStorePoints(store)
             local nextPromptKey = SKInput.getInteractLabel()
             if nextPromptKey ~= promptKey then
                 promptKey = nextPromptKey
-                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = 'Enter ' .. store.name })
+                SendNUIMessage({ type = 'prompt:show', key = promptKey, text = '进入 ' .. store.name })
             end
             if SKInput.isInteractJustReleased() then
                 SendNUIMessage({ type = 'prompt:hide' })

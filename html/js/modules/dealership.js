@@ -132,7 +132,7 @@
       var requiredLevel = CLASS_UNLOCK_LEVELS[cls];
       var locked = isClassLocked(cls);
       btn.className   = 'sk-dealership-class-tab';
-      btn.textContent = locked ? cls + ' · Lv. ' + requiredLevel : cls;
+      btn.textContent = locked ? cls + ' 级 · ' + requiredLevel + '级解锁' : cls;
       btn.dataset.cls = cls;
       if (locked) btn.classList.add('is-locked');
       if (cls === state.classFilter) btn.classList.add('is-active');
@@ -171,7 +171,7 @@
 
       var tag = document.createElement('span');
       tag.className   = 'sk-dealership-thumb-tag';
-      tag.textContent = state.ownedModels[v.model] ? 'OWNED' : fmt(v.price);
+      tag.textContent = state.ownedModels[v.model] ? '已拥有' : fmt(v.price);
 
       btn.appendChild(name);
       btn.appendChild(tag);
@@ -189,7 +189,7 @@
 
     els.carBrand.textContent  = v.brand;
     els.carName.textContent   = v.name;
-    els.classBadge.textContent = 'Class ' + v.class;
+    els.classBadge.textContent = v.class + ' 级';
     els.classBadge.dataset.cls = v.class;
     renderCustomizability(v.customizability || 1);
 
@@ -209,12 +209,12 @@
     if (isLocked) {
       var lockedTag = document.createElement('span');
       lockedTag.className = 'sk-dealership-owned-tag';
-      lockedTag.textContent = 'Unlocks at Lv. ' + requiredLevel;
+      lockedTag.textContent = '达到 ' + requiredLevel + ' 级解锁';
       els.actions.appendChild(lockedTag);
     } else if (!owned) {
       var buyBtn = document.createElement('button');
       buyBtn.className   = 'sk-dealership-btn sk-dealership-btn--buy';
-      buyBtn.textContent = 'Purchase ' + fmt(v.price);
+      buyBtn.textContent = '购买 ' + fmt(v.price);
       buyBtn.addEventListener('click', function () {
         buyBtn.disabled = true;
         SK.nui.post('dealership:purchase', { model: v.model, name: v.name, price: v.price }).done(function (result) {
@@ -233,13 +233,13 @@
     } else {
       var ownedTag = document.createElement('span');
       ownedTag.className   = 'sk-dealership-owned-tag';
-      ownedTag.textContent = 'Owned';
+      ownedTag.textContent = '已拥有';
       els.actions.appendChild(ownedTag);
     }
 
     var exitBtn = document.createElement('button');
     exitBtn.className   = 'sk-dealership-btn sk-dealership-btn--exit';
-    exitBtn.textContent = 'Leave';
+    exitBtn.textContent = '离开';
     exitBtn.addEventListener('click', exitDealership);
     els.actions.appendChild(exitBtn);
 

@@ -8,14 +8,14 @@
   var GENERAL_DEFS = [
     {
       key: 'nametagsEnabled',
-      label: 'Player Nametags',
+      label: '玩家名牌',
       type: 'toggle',
       def: true,
-      group: 'General'
+      group: '通用'
     },
     {
       key: 'controllerGlyphStyle',
-      label: 'Controller Icons',
+      label: '手柄图标',
       type: 'choice',
       def: 'xbox',
       group: 'HUD',
@@ -26,29 +26,29 @@
     },
     {
       key: 'mapWaypointMode',
-      label: 'Map Waypoint Mode',
+      label: '地图导航模式',
       type: 'choice',
       def: 'wholeRoute',
       group: 'HUD',
       options: [
-        { value: 'wholeRoute', label: 'Whole Route' },
-        { value: 'nextCheckpoint', label: 'Next Checkpoint' }
+        { value: 'wholeRoute', label: '完整路线' },
+        { value: 'nextCheckpoint', label: '下一检查点' }
       ]
     },
     {
       key: 'speedometerStyle',
-      label: 'Speedometer Style',
+      label: '速度表样式',
       type: 'choice',
       def: 'analog',
       group: 'HUD',
       options: [
-        { value: 'analog', label: 'Analog' },
-        { value: 'digital', label: 'Digital' }
+        { value: 'analog', label: '指针式' },
+        { value: 'digital', label: '数字式' }
       ]
     },
     {
       key: 'speedometerScale',
-      label: 'Speedometer Size',
+      label: '速度表大小',
       type: 'choice',
       def: '100',
       group: 'HUD',
@@ -60,17 +60,17 @@
     },
     {
       key: 'speedometerShakeEnabled',
-      label: 'Speedometer Shake',
+      label: '速度表抖动',
       type: 'toggle',
       def: true,
       group: 'HUD'
     },
     {
       key: 'checkpointSound',
-      label: 'Checkpoint Sound',
+      label: '检查点音效',
       type: 'choice',
       def: '1',
-      group: 'Audio',
+      group: '音频',
       options: [
         { value: 'off', label: 'OFF' },
         { value: '1', label: '1', preview: true },
@@ -81,10 +81,10 @@
     },
     {
       key: 'messageNotificationSound',
-      label: 'Message Notification Sound',
+      label: '消息通知音效',
       type: 'choice',
       def: '1',
-      group: 'Audio',
+      group: '音频',
       options: [
         { value: 'off', label: 'OFF' },
         { value: '1', label: '1', preview: true },
@@ -95,93 +95,93 @@
     },
     {
       key: 'musicDisabled',
-      label: 'Completely Disable Music',
+      label: '完全禁用音乐',
       type: 'toggle',
       def: false,
-      group: 'Soundtrack'
+      group: '音乐'
     },
     {
       key: 'soundtrackEnabled',
-      label: 'Enable Soundtrack Manager',
+      label: '启用音乐管理器',
       type: 'toggle',
       def: true,
-      group: 'Soundtrack',
+      group: '音乐',
       soundtrackSub: true
     },
     {
       key: 'soundtrackNowPlayingUiEnabled',
-      label: 'Show Now Playing UI',
+      label: '显示当前播放界面',
       type: 'toggle',
       def: true,
-      group: 'Soundtrack',
+      group: '音乐',
       soundtrackSub: true
     },
     {
       key: 'soundtrackNowPlayingUiAlwaysVisible',
-      label: 'Always Show Now Playing UI',
+      label: '始终显示当前播放界面',
       type: 'toggle',
       def: false,
-      group: 'Soundtrack',
+      group: '音乐',
       soundtrackSub: true
     }
   ];
 
   var CAMERA_PRESET_OPTIONS = [
-    { key: 'envi', label: "Envi's Preset" },
-    { key: 'nine', label: "Nine's Preset" },
-    { key: 'relaxed', label: 'Relaxed' }
+    { key: 'envi', label: "Envi 预设" },
+    { key: 'nine', label: "Nine 预设" },
+    { key: 'relaxed', label: '轻松' }
   ];
 
   var currentCameraPresetKey = 'envi';
 
   var CAMERA_DEFS = [
-    { key: 'disableActionCam',          label: 'Disable Action Cam',   type: 'toggle',                                    def: false, group: 'General'       },
-    { key: 'presetKey',                label: 'Camera Preset',      type: 'preset'                                                               },
-    { key: 'baseFov',                  label: 'Field of View',       type: 'range',  min: 30,    max: 90,   step: 0.5,   def: 45.0,  group: 'Position'      },
-    { key: 'baseForwardOffset',        label: 'Distance',            type: 'range',  min: -12,   max: -2,   step: 0.05,  def: -5.05, group: 'Position'      },
-    { key: 'sideOffset',               label: 'Side Offset',         type: 'range',  min: -2,    max: 2,    step: 0.05,  def: 0.0,   group: 'Position'      },
-    { key: 'upOffset',                 label: 'Height',              type: 'range',  min: 0,     max: 4,    step: 0.05,  def: 1.6,   group: 'Position'      },
-    { key: 'pivotHeightOffset',        label: 'Pivot Height',        type: 'range',  min: 0,     max: 2,    step: 0.05,  def: 0.9,   group: 'Position'      },
-    { key: 'velocityBlendRatio',       label: 'Velocity Blend',      type: 'range',  min: 0,     max: 1,    step: 0.01,  def: 0.98,  group: 'Dynamics'      },
-    { key: 'velocityDirSmoothing',     label: 'Direction Lag',       type: 'range',  min: 0.01,  max: 1.0,  step: 0.01,  def: 0.40,  group: 'Dynamics'      },
-    { key: 'gForceMultiplier',         label: 'G-Force Effect',      type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 0.6,   group: 'Dynamics'      },
-    { key: 'lateralEffectMultiplier',  label: 'Lateral Sway',        type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 0.6,   group: 'Dynamics'      },
-    { key: 'shakeIntensityMultiplier', label: 'Shake',               type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 0.6,   group: 'Dynamics'      },
-    { key: 'lowSpeedEffects',          label: 'Low Speed Effects',   type: 'range',  min: 0,     max: 100,  step: 5,     def: 15,    group: 'Dynamics',     preset: 'envi' },
-    { key: 'brakingFovLimit',          label: 'Braking FOV Limit',   type: 'range',  min: 1,     max: 30,   step: 0.5,   def: 15.0,  group: 'Dynamics',     preset: 'envi' },
-    { key: 'gearPullbackEnabled',      label: 'Gear Pullback',       type: 'toggle',                                    def: true,  group: 'Gear Pullback' },
-    { key: 'gearPullbackStrength',     label: 'Pullback Strength',   type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 2.0,   group: 'Gear Pullback' },
-    { key: 'gearPullbackAttack',       label: 'Pullback Speed',      type: 'range',  min: 0.005, max: 0.15, step: 0.005, def: 0.025, group: 'Gear Pullback' },
-    { key: 'gearPullbackDecay',        label: 'Pullback Decay',      type: 'range',  min: 0.001, max: 0.05, step: 0.001, def: 0.025, group: 'Gear Pullback' },
-    { key: 'accelSmoothing',           label: 'Accel Smoothing',     type: 'range',  min: 0.01,  max: 1,    step: 0.01,  def: 0.25,  group: 'Speed Effects' },
-    { key: 'maxSpeedForEffects',       label: 'Max Speed (effects)', type: 'range',  min: 10,    max: 120,  step: 1,     def: 60.0,  group: 'Speed Effects' },
-    { key: 'speedFovMultiplier',       label: 'Speed FOV',           type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 1.0,   group: 'Speed Effects' },
-    { key: 'effectInterpolation',      label: 'Effect Interp',       type: 'range',  min: 0.01,  max: 0.5,  step: 0.01,  def: 0.07,  group: 'Speed Effects' },
-    { key: 'accelPositionMultiplier',  label: 'Accel Position',      type: 'range',  min: 0,     max: 5,    step: 0.05,  def: 1.2,   group: 'Speed Effects' },
-    { key: 'cameraRollInterpolation',  label: 'Roll Interp',         type: 'range',  min: 0.01,  max: 0.5,  step: 0.01,  def: 0.22,  group: 'Interpolation' },
-    { key: 'cameraPitchInterpolation', label: 'Pitch Interp',        type: 'range',  min: 0.01,  max: 0.5,  step: 0.01,  def: 0.22,  group: 'Interpolation' },
+    { key: 'disableActionCam',          label: '禁用动作镜头',   type: 'toggle',                                    def: false, group: '通用'       },
+    { key: 'presetKey',                label: '镜头预设',      type: 'preset'                                                               },
+    { key: 'baseFov',                  label: '视野',       type: 'range',  min: 30,    max: 90,   step: 0.5,   def: 45.0,  group: '位置'      },
+    { key: 'baseForwardOffset',        label: '距离',            type: 'range',  min: -12,   max: -2,   step: 0.05,  def: -5.05, group: '位置'      },
+    { key: 'sideOffset',               label: '侧向偏移',         type: 'range',  min: -2,    max: 2,    step: 0.05,  def: 0.0,   group: '位置'      },
+    { key: 'upOffset',                 label: '高度',              type: 'range',  min: 0,     max: 4,    step: 0.05,  def: 1.6,   group: '位置'      },
+    { key: 'pivotHeightOffset',        label: '支点高度',        type: 'range',  min: 0,     max: 2,    step: 0.05,  def: 0.9,   group: '位置'      },
+    { key: 'velocityBlendRatio',       label: '速度混合',      type: 'range',  min: 0,     max: 1,    step: 0.01,  def: 0.98,  group: '动态'      },
+    { key: 'velocityDirSmoothing',     label: '转向延迟',       type: 'range',  min: 0.01,  max: 1.0,  step: 0.01,  def: 0.40,  group: '动态'      },
+    { key: 'gForceMultiplier',         label: 'G力效果',      type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 0.6,   group: '动态'      },
+    { key: 'lateralEffectMultiplier',  label: '横向摆动',        type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 0.6,   group: '动态'      },
+    { key: 'shakeIntensityMultiplier', label: '抖动',               type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 0.6,   group: '动态'      },
+    { key: 'lowSpeedEffects',          label: '低速效果',   type: 'range',  min: 0,     max: 100,  step: 5,     def: 15,    group: '动态',     preset: 'envi' },
+    { key: 'brakingFovLimit',          label: '制动视野限制',   type: 'range',  min: 1,     max: 30,   step: 0.5,   def: 15.0,  group: '动态',     preset: 'envi' },
+    { key: 'gearPullbackEnabled',      label: '换挡后拉',       type: 'toggle',                                    def: true,  group: '换挡后拉' },
+    { key: 'gearPullbackStrength',     label: '后拉强度',   type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 2.0,   group: '换挡后拉' },
+    { key: 'gearPullbackAttack',       label: '后拉速度',      type: 'range',  min: 0.005, max: 0.15, step: 0.005, def: 0.025, group: '换挡后拉' },
+    { key: 'gearPullbackDecay',        label: '后拉衰减',      type: 'range',  min: 0.001, max: 0.05, step: 0.001, def: 0.025, group: '换挡后拉' },
+    { key: 'accelSmoothing',           label: '加速平滑',     type: 'range',  min: 0.01,  max: 1,    step: 0.01,  def: 0.25,  group: '速度效果' },
+    { key: 'maxSpeedForEffects',       label: '最大速度（效果）', type: 'range',  min: 10,    max: 120,  step: 1,     def: 60.0,  group: '速度效果' },
+    { key: 'speedFovMultiplier',       label: '速度视野',           type: 'range',  min: 0,     max: 3,    step: 0.05,  def: 1.0,   group: '速度效果' },
+    { key: 'effectInterpolation',      label: '效果插值',       type: 'range',  min: 0.01,  max: 0.5,  step: 0.01,  def: 0.07,  group: '速度效果' },
+    { key: 'accelPositionMultiplier',  label: '加速位置',      type: 'range',  min: 0,     max: 5,    step: 0.05,  def: 1.2,   group: '速度效果' },
+    { key: 'cameraRollInterpolation',  label: '倾斜插值',         type: 'range',  min: 0.01,  max: 0.5,  step: 0.01,  def: 0.22,  group: '插值' },
+    { key: 'cameraPitchInterpolation', label: '俯仰插值',        type: 'range',  min: 0.01,  max: 0.5,  step: 0.01,  def: 0.22,  group: '插值' },
   ];
 
   var DEBUG_DEFS = [
-    { key: 'disablePolice',   label: 'Disable Police',                type: 'toggle',                                           def: false, group: 'World'    },
-    { key: 'fixVehicle',      label: 'Fix Vehicle',                   type: 'button', nuiAction: 'phone:settings:fixVehicle',               group: 'Vehicle'  },
-    { key: 'clearWanted',     label: 'Remove Wanted Level',           type: 'button', nuiAction: 'phone:settings:clearWanted',              group: 'Vehicle'  },
-    { key: 'ditchCar',        label: 'Ditch Car For On-Foot Debug',   type: 'button', nuiAction: 'phone:settings:ditchCar',                 group: 'Vehicle'  },
-    { key: 'visualShop',      label: 'Teleport to Mod Shop',          type: 'button', nuiAction: 'phone:settings:openVisualShop',           group: 'Teleport' },
-    { key: 'performanceShop', label: 'Teleport to Performance Shop',  type: 'button', nuiAction: 'phone:settings:openPerformanceShop',      group: 'Teleport' },
-    { key: 'tunerDealer',     label: 'Teleport to Tuner Dealership',  type: 'button', nuiAction: 'phone:settings:openTunerDealership',      group: 'Teleport' },
-    { key: 'eventTeleport',   label: 'Teleport to Event',             type: 'eventTeleport', nuiGet: 'phone:settings:getEventOptions', nuiAction: 'phone:settings:teleportToEvent', group: 'Teleport' },
-    { key: 'warpWaypoint',    label: 'Warp to Waypoint',              type: 'button', nuiAction: 'phone:settings:warpWaypoint',             group: 'Teleport' },
-    { key: 'setVehicleLevel', label: 'Set Vehicle Level', type: 'levelInput', nuiGet: 'phone:settings:getLevelBounds', boundsKey: 'vehicleMaxLevel', nuiAction: 'phone:settings:setVehicleLevel', group: 'Progression' },
-    { key: 'setDriverLevel',  label: 'Set Driver Level',  type: 'levelInput', nuiGet: 'phone:settings:getLevelBounds', boundsKey: 'playerMaxLevel',  nuiAction: 'phone:settings:setPlayerLevel',  group: 'Progression' },
-    { key: 'grantGearCoins',  label: 'Give 1000 GearCoins',           type: 'button', nuiAction: 'phone:settings:grantCosmeticCurrency',           group: 'Economy'  },
-    { key: 'deleteSave',      label: 'Delete Current Save',           type: 'button', nuiAction: 'phone:settings:deleteSave',   danger: true, group: 'Data'   },
+    { key: 'disablePolice',   label: '禁用警察',                type: 'toggle',                                           def: false, group: '世界'    },
+    { key: 'fixVehicle',      label: '修复车辆',                   type: 'button', nuiAction: 'phone:settings:fixVehicle',               group: '车辆'  },
+    { key: 'clearWanted',     label: '清除通缉等级',           type: 'button', nuiAction: 'phone:settings:clearWanted',              group: '车辆'  },
+    { key: 'ditchCar',        label: '丢弃车辆（步行调试）',   type: 'button', nuiAction: 'phone:settings:ditchCar',                 group: '车辆'  },
+    { key: 'visualShop',      label: '传送到改装店',          type: 'button', nuiAction: 'phone:settings:openVisualShop',           group: '传送' },
+    { key: 'performanceShop', label: '传送到性能改装店',  type: 'button', nuiAction: 'phone:settings:openPerformanceShop',      group: '传送' },
+    { key: 'tunerDealer',     label: '传送到改装车行',  type: 'button', nuiAction: 'phone:settings:openTunerDealership',      group: '传送' },
+    { key: 'eventTeleport',   label: '传送到赛事',             type: 'eventTeleport', nuiGet: 'phone:settings:getEventOptions', nuiAction: 'phone:settings:teleportToEvent', group: '传送' },
+    { key: 'warpWaypoint',    label: '传送到目的地',              type: 'button', nuiAction: 'phone:settings:warpWaypoint',             group: '传送' },
+    { key: 'setVehicleLevel', label: '设置车辆等级', type: 'levelInput', nuiGet: 'phone:settings:getLevelBounds', boundsKey: 'vehicleMaxLevel', nuiAction: 'phone:settings:setVehicleLevel', group: '进度' },
+    { key: 'setDriverLevel',  label: '设置车手等级',  type: 'levelInput', nuiGet: 'phone:settings:getLevelBounds', boundsKey: 'playerMaxLevel',  nuiAction: 'phone:settings:setPlayerLevel',  group: '进度' },
+    { key: 'grantGearCoins',  label: '发放 1000 GearCoins',           type: 'button', nuiAction: 'phone:settings:grantCosmeticCurrency',           group: '经济'  },
+    { key: 'deleteSave',      label: '删除当前存档',           type: 'button', nuiAction: 'phone:settings:deleteSave',   danger: true, group: '数据'   },
   ];
 
   var ALL_CATEGORIES = [
-    { id: 'general', label: 'GENERAL', defs: GENERAL_DEFS, nuiGet: 'phone:settings:getGeneralConfig', nuiSet: 'phone:settings:setGeneralValue' },
-    { id: 'camera', label: 'Camera', defs: CAMERA_DEFS, nuiGet: 'phone:settings:getConfig', nuiSet: 'phone:settings:setCameraValue', nuiReset: 'phone:settings:resetCameraDefaults' },
-    { id: 'debug',  label: 'Debug',  defs: DEBUG_DEFS,  adminOnly: true, nuiSet: 'phone:settings:setDebugToggle' },
+    { id: 'general', label: '通用', defs: GENERAL_DEFS, nuiGet: 'phone:settings:getGeneralConfig', nuiSet: 'phone:settings:setGeneralValue' },
+    { id: 'camera', label: '镜头', defs: CAMERA_DEFS, nuiGet: 'phone:settings:getConfig', nuiSet: 'phone:settings:setCameraValue', nuiReset: 'phone:settings:resetCameraDefaults' },
+    { id: 'debug',  label: '调试',  defs: DEBUG_DEFS,  adminOnly: true, nuiSet: 'phone:settings:setDebugToggle' },
   ];
 
   var visibleCategories = [ALL_CATEGORIES[0]];
@@ -415,7 +415,7 @@
     if (!options.length) {
       var emptyOption = document.createElement('option');
       emptyOption.value = '';
-      emptyOption.textContent = 'No Events Available';
+      emptyOption.textContent = '暂无可用赛事';
       select.appendChild(emptyOption);
       select.disabled = true;
       return;
@@ -453,12 +453,12 @@
 
     var loadingOption = document.createElement('option');
     loadingOption.value = '';
-    loadingOption.textContent = 'Loading Events...';
+    loadingOption.textContent = '正在加载赛事…';
     select.appendChild(loadingOption);
 
     var btn = document.createElement('button');
     btn.className = 'phone-settings-event-btn';
-    btn.textContent = 'Teleport';
+    btn.textContent = '传送';
     btn.disabled = true;
     btn.addEventListener('click', function () {
       btn.disabled = true;
@@ -508,7 +508,7 @@
 
     var btn = document.createElement('button');
     btn.className = 'phone-settings-event-btn';
-    btn.textContent = 'Set';
+    btn.textContent = '设置';
     btn.disabled = true;
 
     btn.addEventListener('click', function () {
@@ -570,7 +570,7 @@
     if (cat.nuiReset) {
       var resetBtn = document.createElement('button');
       resetBtn.className = 'phone-settings-reset';
-      resetBtn.textContent = 'Reset to Defaults';
+      resetBtn.textContent = '恢复默认设置';
       resetBtn.addEventListener('click', function () {
         SK.nui.post(cat.nuiReset).done(function (cfg) {
           applyValues(cat, cfg);

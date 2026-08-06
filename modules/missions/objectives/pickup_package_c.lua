@@ -34,7 +34,7 @@ function handler.start(ctx)
     local function showPrompt(text)
         if promptShown or triggered then return end
         promptShown = true
-        SendNUIMessage({ type = 'prompt:show', key = SKInput.getInteractLabel(), text = text or obj.label or 'Pick up the package' })
+        SendNUIMessage({ type = 'prompt:show', key = SKInput.getInteractLabel(), text = text or obj.label or '拾取包裹' })
     end
 
     local function hidePrompt()
@@ -161,7 +161,7 @@ function handler.start(ctx)
                     hidePrompt()
                     return
                 end
-                showPrompt(obj.label or 'Meet Saint')
+                showPrompt(obj.label or '与 Saint 会面')
                 if SKInput.isInteractJustReleased() then
                     runCinematicHandoff()
                 end

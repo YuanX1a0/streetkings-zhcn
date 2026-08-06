@@ -73,7 +73,7 @@ function SKTailing.beginFromSession(ped, vehicle, obj, callbacks)
     SetBlipColour(blip, 46)
     SetBlipScale(blip, 0.8)
     BeginTextCommandSetBlipName('STRING')
-    AddTextComponentSubstringPlayerName('Target')
+    AddTextComponentSubstringPlayerName('目标')
     EndTextCommandSetBlipName(blip)
 
     session = {
@@ -178,10 +178,10 @@ function SKTailing.beginFromSession(ped, vehicle, obj, callbacks)
                 local copEnt = cop
                 if DoesEntityExist(gabeEnt) and copEnt and DoesEntityExist(copEnt) then
                     local subtitles = {
-                        { atMs = 400,   speaker = 'You',    body = "That's not a buyer. That's a badge.",                              duration = 3000, talker = nil },
-                        { atMs = 3800,  speaker = 'Gabe',   body = "It's all set for Friday. Saint's using a new driver - kid's got no record.", duration = 3500, talker = 'gabe' },
-                        { atMs = 7600,  speaker = 'Vargas', body = "Good. I want the whole crew at the yard. Every last one of them.",         duration = 3200, talker = 'cop' },
-                        { atMs = 11000, speaker = 'Gabe',   body = "Just keep my name out of the paperwork.",                         duration = 3000, talker = 'gabe' },
+                        { atMs = 400,   speaker = '你',    body = "那不是买家，那是警察的徽章。",                              duration = 3000, talker = nil },
+                        { atMs = 3800,  speaker = 'Gabe',   body = "周五的事都安排好了。Saint 找了个新司机——那小子没案底。", duration = 3500, talker = 'gabe' },
+                        { atMs = 7600,  speaker = 'Vargas', body = "好。我要整个车队的人都到场。一个不落。",         duration = 3200, talker = 'cop' },
+                        { atMs = 11000, speaker = 'Gabe',   body = "只要别让我的名字出现在案卷里就行。",                         duration = 3000, talker = 'gabe' },
                     }
                     local shots = {
                         { entity = copEnt,  offset = vector3(1.5, 2.5, 1.2),  fov = 50.0, durationMs = 3500 },

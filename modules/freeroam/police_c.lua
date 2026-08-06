@@ -33,7 +33,7 @@ SKPolice.TrapConfig = {
         color      = 3,
         scale      = 1.0,
         shortRange = true,
-        name       = 'Trap Cop',
+        name       = '测速警察',
     },
 }
 
@@ -74,7 +74,7 @@ function SKPolice.hasWantedLevel()
 end
 
 function SKPolice.notifyAccessBlockedByWantedLevel()
-    SKNotify({ type = 'error', title = 'Lose Your Wanted Level First' })
+    SKNotify({ type = 'error', title = '先甩掉你的通缉等级' })
 end
 
 ---@param distance number

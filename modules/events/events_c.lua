@@ -15,11 +15,11 @@ local RACE_BLIP_CAT_CIRCUIT     = 13
 local RACE_BLIP_CAT_DELIVERY    = 14
 local RACE_BLIP_CAT_CHECKPOINT  = 15
 local RACE_BLIP_CAT_RAMPAGE     = 17
-local RACE_BLIP_LABEL_SPRINT    = 'Sprint Races'
-local RACE_BLIP_LABEL_CIRCUIT   = 'Circuit Races'
-local RACE_BLIP_LABEL_DELIVERY  = 'Delivery Events'
-local RACE_BLIP_NAME_CHECKPOINT = 'Race Checkpoint'
-local RACE_BLIP_LABEL_RAMPAGE   = 'Rampage Events'
+local RACE_BLIP_LABEL_SPRINT    = '冲刺赛'
+local RACE_BLIP_LABEL_CIRCUIT   = '环道赛'
+local RACE_BLIP_LABEL_DELIVERY  = '送货赛事'
+local RACE_BLIP_NAME_CHECKPOINT = '比赛检查点'
+local RACE_BLIP_LABEL_RAMPAGE   = '狂暴赛事'
 local blipCategoriesRegistered  = false
 
 local function registerBlipCategories()
@@ -58,7 +58,7 @@ local function showCheckpoint(current, nextCp, isLast)
     if activeWaypointId then SKWaypoint.Remove(activeWaypointId) end
     activeWaypointId = SKWaypoint.Create({
         coords     = current,
-        text       = isLast and 'FINISH' or 'CHECKPOINT',
+        text       = isLast and '终点' or '检查点',
         color      = '#ffd200',
         icon       = isLast and 'flag-checkered' or 'circle-dot',
         showDist   = true,

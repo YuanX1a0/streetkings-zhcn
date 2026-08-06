@@ -153,7 +153,7 @@ enterInterior = function(zoneDef)
         coords   = vector3(interior.exit.x, interior.exit.y, interior.exit.z),
         distance = SKHangoutZones.INTERACT_DISTANCE,
         onEnter = function()
-            SendNUIMessage({ type = 'prompt:show', key = SKInput.getInteractLabel(), text = 'Exit ' .. zoneDef.name })
+            SendNUIMessage({ type = 'prompt:show', key = SKInput.getInteractLabel(), text = '离开 ' .. zoneDef.name })
         end,
         onExit = function()
             SendNUIMessage({ type = 'prompt:hide' })
@@ -162,7 +162,7 @@ enterInterior = function(zoneDef)
             local key = SKInput.getInteractLabel()
             if key ~= self._lastKey then
                 self._lastKey = key
-                SendNUIMessage({ type = 'prompt:show', key = key, text = 'Exit ' .. zoneDef.name })
+                SendNUIMessage({ type = 'prompt:show', key = key, text = '离开 ' .. zoneDef.name })
             end
             if SKInput.isInteractJustReleased() then exitInterior() end
         end,
@@ -170,7 +170,7 @@ enterInterior = function(zoneDef)
     interiorPoints[#interiorPoints + 1] = exitPoint
 
     DoScreenFadeIn(SKHangoutZones.ZONE_EXIT_FADE_MS)
-    SKNotify({ type = 'info', title = 'Entered ' .. zoneDef.name, duration = 3000 })
+    SKNotify({ type = 'info', title = '已进入 ' .. zoneDef.name, duration = 3000 })
 end
 
 exitInterior = function()
@@ -226,7 +226,7 @@ local function createZoneForEntry(zoneDef)
                 end
                 startPassiveTick()
                 TriggerServerEvent('streetkings:hangoutzones:enterZone', zoneDef.id)
-                SKNotify({ type = 'info', title = 'Entering Safe Zone: ' .. zoneDef.name, duration = 3000 })
+                SKNotify({ type = 'info', title = '进入安全区：' .. zoneDef.name, duration = 3000 })
             end,
 
             onExit = function()
@@ -243,7 +243,7 @@ local function createZoneForEntry(zoneDef)
                     end
                     zoneEntryVehicle = nil
                     stopPassiveTick()
-                    SKNotify({ type = 'info', title = 'Leaving Safe Zone', duration = 2000 })
+                    SKNotify({ type = 'info', title = '离开安全区', duration = 2000 })
                 end
             end,
 
@@ -256,7 +256,7 @@ local function createZoneForEntry(zoneDef)
                     end
                     startPassiveTick()
                     TriggerServerEvent('streetkings:hangoutzones:enterZone', zoneDef.id)
-                    SKNotify({ type = 'info', title = 'Entering Safe Zone: ' .. zoneDef.name, duration = 3000 })
+                    SKNotify({ type = 'info', title = '进入安全区：' .. zoneDef.name, duration = 3000 })
                 end
             end,
         })
@@ -287,7 +287,7 @@ local function createZoneForEntry(zoneDef)
 
     if zoneDef.interior then
         local entrance  = zoneDef.interior.entranceCoords
-        local promptTxt = zoneDef.poly and ('Enter ' .. zoneDef.name .. ' Interior') or ('Enter ' .. zoneDef.name)
+        local promptTxt = zoneDef.poly and ('进入 ' .. zoneDef.name .. ' 室内') or ('进入 ' .. zoneDef.name)
         local entrancePoint = lib.points.new({
             coords   = entrance,
             distance = SKHangoutZones.INTERACT_DISTANCE,

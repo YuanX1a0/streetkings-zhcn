@@ -223,35 +223,35 @@ local function undoLast()
             stuntDef[key] = nil
             rebuildPlacedPreviews()
             refreshDebugZones()
-            notify(('Undid %s'):format(key), 'warning')
+            notify(('已撤销 %s'):format(key), 'warning')
             return
         end
     end
-    notify('Nothing to undo', 'warning')
+    notify('没有可撤销的操作', 'warning')
 end
 
 local function saveToDB(name)
     if not stuntDef.zoneA or not stuntDef.zoneB then
-        notify('Need both zones before saving', 'error')
+        notify('保存前需要同时设置两个区域', 'error')
         return
     end
     local id = editingJumpId or slugify(name)
     local def = buildDefForSave(id, name)
     local result = lib.callback.await('streetkings:stunts:save', false, def)
     if result and result.ok then
-        notify(('Saved "%s"'):format(name), 'success')
+        notify(('已保存 "%s"'):format(name), 'success')
     else
-        notify(('Save failed: %s'):format(result and result.reason or 'unknown'), 'error')
+        notify(('保存失败：%s'):format(result and result.reason or '未知'), 'error')
     end
 end
 
 local function exportToClipboard()
     if not stuntDef.zoneA and not stuntDef.zoneB then
-        notify('Nothing to export', 'error')
+        notify('没有可导出的内容', 'error')
         return
     end
     lib.setClipboard(buildExport())
-    notify('Exported to clipboard', 'success')
+    notify('已导出到剪贴板', 'success')
 end
 
 -- NUI helpers
@@ -339,17 +339,17 @@ local function handleZoneModeInput()
         local pos = vec3(raycastHit.x, raycastHit.y, raycastHit.z)
         if not stuntDef.zoneA then
             stuntDef.zoneA = makeZoneDef(pos)
-            notify('Zone A placed', 'success')
+            notify('已放置区域 A', 'success')
         elseif not stuntDef.zoneB then
             stuntDef.zoneB = makeZoneDef(pos)
-            notify('Zone B placed', 'success')
+            notify('已放置区域 B', 'success')
         else
             stuntDef.zoneA = stuntDef.zoneB
             stuntDef.zoneARamp = stuntDef.zoneBRamp
             stuntDef.zoneB = makeZoneDef(pos)
             stuntDef.zoneBRamp = nil
             rebuildPlacedPreviews()
-            notify('Zones shifted, new Zone B placed', 'success')
+            notify('区域已平移，已放置新的区域 B', 'success')
         end
         refreshDebugZones()
     end
@@ -370,10 +370,10 @@ local function handleRampModeInput()
 
     if IsDisabledControlJustPressed(0, CTRL_1) then
         rampTarget = 'a'
-        notify('Ramp target: Zone A', 'inform')
+        notify('坡道目标：区域 A', 'inform')
     elseif IsDisabledControlJustPressed(0, CTRL_2) then
         rampTarget = 'b'
-        notify('Ramp target: Zone B', 'inform')
+        notify('坡道目标：区域 B', 'inform')
     end
 
     if raycastHit then
@@ -385,10 +385,10 @@ local function handleRampModeInput()
         local rampDef = { model = RAMP_MODELS[rampModelIndex], coords = pos, heading = currentHeading }
         if rampTarget == 'a' then
             stuntDef.zoneARamp = rampDef
-            notify('Ramp A placed', 'success')
+            notify('已放置坡道 A', 'success')
         else
             stuntDef.zoneBRamp = rampDef
-            notify('Ramp B placed', 'success')
+            notify('已放置坡道 B', 'success')
         end
         rebuildPlacedPreviews()
     end
@@ -397,7 +397,7 @@ end
 -- Test jump mode
 local function enterTestMode()
     if not stuntDef.zoneA or not stuntDef.zoneB then
-        notify('Place both zones before testing', 'error')
+        notify('测试前需要同时放置两个区域', 'error')
         return
     end
 
@@ -427,7 +427,7 @@ local function enterTestMode()
     end
 
     testMode = true
-    notify('Test mode -- press Esc to return', 'inform')
+    notify('测试模式 -- 按 Esc 返回', 'inform')
 
     local CTRL_PGDN = 208
     local CTRL_PGUP = 207
@@ -448,7 +448,7 @@ local function enterTestMode()
                 local pos = GetEntityCoords(v ~= 0 and v or p)
                 local hdg = GetEntityHeading(v ~= 0 and v or p)
                 sessionMarker = { coords = vec3(pos.x, pos.y, pos.z), heading = hdg }
-                notify('Spawn marker placed', 'success')
+                notify('已放置生成点标记', 'success')
             end
 
             if IsDisabledControlJustPressed(0, CTRL_PGUP) and sessionMarker then
@@ -463,7 +463,7 @@ local function enterTestMode()
                     SetEntityCoordsNoOffset(p, sp.x, sp.y, sp.z + 1.0, false, false, false)
                     SetEntityHeading(p, sessionMarker.heading)
                 end
-                notify('Returned to marker', 'inform')
+                notify('已返回标记点', 'inform')
             end
 
             Wait(0)
@@ -474,7 +474,7 @@ local function enterTestMode()
         Cinematic = true
         SKRaceEditorFreecam.start()
 
-        notify('Returned to creator', 'inform')
+        notify('已返回编辑器', 'inform')
     end)
 end
 
@@ -543,7 +543,7 @@ RegisterCommand('+stuntdev_test', function()
     if not buildMode or testMode then return end
     enterTestMode()
 end, false)
-RegisterKeyMapping('+stuntdev_test', 'Stunt Dev Test Jump', 'keyboard', 't')
+RegisterKeyMapping('+stuntdev_test', '特技开发测试跳跃', 'keyboard', 't')
 
 -- M key via command binding
 RegisterCommand('+stuntdev_marker', function()
@@ -551,12 +551,12 @@ RegisterCommand('+stuntdev_marker', function()
     if raycastHit then
         local camRot = GetGameplayCamRot(2)
         sessionMarker = { coords = vec3(raycastHit.x, raycastHit.y, raycastHit.z), heading = camRot.z }
-        notify('Session marker placed', 'success')
+        notify('已放置会话标记', 'success')
     else
-        notify('No surface hit', 'error')
+        notify('未命中任何表面', 'error')
     end
 end, false)
-RegisterKeyMapping('+stuntdev_marker', 'Stunt Dev Place Session Marker', 'keyboard', 'm')
+RegisterKeyMapping('+stuntdev_marker', '特技开发放置会话标记', 'keyboard', 'm')
 
 local function startBuildThread()
     CreateThread(function()
@@ -595,10 +595,10 @@ local function startBuildThread()
             if IsDisabledControlJustPressed(0, CTRL_R) then
                 rampMode = not rampMode
                 if rampMode then
-                    notify('Switched to Ramp Mode', 'inform')
+                    notify('已切换到坡道模式', 'inform')
                 else
                     deletePreviewProp()
-                    notify('Switched to Zone Mode', 'inform')
+                    notify('已切换到区域模式', 'inform')
                 end
             end
 
@@ -611,37 +611,37 @@ local function startBuildThread()
                     if rampTarget == 'a' and stuntDef.zoneARamp then
                         stuntDef.zoneARamp = nil
                         rebuildPlacedPreviews()
-                        notify('Ramp A deleted', 'warning')
+                        notify('坡道 A 已删除', 'warning')
                     elseif rampTarget == 'b' and stuntDef.zoneBRamp then
                         stuntDef.zoneBRamp = nil
                         rebuildPlacedPreviews()
-                        notify('Ramp B deleted', 'warning')
+                        notify('坡道 B 已删除', 'warning')
                     else
-                        notify('No ramp to delete', 'warning')
+                        notify('没有可删除的坡道', 'warning')
                     end
                 else
                     resetDef()
-                    notify('All placements cleared', 'warning')
+                    notify('所有放置已清空', 'warning')
                 end
             end
 
             if IsDisabledControlJustPressed(0, CTRL_ENTER) then
                 if not stuntDef.zoneA or not stuntDef.zoneB then
-                    notify('Place both zones before saving', 'error')
+                    notify('保存前需要同时放置两个区域', 'error')
                 else
-                    local name = showInputDialog('Save', 'Name this stunt jump', 'Enter a name...', editingJumpName or '')
+                    local name = showInputDialog('保存', '为这个特技跳跃命名', '输入名称...', editingJumpName or '')
                     if name and name ~= '' then
                         saveToDB(name)
                         buildMode = false
                     else
-                        notify('Save cancelled', 'warning')
+                        notify('已取消保存', 'warning')
                     end
                 end
             end
 
             if IsDisabledControlJustPressed(0, CTRL_ESC) then
                 buildMode = false
-                notify('Stunt Dev Tool closed', 'warning')
+                notify('特技开发工具已关闭', 'warning')
                 break
             end
 
@@ -664,25 +664,25 @@ end
 RegisterCommand('+stuntdev_export', function()
     if buildMode then exportToClipboard() end
 end, false)
-RegisterKeyMapping('+stuntdev_export', 'Stunt Dev Export to Clipboard', 'keyboard', 'F9')
+RegisterKeyMapping('+stuntdev_export', '特技开发导出到剪贴板', 'keyboard', 'F9')
 
 RegisterCommand('+stuntdev_clear', function()
     if buildMode then
         resetDef()
-        notify('All placements cleared', 'warning')
+        notify('所有放置已清空', 'warning')
     end
 end, false)
-RegisterKeyMapping('+stuntdev_clear', 'Stunt Dev Clear All', 'keyboard', 'F10')
+RegisterKeyMapping('+stuntdev_clear', '特技开发清空全部', 'keyboard', 'F10')
 
 RegisterCommand('+stuntdev_undo', function()
     if buildMode then undoLast() end
 end, false)
-RegisterKeyMapping('+stuntdev_undo', 'Stunt Dev Undo Last', 'keyboard', 'F12')
+RegisterKeyMapping('+stuntdev_undo', '特技开发撤销上一步', 'keyboard', 'F12')
 
 RegisterCommand('stuntdev', function()
     if buildMode then
         buildMode = false
-        notify('Stunt Dev Tool closed', 'warning')
+        notify('特技开发工具已关闭', 'warning')
         return
     end
     buildMode = true
@@ -690,18 +690,18 @@ RegisterCommand('stuntdev', function()
     rampTarget = 'a'
     editingJumpId = nil
     editingJumpName = nil
-    notify('Stunt Jump Creator opened', 'success')
+    notify('特技跳跃编辑器已打开', 'success')
     startBuildThread()
 end, true)
 
 RegisterCommand('stuntedit', function()
     if buildMode then
-        notify('Already in build mode', 'error')
+        notify('已处于编辑模式', 'error')
         return
     end
     local nearest = findNearestJump()
     if not nearest then
-        notify('No stunt jump within 200m', 'error')
+        notify('200米内没有特技跳跃', 'error')
         return
     end
 
@@ -713,29 +713,29 @@ RegisterCommand('stuntedit', function()
     buildMode = true
     rampMode = false
     rampTarget = 'a'
-    notify(('Editing "%s" (%.0fm away)'):format(editingJumpName, nearest.dist), 'success')
+    notify(('正在编辑 "%s"（距离 %.0f 米）'):format(editingJumpName, nearest.dist), 'success')
     startBuildThread()
 end, true)
 
 RegisterCommand('stuntdelete', function()
     local nearest = findNearestJump()
     if not nearest then
-        notify('No stunt jump within 200m', 'error')
+        notify('200米内没有特技跳跃', 'error')
         return
     end
 
     local jumpName = nearest.def.name or nearest.id
-    local confirmed = showConfirmDialog('Delete', 'Are you sure?', 'Delete Stunt Jump: ' .. jumpName)
+    local confirmed = showConfirmDialog('删除', '确定要删除吗？', '删除特技跳跃：' .. jumpName)
     if not confirmed then
-        notify('Delete cancelled', 'warning')
+        notify('已取消删除', 'warning')
         return
     end
 
     local result = lib.callback.await('streetkings:stunts:delete', false, nearest.id)
     if result and result.ok then
-        notify(('Deleted "%s"'):format(jumpName), 'success')
+        notify(('已删除 "%s"'):format(jumpName), 'success')
     else
-        notify(('Delete failed: %s'):format(result and result.reason or 'unknown'), 'error')
+        notify(('删除失败：%s'):format(result and result.reason or '未知'), 'error')
     end
 end, true)
 

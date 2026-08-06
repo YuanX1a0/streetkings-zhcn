@@ -15,10 +15,10 @@
   var elControls      = document.getElementById('skStuntdevControls');
 
   var CHECKLIST_ITEMS = [
-    { key: 'zoneA', label: 'Zone A' },
-    { key: 'zoneARamp', label: 'Ramp A' },
-    { key: 'zoneB', label: 'Zone B' },
-    { key: 'zoneBRamp', label: 'Ramp B' }
+    { key: 'zoneA', label: '区域 A' },
+    { key: 'zoneARamp', label: '斜坡 A' },
+    { key: 'zoneB', label: '区域 B' },
+    { key: 'zoneBRamp', label: '斜坡 B' }
   ];
 
   function propRow(label, value, accent) {
@@ -38,56 +38,56 @@
   function buildControlsHtml(d) {
     var placement = [];
     if (d.rampMode) {
-      placement.push('<kbd>LMB</kbd> Place  <kbd>Scroll</kbd> Rotate');
-      placement.push('<kbd>G</kbd> Cycle Model  <kbd>1</kbd>/<kbd>2</kbd> Target');
+      placement.push('<kbd>左键</kbd> 放置  <kbd>滚轮</kbd> 旋转');
+      placement.push('<kbd>G</kbd> 切换模型  <kbd>1</kbd>/<kbd>2</kbd> 目标');
     } else {
-      placement.push('<kbd>LMB</kbd> Place  <kbd>Scroll</kbd> Radius');
-      placement.push('<kbd>R</kbd> Ramp Mode');
+      placement.push('<kbd>左键</kbd> 放置  <kbd>滚轮</kbd> 半径');
+      placement.push('<kbd>R</kbd> 斜坡模式');
     }
 
     var tools = [];
-    tools.push('<kbd>M</kbd> Session Marker  <kbd>T</kbd> Test Jump');
-    tools.push('<kbd>R</kbd> ' + (d.rampMode ? 'Zone Mode' : 'Ramp Mode'));
+    tools.push('<kbd>M</kbd> 标记点  <kbd>T</kbd> 试跳');
+    tools.push('<kbd>R</kbd> ' + (d.rampMode ? '区域模式' : '斜坡模式'));
 
     var actions = [];
-    actions.push('<kbd>Bksp</kbd> Undo  <kbd>Del</kbd> Clear');
-    actions.push('<kbd>F9</kbd> Export  <kbd>Enter</kbd> Save  <kbd>Esc</kbd> Exit');
+    actions.push('<kbd>Bksp</kbd> 撤销  <kbd>Del</kbd> 清除');
+    actions.push('<kbd>F9</kbd> 导出  <kbd>Enter</kbd> 保存  <kbd>Esc</kbd> 退出');
 
-    return ctrlGroup('PLACEMENT', placement)
-      + ctrlGroup('TOOLS', tools)
-      + ctrlGroup('ACTIONS', actions);
+    return ctrlGroup('放置', placement)
+      + ctrlGroup('工具', tools)
+      + ctrlGroup('操作', actions);
   }
 
   function renderPanel(d) {
     if (!elPanel) return;
 
     if (d.editingId) {
-      elTitle.textContent = 'EDITING JUMP';
+      elTitle.textContent = '正在编辑特技跳台';
       elSubtitle.textContent = d.editingName || d.editingId;
     } else {
-      elTitle.textContent = 'STUNT JUMP CREATOR';
+      elTitle.textContent = '特技跳台编辑器';
       elSubtitle.textContent = '';
     }
 
     if (d.rampMode) {
-      elModeName.textContent = 'RAMP MODE';
+      elModeName.textContent = '斜坡模式';
       elModeName.className = 'sk-stuntdev-mode-name is-active';
-      elModeDetail.textContent = 'Target: Zone ' + (d.rampTarget || 'A').toUpperCase();
+      elModeDetail.textContent = '目标：区域 ' + (d.rampTarget || 'A').toUpperCase();
     } else {
-      elModeName.textContent = 'ZONE MODE';
+      elModeName.textContent = '区域模式';
       elModeName.className = 'sk-stuntdev-mode-name';
-      var next = !d.hasZoneA ? 'A' : (!d.hasZoneB ? 'B' : 'Replace');
-      elModeDetail.textContent = 'Next: ' + next;
+      var next = !d.hasZoneA ? 'A' : (!d.hasZoneB ? 'B' : '替换');
+      elModeDetail.textContent = '下一个：' + next;
     }
 
     var propsHtml = '';
     if (d.rampMode) {
-      propsHtml += propRow('MODEL', d.rampModel || '');
-      propsHtml += propRow('HEADING', d.heading != null ? d.heading.toFixed(1) + '\u00B0' : '0.0\u00B0');
+      propsHtml += propRow('模型', d.rampModel || '');
+      propsHtml += propRow('朝向', d.heading != null ? d.heading.toFixed(1) + '\u00B0' : '0.0\u00B0');
     } else {
-      propsHtml += propRow('RADIUS', d.radius != null ? d.radius.toFixed(1) : '12.0');
+      propsHtml += propRow('半径', d.radius != null ? d.radius.toFixed(1) : '12.0');
     }
-    propsHtml += propRow('MARKER', d.hasSessionMark ? 'SET' : '\u2014');
+    propsHtml += propRow('标记点', d.hasSessionMark ? '已设置' : '\u2014');
     elPropsCard.innerHTML = propsHtml;
 
     var checkHtml = '';
@@ -147,7 +147,7 @@
   function submitInput() {
     var val = elInputField.value.trim();
     if (!val) {
-      elInputError.textContent = 'Please enter a name.';
+      elInputError.textContent = '请输入名称。';
       elInputField.focus();
       return;
     }
@@ -200,7 +200,7 @@
       if (d.show) {
         elInputEyebrow.textContent    = d.eyebrow     || '';
         elInputTitle.textContent      = d.title       || '';
-        elInputField.placeholder      = d.placeholder || 'Enter a name...';
+        elInputField.placeholder      = d.placeholder || '输入名称...';
         elInputField.value            = d.defaultValue || '';
         elInputError.textContent      = '';
         showEl(elInput);

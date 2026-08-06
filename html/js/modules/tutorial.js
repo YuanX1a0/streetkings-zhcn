@@ -90,19 +90,19 @@
     var html = '<div class="sk-tutorial-reward-grid">';
     if (reward.cash && reward.cash.amount > 0) {
       html += '<div class="sk-tutorial-reward-cell">' +
-        '<span class="sk-tutorial-reward-label">CASH</span>' +
+        '<span class="sk-tutorial-reward-label">现金</span>' +
         '<span class="sk-tutorial-reward-value is-cash">$' + reward.cash.amount.toLocaleString() + '</span>' +
         '</div>';
     }
     if (reward.player && reward.player.xpGained > 0) {
       html += '<div class="sk-tutorial-reward-cell">' +
-        '<span class="sk-tutorial-reward-label">PLAYER XP</span>' +
+        '<span class="sk-tutorial-reward-label">玩家经验</span>' +
         '<span class="sk-tutorial-reward-value">+' + reward.player.xpGained + '</span>' +
         '</div>';
     }
     if (reward.vehicle && reward.vehicle.xpGained > 0) {
       html += '<div class="sk-tutorial-reward-cell">' +
-        '<span class="sk-tutorial-reward-label">VEHICLE XP</span>' +
+        '<span class="sk-tutorial-reward-label">车辆经验</span>' +
         '<span class="sk-tutorial-reward-value">+' + reward.vehicle.xpGained + '</span>' +
         '</div>';
     }
@@ -171,13 +171,13 @@
         if (data.success) {
           if (elHud) elHud.classList.add('is-result-active');
           if (elResultTitle) {
-            elResultTitle.textContent = 'PROVE YOURSELF';
+            elResultTitle.textContent = '证明你自己';
             elResultTitle.className = 'sk-tutorial-result-title is-success';
           }
-          if (elResultSub) elResultSub.textContent = 'You passed the test.';
+          if (elResultSub) elResultSub.textContent = '你通过了测试。';
           if (elResultActions) {
             var rewardHtml = buildRewardHtml(data.reward);
-            rewardHtml += '<button class="sk-tutorial-btn-primary" id="tutorialBtnContinue">Continue</button>';
+            rewardHtml += '<button class="sk-tutorial-btn-primary" id="tutorialBtnContinue">继续</button>';
             elResultActions.innerHTML = rewardHtml;
             document.getElementById('tutorialBtnContinue').addEventListener('click', function () {
               sendChoice('continue');
@@ -191,15 +191,15 @@
       case 'tutorial:fail':
         if (elHud) elHud.classList.add('is-result-active');
         if (elResultTitle) {
-          elResultTitle.textContent = "TIME'S UP";
+          elResultTitle.textContent = '时间到';
           elResultTitle.className = 'sk-tutorial-result-title is-fail';
         }
-        if (elResultSub) elResultSub.textContent = "You'll need to be quicker than that...";
+        if (elResultSub) elResultSub.textContent = '你得再快一点才行……';
         if (elResultActions) {
-          var html = '<div class="sk-tutorial-result-warning">Skipping forfeits your $2,500 starting bonus</div>';
+          var html = '<div class="sk-tutorial-result-warning">跳过将失去你的 $2,500 新手启动奖金</div>';
           html += '<div class="sk-tutorial-fail-actions">';
-          html += '<button class="sk-tutorial-btn-primary" id="tutorialBtnRetry">Retry</button>';
-          html += '<button class="sk-tutorial-btn-ghost" id="tutorialBtnSkip">Begin Story</button>';
+          html += '<button class="sk-tutorial-btn-primary" id="tutorialBtnRetry">重试</button>';
+          html += '<button class="sk-tutorial-btn-ghost" id="tutorialBtnSkip">开始故事</button>';
           html += '</div>';
           elResultActions.innerHTML = html;
           document.getElementById('tutorialBtnRetry').addEventListener('click', function () {

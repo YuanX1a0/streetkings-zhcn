@@ -19,7 +19,7 @@ local function sendDealershipUnlockMessages(source, levelUps)
     for _, level in ipairs(levelUps) do
         local class = DEALERSHIP_CLASS_UNLOCK_LEVELS[level]
         if class then
-            SKMessages.enqueueUnlockMessage(source, ('You hit Lv. %d. Class %s cars are now available at every dealership.'):format(level, class))
+            SKMessages.enqueueUnlockMessage(source, ('你升到 %d 级，%s 级车型现已可在所有车行购买。'):format(level, class))
         end
     end
 end
@@ -108,7 +108,7 @@ local function normalizeAvailableMods(availableMods)
             if #options > 0 then
                 normalized[#normalized + 1] = {
                     modType = mod.modType,
-                    name = mod.name or (SKProgression.MOD_TYPE_NAMES[mod.modType] or ('Mod ' .. mod.modType)),
+                    name = mod.name or (SKProgression.MOD_TYPE_NAMES[mod.modType] or ('改装件 ' .. mod.modType)),
                     options = options,
                 }
             end
@@ -443,7 +443,7 @@ function SKProgression.buildVehicleUnlockMessage(rewardData)
     end
 
     local unlockCount = #unlocks
-    return ('Your ride hit Lv. %d. %d new part%s %s ready.'):format(
+    return ('你的座驾升到 %d 级，已解锁 %d 个新部件。'):format(
         rewardData.newLevel,
         unlockCount,
         unlockCount == 1 and '' or 's',
@@ -457,10 +457,10 @@ function SKProgression.buildRewardSummary(rewardData)
     local parts = {}
 
     if rewardData.player and rewardData.player.xpGained > 0 then
-        parts[#parts + 1] = 'Player +' .. rewardData.player.xpGained .. ' XP'
+        parts[#parts + 1] = '玩家 +' .. rewardData.player.xpGained .. ' 经验值'
     end
     if rewardData.vehicle and rewardData.vehicle.xpGained > 0 then
-        parts[#parts + 1] = 'Vehicle +' .. rewardData.vehicle.xpGained .. ' XP'
+        parts[#parts + 1] = '车辆 +' .. rewardData.vehicle.xpGained .. ' 经验值'
     end
     if rewardData.player and rewardData.player.cosmeticCurrencyAwarded > 0 then
         parts[#parts + 1] = 'GearCoins +' .. rewardData.player.cosmeticCurrencyAwarded

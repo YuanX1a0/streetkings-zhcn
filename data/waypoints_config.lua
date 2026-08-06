@@ -10,7 +10,7 @@ SKWaypointConfig.PanelHeight = 1024
 SKWaypointConfig.ReplaceMapWaypoint = true
 
 SKWaypointConfig.MapWaypoint = {
-    text        = 'WAYPOINT',
+    text        = '目的地',
     color       = '#ffd147',
     icon        = 'location-dot',
     size        = 1.0,
@@ -23,7 +23,7 @@ SKWaypointConfig.MapWaypoint = {
 }
 
 SKWaypointConfig.Defaults = {
-    text        = 'WAYPOINT',
+    text        = '目的地',
     color       = '#ffd147',
     icon        = nil,
     imageUrl    = nil,

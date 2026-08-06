@@ -41,7 +41,7 @@ local function scheduleMidMessages(ctx, obj)
         CreateThread(function()
             Wait((m.delaySeconds or 30) * 1000)
             if not ctx.active then return end
-            TriggerServerEvent('streetkings:missions:midMessage', m.sender or 'Unknown', m.avatar or 'unknown', m.body)
+            TriggerServerEvent('streetkings:missions:midMessage', m.sender or '未知', m.avatar or 'unknown', m.body)
         end)
     end
 end

@@ -22,7 +22,7 @@ local function aliasFor(src)
     if type(savedAlias) == 'string' and savedAlias ~= '' then
         return savedAlias
     end
-    return GetPlayerName(src) or ('Player ' .. tostring(src))
+    return GetPlayerName(src) or ('玩家 ' .. tostring(src))
 end
 
 ---@param src integer
@@ -94,10 +94,10 @@ end
 ---@param def table
 ---@return string
 local function eventTypeLabel(def)
-    if def.type == EventType.DELIVERY then return 'Delivery' end
-    if def.scheme == CheckpointScheme.CIRCUIT then return 'Circuit' end
-    if def.scheme == CheckpointScheme.THEREANDBACK then return 'There & Back' end
-    return 'Sprint'
+    if def.type == EventType.DELIVERY then return '送货赛' end
+    if def.scheme == CheckpointScheme.CIRCUIT then return '环道赛' end
+    if def.scheme == CheckpointScheme.THEREANDBACK then return '往返赛' end
+    return '冲刺赛'
 end
 
 ---@param def table
@@ -274,20 +274,20 @@ end
 ---@param lobby table
 local function announceLobbyOpenMessage(lobby)
     local timeoutMinutes = math.floor((lobby.raceOptions.lobbyTimeoutSeconds or SKEventsConfig.MULTIPLAYER_LOBBY_EXPIRY_SECONDS) / 60)
-    local lapsLine = lobby.raceOptions.laps == 1 and '1 lap' or (tostring(lobby.raceOptions.laps) .. ' laps')
-    local collisionLine = lobby.raceOptions.collision and 'On' or 'Off'
-    local nitrousLine = lobby.raceOptions.nitrousEnabled and 'On' or 'Off'
+    local lapsLine = lobby.raceOptions.laps == 1 and '1 圈' or (tostring(lobby.raceOptions.laps) .. ' 圈')
+    local collisionLine = lobby.raceOptions.collision and '开启' or '关闭'
+    local nitrousLine = lobby.raceOptions.nitrousEnabled and '开启' or '关闭'
     local trafficLine = tostring(lobby.raceOptions.trafficDensityPct) .. '%'
-    local body = ([[%s is hosting a live race.
+    local body = ([[%s 正在举办一场实时比赛。
 
-Event: %s
-Type: %s
-Class: %s
-Laps: %s
-Collision: %s
-NOS: %s
-Traffic: %s
-Lobby closes in %d minutes.]]):format(
+赛事：%s
+类型：%s
+级别：%s
+圈数：%s
+碰撞：%s
+氮气：%s
+交通：%s
+房间将在 %d 分钟后关闭。]]):format(
         lobby.hostAlias,
         lobby.eventName,
         lobby.eventTypeLabel,
@@ -306,7 +306,7 @@ Lobby closes in %d minutes.]]):format(
         {
             kind = 'joinLobby',
             lobbyId = lobby.id,
-            label = 'Join Lobby',
+            label = '加入房间',
         },
         { excludeSource = lobby.hostSource }
     )

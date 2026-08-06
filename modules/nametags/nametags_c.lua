@@ -68,9 +68,9 @@ end
 RegisterCommand('sk_toggle_nametags', function()
     local enabled = not SKSettings.areNametagsEnabled()
     SKSettings.setGeneralValue('nametagsEnabled', enabled)
-    SKNotify({ type = 'info', title = enabled and 'Nametags On' or 'Nametags Off' })
+    SKNotify({ type = 'info', title = enabled and '名牌已开启' or '名牌已关闭' })
 end)
-RegisterKeyMapping('sk_toggle_nametags', 'Toggle player nametags', 'keyboard', 'F1')
+RegisterKeyMapping('sk_toggle_nametags', '切换玩家名牌', 'keyboard', 'F1')
 
 CreateThread(function()
     while true do

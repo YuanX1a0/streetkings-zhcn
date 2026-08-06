@@ -63,7 +63,7 @@ local function setupRampagePoints()
                     key          = promptKey,
                     text         = SKEventsFreeroamMarkers.buildPromptAction(nil, promptKey, def),
                     title        = def.name,
-                    eventType    = 'Rampage',
+                    eventType    = '狂暴赛',
                     personalBest = personalBest,
                 })
             end

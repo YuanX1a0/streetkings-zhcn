@@ -41,7 +41,7 @@ local function createInviteMarkers()
 
     inviteWaypoint = SKWaypoint.Create({
         coords     = activeInvite.exterior,
-        text       = activeInvite.propertyName .. ' (Invite)',
+        text       = activeInvite.propertyName .. '（邀请）',
         color      = '#3b82f6',
         icon       = 'house',
         showDist   = true,
@@ -57,7 +57,7 @@ local function createInviteMarkers()
     SetBlipAsShortRange(inviteBlip, false)
     SetBlipFlashes(inviteBlip, true)
     BeginTextCommandSetBlipName('STRING')
-    AddTextComponentString(activeInvite.propertyName .. ' (Invite)')
+    AddTextComponentString(activeInvite.propertyName .. '（邀请）')
     EndTextCommandSetBlipName(inviteBlip)
 end
 
@@ -67,7 +67,7 @@ function SKPropertyInvite.enterFromInvite(entry)
 
     local result = lib.callback.await('streetkings:property:acceptInvite', false)
     if not result.ok then
-        SKNotify({ type = 'error', title = 'Invite no longer valid' })
+        SKNotify({ type = 'error', title = '邀请已失效' })
         clearInvite()
         return
     end
@@ -80,12 +80,12 @@ end
 function SKPropertyInvite.handleMessageAction(payload)
     if payload.response == 'accept' then
         if SKC.GetGameState() ~= GameState.FREEROAM then
-            SKNotify({ type = 'error', title = 'You can\'t accept invites right now' })
+            SKNotify({ type = 'error', title = '你现在无法接受邀请' })
             return
         end
 
         if GetPlayerWantedLevel(PlayerId()) > 0 then
-            SKNotify({ type = 'error', title = 'You can\'t accept invites with a wanted level' })
+            SKNotify({ type = 'error', title = '有通缉等级时无法接受邀请' })
             return
         end
 
@@ -103,19 +103,19 @@ function SKPropertyInvite.handleMessageAction(payload)
         SetNewWaypoint(payload.exterior.x, payload.exterior.y)
         SKNotify({
             type = 'success',
-            title = payload.propertyName .. ' marked on your map',
+            title = payload.propertyName .. ' 已标记在你的地图上',
             duration = 5000,
         })
     elseif payload.response == 'decline' then
         clearInvite()
         lib.callback.await('streetkings:property:declineInvite', false)
-        SKNotify({ type = 'info', title = 'Invite declined' })
+        SKNotify({ type = 'info', title = '已拒绝邀请' })
     end
 end
 
 RegisterNetEvent('streetkings:property:inviteExpired', function()
     if activeInvite then
-        SKNotify({ type = 'warning', title = 'Property invite cancelled' })
+        SKNotify({ type = 'warning', title = '房产邀请已取消' })
         clearInvite()
     end
 end)
@@ -137,8 +137,8 @@ RegisterNUICallback('phone:realestate:sendInvite', function(data, cb)
     cb(result)
 
     if result.ok then
-        SKNotify({ type = 'success', title = 'Invite Sent' })
+        SKNotify({ type = 'success', title = '邀请已发送' })
     else
-        SKNotify({ type = 'error', title = 'Failed to send invite' })
+        SKNotify({ type = 'error', title = '邀请发送失败' })
     end
 end)

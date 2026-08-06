@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Street Kings</title>
+  <title>街头之王</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
       height: 100%;
       overflow: hidden;
       background: #080608;
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Bebas Neue', 'Microsoft YaHei', '微软雅黑', sans-serif;
       -webkit-user-select: none;
       user-select: none;
     }
@@ -60,7 +60,7 @@
     }
 
     .splash-x {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif;
       font-size: clamp(0.85rem, 1.4vmin, 1rem);
       font-weight: 600;
       letter-spacing: 0.06em;
@@ -76,7 +76,7 @@
     }
 
     .splash-powered-label {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif;
       font-size: clamp(0.72rem, 1.25vmin, 0.88rem);
       font-weight: 600;
       letter-spacing: 0.42em;
@@ -100,7 +100,7 @@
     }
 
     .notice-title {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Bebas Neue', 'Microsoft YaHei', '微软雅黑', sans-serif;
       font-size: clamp(1.6rem, 3.8vmin, 2.4rem);
       letter-spacing: 0.36em;
       text-transform: uppercase;
@@ -111,7 +111,7 @@
     }
 
     .notice-body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif;
       font-size: clamp(0.82rem, 1.6vmin, 0.95rem);
       font-weight: 400;
       letter-spacing: 0.04em;
@@ -250,7 +250,7 @@
     }
 
     .tagline {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Bebas Neue', 'Microsoft YaHei', '微软雅黑', sans-serif;
       font-size: clamp(0.9rem, 1.9vmin, 1.1rem);
       letter-spacing: 0.58em;
       color: rgba(255, 255, 255, 0.3);
@@ -309,7 +309,7 @@
     }
 
     .status {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif;
       font-size: clamp(0.6rem, 1vmin, 0.72rem);
       font-weight: 600;
       letter-spacing: 0.25em;
@@ -336,7 +336,7 @@
       position: fixed;
       bottom: clamp(1.2rem, 2.5vmin, 2rem);
       right: clamp(1.5rem, 3vmin, 2.5rem);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', 'Microsoft YaHei', '微软雅黑', system-ui, sans-serif;
       font-size: clamp(0.6rem, 1vmin, 0.7rem);
       font-weight: 600;
       letter-spacing: 0.22em;
@@ -399,7 +399,7 @@
   <!-- Splash: powered by PRISM -->
   <div id="splashPrism" class="screen">
     <div class="splash-powered">
-      <p class="splash-powered-label">Powered by:</p>
+      <p class="splash-powered-label">技术支持：</p>
       <img class="splash-logo is-prism" src="assets/loading/PRISM_LOGO_FULL_BLU.png" alt="" draggable="false" />
     </div>
   </div>
@@ -413,8 +413,8 @@
       <line x1="18" x2="18.01" y1="10" y2="10"/>
       <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
     </svg>
-    <p class="notice-title">Controller Supported</p>
-    <p class="notice-body">This community server has full support for controller throughout all UI and gameplay.</p>
+    <p class="notice-title">支持手柄操作</p>
+    <p class="notice-body">本社区服务器在全部界面和玩法中均完整支持手柄操作。</p>
   </div>
 
   <!-- Main loading screen -->
@@ -429,14 +429,14 @@
         <span class="accent-diamond"></span>
         <span class="accent-dash"></span>
       </div>
-      <p class="tagline">Own the Streets</p>
+      <p class="tagline">掌控街头</p>
     </div>
     <div class="bar-wrap">
       <div class="bar-fill" id="barFill"></div>
       <div class="bar-glow" id="barGlow"></div>
     </div>
-    <p class="status" id="statusText">Loading&hellip;</p>
-    <span class="version-tag">Alpha Demo</span>
+    <p class="status" id="statusText">加载中…</p>
+    <span class="version-tag">Alpha 试玩版</span>
   </div>
 
   <script>
@@ -474,13 +474,13 @@
     }
 
     var STATUS_LABELS = {
-      startDataFileEntries:  'Loading data files',
-      onDataFileEntry:       'Loading data files',
-      performMapLoadFunction:'Loading map',
-      startInitFunction:     'Initializing',
-      initFunctionInvoking:  'Initializing',
-      initFunctionInvoked:   'Initializing',
-      endInitFunction:       'Initializing',
+      startDataFileEntries:  '正在加载数据文件',
+      onDataFileEntry:       '正在加载数据文件',
+      performMapLoadFunction:'正在加载地图',
+      startInitFunction:     '正在初始化',
+      initFunctionInvoking:  '正在初始化',
+      initFunctionInvoked:   '正在初始化',
+      endInitFunction:       '正在初始化',
     };
 
     function showScreen(el, next) {
@@ -518,7 +518,7 @@
 
       if (data.action === 'streetkings:fadeOut') {
         setBarProgress(1);
-        statusText.textContent = 'Done';
+        statusText.textContent = '完成';
         statusText.classList.add('is-done');
         setTimeout(function () {
           fadeOut(loadscreen, 850, function () {});

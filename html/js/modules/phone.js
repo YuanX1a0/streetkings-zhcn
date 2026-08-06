@@ -63,9 +63,9 @@
     var buttons = elPhone.querySelectorAll('.phone-app-back');
     for (var i = 0; i < buttons.length; i++) {
       if (controllerEnabled) {
-        buttons[i].innerHTML = controllerGlyphs.getHtml('B', 'phone-app-back-icon') + '<span>Back</span>';
+        buttons[i].innerHTML = controllerGlyphs.getHtml('B', 'phone-app-back-icon') + '<span>返回</span>';
       } else {
-        buttons[i].textContent = '← Back';
+        buttons[i].textContent = '← 返回';
       }
     }
   }
@@ -353,49 +353,49 @@
     if (!eventPhoneState) return;
     if (elPhoneEventTitle) {
       elPhoneEventTitle.textContent = (eventPhoneState.actionMode === 'lobbyHostClose' || eventPhoneState.actionMode === 'lobbyHostStart')
-        ? 'Multiplayer Lobby'
-        : (eventPhoneState.isMultiplayer ? 'Multiplayer Event' : 'Event Menu');
+        ? '联机房间'
+        : (eventPhoneState.isMultiplayer ? '联机赛事' : '赛事菜单');
     }
     if (elPhoneEventName) {
       elPhoneEventName.textContent = eventPhoneState.eventName;
     }
     if (elPhoneEventCopy) {
       elPhoneEventCopy.textContent = eventPhoneState.actionMode === 'lobbyHostClose'
-        ? 'Close your empty lobby and return to free roam.'
+        ? '关闭空房间并返回自由模式。'
         : (eventPhoneState.actionMode === 'lobbyHostStart'
-        ? 'Your lobby has racers ready. Start the race immediately.'
+        ? '房间内车手已就绪，立即开始比赛。'
         : (eventPhoneState.isMultiplayer
-        ? 'Recover to the last checkpoint, or close the phone to keep racing.'
-        : 'Recover to the last checkpoint or forfeit the run.'));
+        ? '恢复到上一个检查点，或关闭手机继续比赛。'
+        : '恢复到上一个检查点，或放弃本次挑战。'));
     }
     if (elPhoneEventRecover) {
       elPhoneEventRecover.textContent = eventPhoneState.actionMode === 'lobbyHostClose'
-        ? 'Close Lobby'
+        ? '关闭房间'
         : (eventPhoneState.actionMode === 'lobbyHostStart'
-        ? 'Start Race Now'
-        : 'Recover to Last Checkpoint');
+        ? '立即开始比赛'
+        : '恢复到上一个检查点');
       elPhoneEventRecover.disabled = eventPhoneState.canRecover !== true;
     }
     if (elPhoneEventForfeit) {
-      elPhoneEventForfeit.textContent = 'Forfeit Event';
+      elPhoneEventForfeit.textContent = '放弃赛事';
       elPhoneEventForfeit.disabled = eventPhoneState.canForfeit !== true;
       elPhoneEventForfeit.style.display = (eventPhoneState.actionMode === 'lobbyHostClose' || eventPhoneState.actionMode === 'lobbyHostStart') ? 'none' : '';
     }
     if (elPhoneEventNote) {
       elPhoneEventNote.textContent = eventPhoneState.actionMode === 'lobbyHostClose'
-        ? 'Closing the phone keeps the lobby open. Use Close Lobby to leave it.'
+        ? '关闭手机后房间仍会保持开启，使用"关闭房间"离开。'
         : (eventPhoneState.actionMode === 'lobbyHostStart'
-        ? 'Closing the phone keeps the lobby open. Use Start Race Now to launch immediately.'
+        ? '关闭手机后房间仍会保持开启，使用"立即开始比赛"立刻开赛。'
         : (eventPhoneState.canForfeit === true
-        ? 'Closing the phone resumes the event immediately.'
-        : 'Forfeit is disabled while you are in a multiplayer event.'));
+        ? '关闭手机将立即继续赛事。'
+        : '联机赛事中无法放弃比赛。'));
     }
   }
 
   function renderMissionPhone() {
     if (!missionPhoneState) return;
     if (elPhoneMissionName) {
-      elPhoneMissionName.textContent = missionPhoneState.missionName || 'Active Mission';
+      elPhoneMissionName.textContent = missionPhoneState.missionName || '进行中的任务';
     }
   }
 

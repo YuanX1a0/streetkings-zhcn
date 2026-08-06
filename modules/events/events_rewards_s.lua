@@ -194,10 +194,10 @@ function SKEventsRewards.finalizeRewardSummary(rewardData, cashAmount, playerRew
         parts[#parts + 1] = ('$%d'):format(cashAmount)
     end
     if playerReward.xpGained > 0 then
-        parts[#parts + 1] = ('Player +%d XP'):format(playerReward.xpGained)
+        parts[#parts + 1] = ('玩家 +%d 经验值'):format(playerReward.xpGained)
     end
     if vehicleReward.xpGained > 0 then
-        parts[#parts + 1] = ('Vehicle +%d XP'):format(vehicleReward.xpGained)
+        parts[#parts + 1] = ('车辆 +%d 经验值'):format(vehicleReward.xpGained)
     end
     if playerReward.cosmeticCurrencyAwarded > 0 then
         parts[#parts + 1] = ('GearCoins +%d'):format(playerReward.cosmeticCurrencyAwarded)
@@ -368,10 +368,9 @@ function SKEventsRewards.buildRewardPreview(activity, boardSize, entriesBeaten, 
     }
 
     if preview.phase == 'early' then
-        preview.label = 'Early Board'
-        preview.detail = ('Beat %d driver%s for the bonus. %d / %d class entries logged.'):format(
+        preview.label = '早期榜单'
+        preview.detail = ('超越 %d 名车手即可获得额外奖励。本级别已记录 %d / %d 条成绩。'):format(
             cfgBase.EARLY_BOARD_MIN_BEATEN,
-            cfgBase.EARLY_BOARD_MIN_BEATEN == 1 and '' or 's',
             boardSize,
             cfgBase.EARLY_BOARD_ENTRY_THRESHOLD
         )
@@ -385,7 +384,7 @@ function SKEventsRewards.buildRewardPreview(activity, boardSize, entriesBeaten, 
         return preview
     end
 
-    preview.label = 'Ranked Board'
+    preview.label = '正式榜单'
 
     for _, band in ipairs(config.rankedBands) do
         if percentile <= band.maxPercentile then
@@ -408,7 +407,7 @@ function SKEventsRewards.notifyEventReward(source, eventId, rewardData, rewardCo
     local cfg = SKEventsConfig
     local activity = SKEvents[eventId]
     if rewardContext.claimAwarded then
-        local body = ([[%s paid out.
+        local body = ([[%s 已发放奖励。
 
 %s
 
@@ -425,9 +424,9 @@ function SKEventsRewards.notifyEventReward(source, eventId, rewardData, rewardCo
     end
 
     if rewardContext.alreadyClaimed then
-        local body = ([[%s is on the board.
+        local body = ([[%s 已上榜。
 
-Daily rewards for this run are already claimed, but your time still counts.
+本次的每日奖励已领取，但你的成绩仍然有效。
 
 %s]]):format(activity.name, rewardContext.summaryLine)
         SKMessages.enqueue(source, cfg.MESSAGE_SENDER, cfg.MESSAGE_AVATAR, body)
@@ -464,11 +463,11 @@ function SKEventsRewards.awardTimeTrialRun(source, eventId, vehicleClass, scoreV
         phaseLabel = preview.label,
         entriesBeaten = entriesBeaten,
         vehicleClass = vehicleClass,
-        summaryLine = ('Class %s | #%d / %d | %s'):format(
+        summaryLine = ('%s 级 | 排名 %d / %d | %s'):format(
             vehicleClass,
             personalRank or 0,
             totalEntries,
-            preview.phase == 'early' and ('Beat %d'):format(entriesBeaten) or preview.detail
+            preview.phase == 'early' and ('超越 %d 名车手'):format(entriesBeaten) or preview.detail
         ),
     }
 
@@ -487,7 +486,7 @@ function SKEventsRewards.awardTimeTrialRun(source, eventId, vehicleClass, scoreV
         end
 
         rewardData = SKEventsRewards.applyRewardPayout(source, cashAmount, playerXp, vehicleXp)
-        rewardContext.summaryLine = rewardContext.summaryLine .. (goalMet and ' | Goal Met' or '')
+        rewardContext.summaryLine = rewardContext.summaryLine .. (goalMet and ' | 已达成目标' or '')
     end
 
     if rewardData.summary ~= '' then

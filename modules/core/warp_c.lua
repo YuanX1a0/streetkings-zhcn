@@ -54,7 +54,7 @@ end
 function SKC.WarpToWaypoint()
     local blipMarker = GetFirstBlipInfoId(8)
     if not DoesBlipExist(blipMarker) then
-        return false, 'No waypoint set.'
+        return false, '未设置目的地。'
     end
 
     local ped = PlayerPedId()
@@ -108,7 +108,7 @@ function SKC.WarpToWaypoint()
 
     if not found then
         SetPedCoordsKeepVehicle(ped, oldCoords.x, oldCoords.y, oldCoords.z - 1.0)
-        return false, 'Failed to find ground at waypoint.'
+        return false, '无法在目的地找到地面。'
     end
 
     SetPedCoordsKeepVehicle(ped, x, y, groundZ)

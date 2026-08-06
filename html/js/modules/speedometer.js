@@ -50,10 +50,10 @@
 
   function updateOdometer(km, metric) {
     $odometerDigits.text(formatOdometer(km, metric));
-    $odometerUnit.text(metric ? 'KM' : 'MI');
+    $odometerUnit.text(metric ? '公里' : '英里');
     if (currentStyle === 'analog') {
       $analogOdoDigits.text(formatOdometer(km, metric));
-      $analogOdoUnit.text(metric ? 'KM' : 'MI');
+      $analogOdoUnit.text(metric ? '公里' : '英里');
     }
   }
 
@@ -216,7 +216,7 @@
 
       if (currentStyle === 'digital') {
         $value.text(rawSpeed.toFixed(0));
-        $unit.text(d.metric ? 'kph' : 'mph');
+        $unit.text(d.metric ? '公里/小时' : '英里/小时');
         $rpmBar.css('width', rpm.toFixed(1) + '%');
 
         if (rpm >= 80) {
@@ -229,7 +229,7 @@
       } else {
         if (!ticksBuilt || ticksMetric !== d.metric) buildTicks(d.metric);
         $analogValue.text(rawSpeed.toFixed(0));
-        $analogUnit.text(d.metric ? 'kph' : 'mph');
+        $analogUnit.text(d.metric ? '公里/小时' : '英里/小时');
         setNeedleAngle(rawSpeed, d.metric);
         setRpmArc(rpm);
 
